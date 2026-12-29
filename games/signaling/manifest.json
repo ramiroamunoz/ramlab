@@ -1,0 +1,194 @@
+{
+  "key": "signaling",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Signaling\\SignalingGame",
+  "family": "F3",
+  "players": {
+    "min": 2,
+    "max": 2,
+    "group_size": 2
+  },
+  "roles": [
+    "worker",
+    "employer"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "stranger",
+    "perfect_stranger",
+    "partner"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "signaling_game",
+      "category": "B",
+      "type": "didactic",
+      "title": {
+        "es": "Juego de Señalización (educación como señal)",
+        "en": "Signaling Game (Education as a Signal)"
+      },
+      "summary": {
+        "es": "Una trabajadora conoce su productividad y elige cuánta educación adquirir; el empleador solo ve la educación y decide qué puesto ofrecer. La educación no aumenta la productividad, pero cuesta menos a quien es más productiva: por eso puede funcionar como señal (Spence, 1973)."
+      },
+      "fixed": {},
+      "no": 34,
+      "also": [
+        112
+      ],
+      "icon": "signal"
+    }
+  ],
+  "parameters": {
+    "p_high": {
+      "type": "decimal",
+      "label": "Probabilidad de que la trabajadora sea de productividad alta",
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.5
+    },
+    "emax": {
+      "type": "int",
+      "label": "Nivel máximo de educación",
+      "min": 2,
+      "max": 8,
+      "default": 4
+    },
+    "cost_high": {
+      "type": "int",
+      "label": "Costo de cada nivel de educación (productividad alta)",
+      "min": 0,
+      "max": 100,
+      "default": 10
+    },
+    "cost_low": {
+      "type": "int",
+      "label": "Costo de cada nivel de educación (productividad baja)",
+      "min": 1,
+      "max": 100,
+      "default": 25
+    },
+    "wage_q": {
+      "type": "int",
+      "label": "Salario del puesto calificado",
+      "min": 1,
+      "max": 1000,
+      "default": 100
+    },
+    "wage_u": {
+      "type": "int",
+      "label": "Salario del puesto no calificado",
+      "min": 0,
+      "max": 1000,
+      "default": 40
+    },
+    "prod_hq": {
+      "type": "int",
+      "label": "Producción en el puesto calificado (alta)",
+      "min": 0,
+      "max": 1000,
+      "default": 140
+    },
+    "prod_lq": {
+      "type": "int",
+      "label": "Producción en el puesto calificado (baja)",
+      "min": 0,
+      "max": 1000,
+      "default": 60
+    },
+    "prod_u": {
+      "type": "int",
+      "label": "Producción en el puesto no calificado (cualquier tipo)",
+      "min": 0,
+      "max": 1000,
+      "default": 60
+    },
+    "base": {
+      "type": "int",
+      "label": "Monto inicial de cada persona por ronda",
+      "min": 0,
+      "max": 1000,
+      "default": 50
+    },
+    "reveal_type": {
+      "type": "bool",
+      "label": "Revelar al empleador la productividad al final de la ronda",
+      "default": true
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "separating": {
+      "name": "Separador",
+      "description": "Trabajadora alta: elige la educación mínima que la baja no imitaría; baja: no estudia. Empleador: ofrece el puesto calificado desde ese nivel."
+    },
+    "pooling": {
+      "name": "Agrupador",
+      "description": "Trabajadora: no estudia. Empleador: ofrece el puesto que más rinde con la probabilidad inicial, sin mirar la educación."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Elige educación y puesto al azar."
+    }
+  },
+  "variables": [
+    {
+      "code": "is_worker",
+      "label": "Trabajadora",
+      "scale": "nominal",
+      "values": {
+        "1": "Trabajadora",
+        "0": "Empleador"
+      }
+    },
+    {
+      "code": "worker_high",
+      "label": "Productividad de la trabajadora",
+      "scale": "nominal",
+      "values": {
+        "1": "Alta",
+        "0": "Baja"
+      }
+    },
+    {
+      "code": "education",
+      "label": "Nivel de educación elegido",
+      "scale": "ratio"
+    },
+    {
+      "code": "job_qualified",
+      "label": "Puesto ofrecido",
+      "scale": "nominal",
+      "values": {
+        "1": "Calificado",
+        "0": "No calificado"
+      }
+    },
+    {
+      "code": "separating_level",
+      "label": "Educación mínima que separa los tipos",
+      "scale": "ratio"
+    },
+    {
+      "code": "pooling_job_qualified",
+      "label": "Puesto óptimo sin información",
+      "scale": "nominal",
+      "values": {
+        "1": "Calificado",
+        "0": "No calificado"
+      }
+    }
+  ]
+}

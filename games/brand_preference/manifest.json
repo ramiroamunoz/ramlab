@@ -1,0 +1,171 @@
+{
+  "key": "brand_preference",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\BrandPreference\\BrandPreferenceGame",
+  "family": "F2",
+  "players": {
+    "min": 1,
+    "max": 1,
+    "group_size": 1
+  },
+  "roles": [
+    "respondent"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "publishes": [
+    {
+      "key": "brand_preference",
+      "category": "E",
+      "type": "classic",
+      "title": {
+        "es": "Preferencia de Marca (prueba a ciegas y con marca)",
+        "en": "Brand Preference (blind vs. branded test)"
+      },
+      "summary": {
+        "es": "Los participantes califican productos de varias marcas sin conocerlas y conociéndolas. La diferencia entre ambas evaluaciones estima cuánto de la preferencia se debe a la marca y no al producto, como en la prueba clásica de Allison y Uhl."
+      },
+      "fixed": {},
+      "no": 84,
+      "also": [
+        87
+      ],
+      "icon": "ribbon"
+    }
+  ],
+  "parameters": {
+    "category": {
+      "type": "string",
+      "label": "Categoría de producto",
+      "default": "Bebida cola",
+      "max_length": 80
+    },
+    "brands": {
+      "type": "text",
+      "label": "Marcas (una por línea, de 2 a 4)",
+      "default": "Coca-Cola\nPepsi\nMarca propia del supermercado",
+      "max_length": 400,
+      "rows": 4,
+      "hint": "En la prueba a ciegas, la primera marca se presenta como Muestra A, la segunda como Muestra B, y así sucesivamente. Prepare las muestras en ese orden."
+    },
+    "design": {
+      "type": "enum",
+      "label": "Diseño",
+      "values": {
+        "between": "Entre sujetos: la mitad al azar evalúa a ciegas y la otra mitad con marca",
+        "within": "Intrasujeto: todos evalúan primero a ciegas y luego con marca",
+        "blind": "Solo a ciegas",
+        "branded": "Solo con marca"
+      },
+      "default": "within"
+    },
+    "stimulus_note": {
+      "type": "text",
+      "label": "Indicación para los participantes",
+      "default": "Pruebe cada muestra que le entregó el docente, en el orden indicado, y califíquela. Tome un poco de agua entre muestra y muestra.",
+      "max_length": 600,
+      "rows": 3
+    },
+    "scale": {
+      "type": "enum",
+      "label": "Escala de calificación",
+      "values": {
+        "7": "1 a 7",
+        "10": "1 a 10"
+      },
+      "default": "10"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "loyal": {
+      "name": "Leal a la primera marca",
+      "description": "Califica a ciegas al azar y, con marca, suma 2 puntos a la primera marca."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Califica al azar en ambas condiciones."
+    }
+  },
+  "variables": [
+    {
+      "code": "arm",
+      "label": "Condición asignada",
+      "scale": "nominal",
+      "values": {
+        "blind": "A ciegas",
+        "branded": "Con marca",
+        "within": "Ambas (primero a ciegas)"
+      }
+    },
+    {
+      "code": "n_brands",
+      "label": "Número de marcas",
+      "scale": "ratio"
+    },
+    {
+      "code": "blind_1",
+      "label": "Calificación a ciegas de la marca 1",
+      "scale": "interval"
+    },
+    {
+      "code": "blind_2",
+      "label": "Calificación a ciegas de la marca 2",
+      "scale": "interval"
+    },
+    {
+      "code": "blind_3",
+      "label": "Calificación a ciegas de la marca 3",
+      "scale": "interval"
+    },
+    {
+      "code": "blind_4",
+      "label": "Calificación a ciegas de la marca 4",
+      "scale": "interval"
+    },
+    {
+      "code": "branded_1",
+      "label": "Calificación con marca de la marca 1",
+      "scale": "interval"
+    },
+    {
+      "code": "branded_2",
+      "label": "Calificación con marca de la marca 2",
+      "scale": "interval"
+    },
+    {
+      "code": "branded_3",
+      "label": "Calificación con marca de la marca 3",
+      "scale": "interval"
+    },
+    {
+      "code": "branded_4",
+      "label": "Calificación con marca de la marca 4",
+      "scale": "interval"
+    },
+    {
+      "code": "choice_blind",
+      "label": "Preferida a ciegas (número de marca)",
+      "scale": "nominal"
+    },
+    {
+      "code": "choice_branded",
+      "label": "Preferida con marca (número de marca)",
+      "scale": "nominal"
+    }
+  ]
+}

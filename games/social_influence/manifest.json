@@ -1,0 +1,173 @@
+{
+  "key": "social_influence",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\SocialInfluence\\SocialInfluenceGame",
+  "family": "F6",
+  "players": {
+    "min": 2,
+    "max": 200,
+    "group_size": 0
+  },
+  "roles": [
+    "estimator"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "engine_fixed": {
+    "matching": "partner",
+    "payment_rule": "cumulative"
+  },
+  "publishes": [
+    {
+      "key": "social_influence_estimates",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Influencia Social en Estimaciones (sabiduría de las multitudes)",
+        "en": "Social Influence and the Wisdom of Crowds"
+      },
+      "summary": {
+        "es": "El grupo estima varias veces una misma cantidad. Entre rondas, cada persona puede ver el promedio del grupo, todas las estimaciones o nada. Permite observar cómo la influencia social reduce la diversidad de opiniones y si eso mejora o empeora la precisión colectiva."
+      },
+      "fixed": {},
+      "no": 63,
+      "also": [
+        79
+      ],
+      "icon": "crowd"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo (0 = toda la sala en un solo grupo)",
+      "min": 0,
+      "max": 60,
+      "default": 0
+    },
+    "question": {
+      "type": "string",
+      "label": "Pregunta de estimación",
+      "default": "¿Cuántos kilómetros mide la frontera entre Bolivia y Brasil?",
+      "max_length": 200
+    },
+    "qunit": {
+      "type": "string",
+      "label": "Unidad de la respuesta",
+      "default": "km",
+      "max_length": 20
+    },
+    "truth": {
+      "type": "decimal",
+      "label": "Valor verdadero (para calcular la precisión)",
+      "min": 0.01,
+      "max": 1000000000,
+      "default": 3423,
+      "hint": "El valor por defecto (3.423 km) proviene de Cuadernos de Geografía: Revista Colombiana de Geografía, 31(1), 2022 (https://doi.org/10.15446/rcdg.v31n1.88005); otras fuentes indican 3.403 km. Si cambia la pregunta, verifique el valor en una fuente confiable."
+    },
+    "info": {
+      "type": "enum",
+      "label": "Información entre rondas",
+      "values": {
+        "none": "Ninguna (control)",
+        "mean": "Promedio del grupo",
+        "full": "Todas las estimaciones del grupo"
+      },
+      "default": "full"
+    },
+    "prize": {
+      "type": "int",
+      "label": "Premio máximo por ronda según la precisión (se acredita al final)",
+      "min": 0,
+      "max": 100000,
+      "default": 10
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad del pago",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "anchor_mean": {
+      "name": "Se acerca al promedio",
+      "description": "Primera estimación al azar; luego se mueve un 40 % hacia el promedio del grupo."
+    },
+    "stubborn": {
+      "name": "Firme",
+      "description": "Repite su primera estimación."
+    }
+  },
+  "variables": [
+    {
+      "code": "info",
+      "label": "Información entre rondas",
+      "scale": "nominal",
+      "values": {
+        "none": "Ninguna",
+        "mean": "Promedio",
+        "full": "Todas"
+      }
+    },
+    {
+      "code": "estimate",
+      "label": "Estimación de la ronda",
+      "scale": "ratio"
+    },
+    {
+      "code": "prev_estimate",
+      "label": "Estimación propia de la ronda anterior",
+      "scale": "ratio"
+    },
+    {
+      "code": "change_pct",
+      "label": "Cambio respecto de la ronda anterior (%)",
+      "scale": "ratio"
+    },
+    {
+      "code": "log_error",
+      "label": "Error logarítmico absoluto |ln(estimación / verdad)|",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_n",
+      "label": "Integrantes del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_mean",
+      "label": "Promedio del grupo en la ronda",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_median",
+      "label": "Mediana del grupo en la ronda",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_geomean",
+      "label": "Media geométrica del grupo en la ronda",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_sd_log",
+      "label": "Diversidad: desviación estándar de ln(estimación) en el grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "truth",
+      "label": "Valor verdadero",
+      "scale": "ratio"
+    }
+  ]
+}

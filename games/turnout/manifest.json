@@ -1,0 +1,45 @@
+{
+  "key": "turnout",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Turnout\\TurnoutGame",
+  "family": "F5",
+  "players": {"min": 2, "max": 12, "group_size": 6},
+  "roles": ["team_a", "team_b"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner", "stranger"],
+  "timeout_policies": ["default_action", "bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "participation_game", "category": "G", "type": "classic",
+      "title": {"es": "Juego de Participación Ciudadana (votar o abstenerse)", "en": "Citizen Participation (Voter Turnout Game)"},
+      "summary": {"es": "Dos grupos de electores apoyan opciones distintas. Votar tiene un costo y el beneficio llega a todo el grupo ganador, haya votado o no. Es la paradoja del voto en el laboratorio, con regla de mayoría o de representación proporcional (Schram y Sonnemans, 1996)."},
+      "fixed": {}, "no": 117, "also": [], "icon": "ballot"
+    }
+  ],
+  "parameters": {
+    "team_a": {"type": "int", "label": "Integrantes del grupo A", "min": 1, "max": 6, "default": 3},
+    "team_b": {"type": "int", "label": "Integrantes del grupo B", "min": 1, "max": 6, "default": 3},
+    "rule": {"type": "enum", "label": "Regla de elección", "values": {"wta": "Mayoría: el grupo con más votos gana todo (empate por sorteo)", "pr": "Proporcional: cada grupo recibe el premio en proporción a sus votos"}, "default": "wta"},
+    "cost": {"type": "int", "label": "Costo de votar (lo que conserva quien se abstiene)", "min": 0, "max": 10000, "default": 10},
+    "prize": {"type": "int", "label": "Premio por integrante del grupo ganador", "min": 1, "max": 10000, "default": 25},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "adaptive": {"name": "Adaptativo", "description": "Vota en la primera ronda; luego repite lo que hizo si su grupo ganó y lo cambia si perdió."},
+    "voter": {"name": "Siempre vota", "description": "Vota en todas las rondas."},
+    "abstainer": {"name": "Nunca vota", "description": "Se abstiene siempre."},
+    "random": {"name": "Aleatorio", "description": "Vota con probabilidad 0,5."}
+  },
+  "variables": [
+    {"code": "team", "label": "Grupo", "scale": "nominal", "values": {"A": "Grupo A", "B": "Grupo B"}},
+    {"code": "vote", "label": "Votó", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "team_votes", "label": "Votos de su grupo", "scale": "ratio"},
+    {"code": "rival_votes", "label": "Votos del otro grupo", "scale": "ratio"},
+    {"code": "won", "label": "Su grupo ganó (regla de mayoría)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "share", "label": "Proporción de votos de su grupo", "scale": "ratio"},
+    {"code": "rule", "label": "Regla", "scale": "nominal", "values": {"wta": "Mayoría", "pr": "Proporcional"}},
+    {"code": "team_size", "label": "Tamaño de su grupo", "scale": "ratio"},
+    {"code": "rival_size", "label": "Tamaño del otro grupo", "scale": "ratio"}
+  ]
+}

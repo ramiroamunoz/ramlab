@@ -1,0 +1,50 @@
+{
+  "key": "posted_offer",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\PostedOffer\\PostedOfferGame",
+  "family": "F9",
+  "players": {"min": 2, "max": 6, "group_size": 3},
+  "roles": ["seller"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner", "stranger"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "price_formation", "category": "B", "type": "classic",
+      "title": {"es": "Juego de Formación de Precios (mercado de precios publicados)", "en": "Price Formation (Posted-Offer Market)"},
+      "summary": {"es": "Cada vendedor publica un precio y la cantidad que está dispuesto a vender; compradores simulados compran primero a los precios más bajos. Permite comparar los precios observados con el equilibrio competitivo y medir la eficiencia del mercado (Ketcham, Smith y Williams, 1984)."},
+      "fixed": {}, "no": 38, "also": [], "icon": "pricetag"
+    }
+  ],
+  "parameters": {
+    "group_size": {"type": "int", "label": "Vendedores por mercado", "min": 2, "max": 6, "default": 3},
+    "units": {"type": "int", "label": "Unidades que puede vender cada vendedor", "min": 1, "max": 5, "default": 3},
+    "c0": {"type": "int", "label": "Costo de la primera unidad del vendedor A", "min": 0, "max": 1000, "default": 20},
+    "cstep": {"type": "int", "label": "Aumento del costo de cada unidad adicional", "min": 0, "max": 500, "default": 20},
+    "cspread": {"type": "int", "label": "Diferencia de costos entre un vendedor y el siguiente", "min": 0, "max": 100, "default": 5},
+    "buyer_units": {"type": "int", "label": "Unidades que demandan los compradores simulados (0 = cuatro por vendedor)", "min": 0, "max": 40, "default": 0},
+    "vmax": {"type": "int", "label": "Valor de la unidad más valorada por los compradores", "min": 1, "max": 2000, "default": 100},
+    "vmin": {"type": "int", "label": "Valor de la unidad menos valorada", "min": 0, "max": 2000, "default": 20},
+    "pmax": {"type": "int", "label": "Precio máximo que se puede publicar", "min": 1, "max": 2000, "default": 150},
+    "show_prices": {"type": "bool", "label": "Mostrar los precios de los demás vendedores al final de la ronda", "default": true},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "competitive": {"name": "Competitivo", "description": "Publica el precio de equilibrio competitivo y ofrece las unidades que le dan ganancia a ese precio."},
+    "markup": {"name": "Con margen", "description": "Publica un precio 15 unidades por encima del equilibrio competitivo."},
+    "undercut": {"name": "Rebaja", "description": "Publica una unidad menos que el precio más bajo de sus competidores en la ronda anterior, sin vender por debajo de su costo."},
+    "random": {"name": "Aleatorio", "description": "Publica un precio al azar entre su primer costo y el valor más alto de los compradores."}
+  },
+  "variables": [
+    {"code": "price", "label": "Precio publicado", "scale": "ratio"},
+    {"code": "qty_offered", "label": "Unidades ofrecidas", "scale": "ratio"},
+    {"code": "units_sold", "label": "Unidades vendidas", "scale": "ratio"},
+    {"code": "ce_price_low", "label": "Límite inferior del precio de equilibrio competitivo", "scale": "ratio"},
+    {"code": "ce_price_high", "label": "Límite superior del precio de equilibrio competitivo", "scale": "ratio"},
+    {"code": "price_dev_ce", "label": "Precio publicado menos el punto medio del equilibrio competitivo", "scale": "interval"},
+    {"code": "market_mean_price", "label": "Precio medio de las unidades vendidas en el mercado", "scale": "ratio"},
+    {"code": "market_units", "label": "Unidades vendidas en el mercado", "scale": "ratio"},
+    {"code": "efficiency_pct", "label": "Excedente logrado sobre el máximo posible (%)", "scale": "ratio"}
+  ]
+}

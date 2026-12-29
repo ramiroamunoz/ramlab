@@ -1,0 +1,141 @@
+{
+  "key": "minimal_group",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\MinimalGroup\\MinimalGroupGame",
+  "family": "F2",
+  "players": {
+    "min": 4,
+    "max": 200,
+    "group_size": 0
+  },
+  "roles": [
+    "member"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "engine_fixed": {
+    "matching": "partner"
+  },
+  "publishes": [
+    {
+      "key": "group_identity",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Identidad Grupal (paradigma del grupo mínimo)",
+        "en": "Group Identity (minimal group paradigm)"
+      },
+      "summary": {
+        "es": "Los participantes se dividen en dos grupos según un criterio trivial, la preferencia entre dos estilos de imágenes abstractas, y luego reparten puntos entre personas anónimas de su grupo y del otro. Basta esa categorización mínima para que aparezca el favoritismo hacia el propio grupo."
+      },
+      "fixed": {},
+      "no": 66,
+      "also": [],
+      "icon": "shapes"
+    }
+  ],
+  "parameters": {
+    "assignment": {
+      "type": "enum",
+      "label": "Formación de los grupos",
+      "values": {
+        "preference": "Según el estilo preferido (con equilibrio al azar si un grupo queda con menos de 2)",
+        "random": "Al azar, informando que es al azar"
+      },
+      "default": "preference"
+    },
+    "pairs": {
+      "type": "int",
+      "label": "Pares de imágenes para elegir",
+      "min": 3,
+      "max": 10,
+      "default": 6
+    },
+    "pot": {
+      "type": "int",
+      "label": "Puntos a repartir en cada decisión",
+      "min": 2,
+      "max": 1000,
+      "default": 20
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "favor": {
+      "name": "Favorece a su grupo",
+      "description": "En los repartos entre grupos da el 70 % a su grupo; dentro de un mismo grupo reparte por mitades."
+    },
+    "fair": {
+      "name": "Equitativo",
+      "description": "Reparte siempre por mitades."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Elige estilos y repartos al azar."
+    }
+  },
+  "variables": [
+    {
+      "code": "assignment",
+      "label": "Formación de los grupos",
+      "scale": "nominal",
+      "values": {
+        "preference": "Por preferencia",
+        "random": "Al azar"
+      }
+    },
+    {
+      "code": "my_group",
+      "label": "Grupo asignado",
+      "scale": "nominal",
+      "values": {
+        "G": "Geométrico",
+        "O": "Orgánico"
+      }
+    },
+    {
+      "code": "pref_geometric",
+      "label": "Pares en que prefirió la imagen geométrica",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_size_own",
+      "label": "Integrantes de su grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "ingroup_share",
+      "label": "Proporción media dada al propio grupo en repartos entre grupos (%)",
+      "scale": "ratio"
+    },
+    {
+      "code": "in_in_gap",
+      "label": "Diferencia absoluta media en repartos entre dos del propio grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "out_out_gap",
+      "label": "Diferencia absoluta media en repartos entre dos del otro grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "received",
+      "label": "Puntos recibidos de los repartos de los demás",
+      "scale": "ratio"
+    }
+  ]
+}

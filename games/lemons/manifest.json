@@ -1,0 +1,53 @@
+{
+  "key": "lemons",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Lemons\\LemonsGame",
+  "family": "F8",
+  "players": {"min": 2, "max": 12, "group_size": 7},
+  "roles": ["seller", "buyer"],
+  "turn_pattern": "sequential",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner", "stranger"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "lemons_market", "category": "B", "type": "classic",
+      "title": {"es": "Mercado de los Limones", "en": "Market for Lemons"},
+      "summary": {"es": "Los vendedores eligen la calidad y el precio de su producto; los compradores solo ven el precio. Muestra cómo la información oculta empuja el mercado hacia la calidad más baja (Akerlof, 1970), en la versión de aula de Holt y Sherman (1999)."},
+      "fixed": {}, "no": 33, "also": [35], "icon": "lemon"
+    },
+    {
+      "key": "asymmetric_information_market", "category": "B", "type": "didactic",
+      "title": {"es": "Mercado con Información Asimétrica y Certificación", "en": "Asymmetric Information Market with Certification"},
+      "summary": {"es": "El mismo mercado de calidades ocultas, pero cada vendedor puede pagar una certificación que revela la calidad de su producto. Permite estudiar si la información verificable recupera la calidad y la eficiencia del mercado."},
+      "fixed": {"info": "certify"}, "no": 32, "also": [], "icon": "certificate"
+    }
+  ],
+  "parameters": {
+    "info": {"type": "enum", "label": "Información de los compradores", "values": {"hidden": "Solo ven el precio (calidad oculta)", "full": "Ven precio y calidad (control)", "certify": "Ven la calidad solo si el vendedor la certifica"}, "default": "hidden"},
+    "sellers": {"type": "int", "label": "Vendedores por mercado", "min": 1, "max": 5, "default": 3},
+    "buyers": {"type": "int", "label": "Compradores por mercado", "min": 1, "max": 8, "default": 4},
+    "max_units": {"type": "int", "label": "Unidades que puede vender cada vendedor", "min": 1, "max": 3, "default": 2},
+    "cert_cost": {"type": "int", "label": "Costo de la certificación", "min": 0, "max": 100, "default": 5, "show_if": {"info": "certify"}},
+    "pmax": {"type": "int", "label": "Precio máximo", "min": 50, "max": 500, "default": 150},
+    "reveal_after": {"type": "bool", "label": "Revelar la calidad comprada al final de la ronda", "default": true},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "rational": {"name": "Racional", "description": "Vendedor: ofrece la calidad que el comprador puede verificar (si no puede, la más baja) a un precio cercano a su valor. Comprador: si no ve la calidad, supone la más baja."},
+    "naive": {"name": "Confiado", "description": "Vendedor: ofrece calidad media a un precio justo. Comprador: si no ve la calidad, supone calidad media."},
+    "random": {"name": "Aleatorio", "description": "Elige calidad, precio y compra al azar dentro de lo razonable."}
+  },
+  "variables": [
+    {"code": "is_seller", "label": "Vendedor", "scale": "nominal", "values": {"1": "Vendedor", "0": "Comprador"}},
+    {"code": "grade", "label": "Calidad ofrecida (vendedor) o comprada (comprador)", "scale": "ordinal", "values": {"1": "Baja", "2": "Media", "3": "Alta"}},
+    {"code": "price", "label": "Precio ofrecido (vendedor) o pagado (comprador)", "scale": "ratio"},
+    {"code": "certified", "label": "Oferta certificada", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "units_sold", "label": "Unidades vendidas (vendedor)", "scale": "ratio"},
+    {"code": "bought", "label": "Compró una unidad (comprador)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "buy_order", "label": "Turno de compra (1 = primero)", "scale": "ordinal"},
+    {"code": "info_hidden", "label": "Calidad no visible sin certificación", "scale": "nominal", "values": {"1": "Oculta o certificable", "0": "Visible"}},
+    {"code": "mean_grade_offered", "label": "Calidad media ofrecida en el mercado", "scale": "interval"},
+    {"code": "efficiency_pct", "label": "Excedente logrado sobre el máximo posible (%)", "scale": "ratio"}
+  ]
+}

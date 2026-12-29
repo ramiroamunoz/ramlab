@@ -1,0 +1,44 @@
+{
+  "key": "fishery",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Fishery\\FisheryGame",
+  "family": "F5",
+  "players": {"min": 2, "max": 10, "group_size": 4},
+  "roles": ["player"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "engine_fixed": {"matching": "partner", "payment_rule": "cumulative"},
+  "publishes": [
+    {
+      "key": "shared_resources", "category": "A", "type": "didactic",
+      "title": {"es": "Juego de Recursos Compartidos (pesquería)", "en": "Shared Renewable Resource (Fishery)"},
+      "summary": {"es": "Un grupo extrae ronda a ronda de un recurso renovable que se regenera según lo que queda. Si se extrae más de lo que el recurso repone, el stock cae y puede agotarse. Simulación didáctica de la tragedia de los comunes con dinámica de stock."},
+      "fixed": {}, "no": 16, "also": [123], "icon": "fish"
+    }
+  ],
+  "parameters": {
+    "group_size": {"type": "int", "label": "Integrantes por grupo", "min": 2, "max": 10, "default": 4},
+    "capacity": {"type": "int", "label": "Capacidad del recurso (stock inicial y máximo)", "min": 10, "max": 100000, "default": 100},
+    "growth": {"type": "decimal", "label": "Tasa de regeneración (logística)", "min": 0.05, "max": 2, "default": 0.5},
+    "max_harvest": {"type": "int", "label": "Extracción máxima por persona y ronda", "min": 1, "max": 100000, "default": 10},
+    "price": {"type": "decimal", "label": "Ganancia por unidad extraída", "min": 0.01, "max": 10000, "default": 1},
+    "unit": {"type": "string", "label": "Unidad de pago", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "sustainable": {"name": "Sostenible", "description": "Extrae su parte de la regeneración máxima sostenible del stock actual."},
+    "greedy": {"name": "Extractor máximo", "description": "Extrae siempre el máximo permitido."},
+    "conditional": {"name": "Condicional", "description": "Empieza de forma sostenible y luego extrae el promedio que extrajeron los demás en la ronda anterior."},
+    "random": {"name": "Aleatorio", "description": "Extrae una cantidad al azar entre cero y el máximo."}
+  },
+  "variables": [
+    {"code": "request", "label": "Extracción solicitada", "scale": "ratio"},
+    {"code": "harvest", "label": "Extracción obtenida (tras el racionamiento, si el stock no alcanzó)", "scale": "ratio"},
+    {"code": "stock_start", "label": "Stock al inicio de la ronda", "scale": "ratio"},
+    {"code": "group_harvest", "label": "Extracción total del grupo", "scale": "ratio"},
+    {"code": "stock_next", "label": "Stock al inicio de la ronda siguiente (tras la regeneración)", "scale": "ratio"},
+    {"code": "sustainable_share", "label": "Parte individual de la regeneración del stock actual", "scale": "ratio"},
+    {"code": "collapsed", "label": "El recurso quedó agotado", "scale": "nominal", "values": {"1": "Sí", "0": "No"}}
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "key": "serial_reproduction",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\SerialReproduction\\SerialReproductionGame",
+  "family": "F5",
+  "players": {
+    "min": 3,
+    "max": 8,
+    "group_size": 5
+  },
+  "roles": [
+    "link"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "default_action"
+  ],
+  "engine_fixed": {
+    "rounds": 1
+  },
+  "publishes": [
+    {
+      "key": "rumor_chain",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Rumores (cadena de reproducción serial)",
+        "en": "Rumor Chain (Serial Reproduction)"
+      },
+      "summary": {
+        "es": "Una noticia pasa de persona en persona: cada una la lee, la escribe de memoria y su versión es lo único que recibe la siguiente. Permite ver cómo el mensaje se acorta, conserva pocos detalles y se acomoda a lo esperable, como describieron Allport y Postman (1947)."
+      },
+      "fixed": {},
+      "no": 76,
+      "also": [
+        75
+      ],
+      "icon": "chain"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Personas en la cadena",
+      "min": 3,
+      "max": 8,
+      "default": 5
+    },
+    "read_seconds": {
+      "type": "int",
+      "label": "Tiempo máximo de lectura (segundos)",
+      "min": 15,
+      "max": 300,
+      "default": 60
+    },
+    "story": {
+      "type": "enum",
+      "label": "Mensaje inicial",
+      "values": {
+        "market": "Incidente en el mercado",
+        "campus": "Anuncio en la universidad"
+      },
+      "default": "market"
+    }
+  },
+  "bots": {
+    "leveler": {
+      "name": "Resume",
+      "description": "Conserva aproximadamente las dos terceras partes de las oraciones que recibe."
+    }
+  },
+  "variables": [
+    {
+      "code": "position",
+      "label": "Posición en la cadena (1 = leyó el original)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "story",
+      "label": "Mensaje inicial",
+      "scale": "nominal",
+      "values": {
+        "market": "Mercado",
+        "campus": "Universidad"
+      }
+    },
+    {
+      "code": "words_in",
+      "label": "Palabras del texto recibido",
+      "scale": "ratio"
+    },
+    {
+      "code": "words_out",
+      "label": "Palabras del texto escrito",
+      "scale": "ratio"
+    },
+    {
+      "code": "details_out",
+      "label": "Detalles clave del original presentes en su texto (codificación automática aproximada)",
+      "scale": "ratio"
+    },
+    {
+      "code": "details_total",
+      "label": "Detalles clave del original",
+      "scale": "ratio"
+    },
+    {
+      "code": "missing",
+      "label": "No escribió (se pasó el texto anterior)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    }
+  ]
+}

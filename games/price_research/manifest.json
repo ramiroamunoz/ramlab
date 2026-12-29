@@ -1,0 +1,243 @@
+{
+  "key": "price_research",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\PriceResearch\\PriceResearchGame",
+  "family": "F2",
+  "players": {
+    "min": 1,
+    "max": 1,
+    "group_size": 1
+  },
+  "roles": [
+    "respondent"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "publishes": [
+    {
+      "key": "price_sensitivity",
+      "category": "E",
+      "type": "classic",
+      "title": {
+        "es": "Sensibilidad al Precio (medidor de Van Westendorp)",
+        "en": "Price Sensitivity Meter (Van Westendorp)"
+      },
+      "summary": {
+        "es": "Cada participante indica a qué precio un producto le parece demasiado barato, barato, caro y demasiado caro. Las curvas acumuladas del grupo delimitan el rango de precios aceptables y los puntos de referencia del medidor."
+      },
+      "fixed": {
+        "method": "psm"
+      },
+      "no": 81,
+      "also": [],
+      "icon": "gauge"
+    },
+    {
+      "key": "willingness_to_pay",
+      "category": "E",
+      "type": "classic",
+      "title": {
+        "es": "Disposición a Pagar (mecanismo BDM)",
+        "en": "Willingness to Pay (BDM mechanism)"
+      },
+      "summary": {
+        "es": "Cada participante declara el máximo que pagaría por un producto; luego se sortea un precio y compra solo si ese precio no supera lo declarado. Con esta regla, declarar el verdadero máximo es lo más conveniente, y las respuestas del grupo forman una curva de demanda."
+      },
+      "fixed": {
+        "method": "bdm"
+      },
+      "no": 82,
+      "also": [],
+      "icon": "wallet"
+    },
+    {
+      "key": "stated_revealed",
+      "category": "E",
+      "type": "classic",
+      "title": {
+        "es": "Preferencias Declaradas frente a Reveladas (sesgo hipotético)",
+        "en": "Stated versus Revealed Preferences (Hypothetical Bias)"
+      },
+      "summary": {
+        "es": "Cada participante dice cuánto pagaría por un producto en una pregunta hipotética y luego declara su máximo con el mecanismo BDM, donde la respuesta tiene consecuencias. La diferencia entre ambas cifras es el sesgo hipotético (List y Gallet, 2001; Murphy et al., 2005)."
+      },
+      "fixed": {
+        "method": "sr"
+      },
+      "no": 98,
+      "also": [],
+      "icon": "scale-compare"
+    }
+  ],
+  "parameters": {
+    "method": {
+      "type": "enum",
+      "label": "Método",
+      "values": {
+        "psm": "Medidor de sensibilidad al precio (Van Westendorp)",
+        "bdm": "Disposición a pagar con el mecanismo BDM",
+        "sr": "Preferencia declarada (hipotética) y revelada (BDM)"
+      },
+      "default": "psm"
+    },
+    "product": {
+      "type": "string",
+      "label": "Producto o servicio evaluado",
+      "default": "Botella térmica de acero inoxidable de 750 ml",
+      "max_length": 120
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción que verán los participantes",
+      "default": "Mantiene bebidas frías durante 24 horas o calientes durante 12. Tapa hermética, libre de BPA y garantía de un año.",
+      "max_length": 1200,
+      "rows": 4
+    },
+    "price_min": {
+      "type": "int",
+      "label": "Precio mínimo admitido en las respuestas",
+      "min": 0,
+      "max": 1000000,
+      "default": 0
+    },
+    "price_max": {
+      "type": "int",
+      "label": "Precio máximo admitido en las respuestas",
+      "min": 1,
+      "max": 1000000,
+      "default": 400
+    },
+    "budget": {
+      "type": "int",
+      "label": "Presupuesto para la compra (BDM): se paga lo que no se gasta",
+      "min": 1,
+      "max": 1000000,
+      "default": 400,
+      "show_if": {
+        "method": [
+          "bdm",
+          "sr"
+        ]
+      }
+    },
+    "real_product": {
+      "type": "bool",
+      "label": "El producto se entregará realmente a quien compre (BDM)",
+      "default": false,
+      "show_if": {
+        "method": [
+          "bdm",
+          "sr"
+        ]
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": "Moneda",
+      "default": "Bs",
+      "max_length": 20
+    },
+    "order": {
+      "type": "enum",
+      "label": "Orden de las dos preguntas",
+      "values": {
+        "hyp_first": "Primero la hipotética, después la BDM",
+        "real_first": "Primero la BDM, después la hipotética",
+        "random": "Orden al azar por participante"
+      },
+      "default": "hyp_first",
+      "show_if": {
+        "method": "sr"
+      }
+    }
+  },
+  "bots": {
+    "typical": {
+      "name": "Respuesta típica",
+      "description": "Responde alrededor de la mitad del rango de precios, con dispersión aleatoria."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Responde valores al azar dentro del rango, respetando el orden lógico."
+    }
+  },
+  "variables": [
+    {
+      "code": "method",
+      "label": "Método",
+      "scale": "nominal",
+      "values": {
+        "psm": "Van Westendorp",
+        "bdm": "BDM",
+        "sr": "Declarada y revelada"
+      }
+    },
+    {
+      "code": "too_cheap",
+      "label": "Precio demasiado barato (duda de la calidad)",
+      "scale": "ratio"
+    },
+    {
+      "code": "cheap",
+      "label": "Precio barato, una buena compra",
+      "scale": "ratio"
+    },
+    {
+      "code": "expensive",
+      "label": "Precio caro, pero lo pensaría",
+      "scale": "ratio"
+    },
+    {
+      "code": "too_expensive",
+      "label": "Precio demasiado caro (no lo compraría)",
+      "scale": "ratio"
+    },
+    {
+      "code": "wtp",
+      "label": "Disposición a pagar declarada (BDM)",
+      "scale": "ratio"
+    },
+    {
+      "code": "bdm_price",
+      "label": "Precio sorteado (BDM)",
+      "scale": "ratio"
+    },
+    {
+      "code": "bought",
+      "label": "Compró en el sorteo BDM",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "wtp_hyp",
+      "label": "Precio máximo en la pregunta hipotética",
+      "scale": "ratio"
+    },
+    {
+      "code": "hyp_ratio",
+      "label": "Cociente hipotético / BDM (solo si la DAP BDM es mayor que 0)",
+      "scale": "ratio"
+    },
+    {
+      "code": "order",
+      "label": "Orden de las preguntas",
+      "scale": "nominal",
+      "values": {
+        "hyp_first": "Hipotética primero",
+        "real_first": "BDM primero"
+      }
+    }
+  ]
+}

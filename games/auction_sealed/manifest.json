@@ -1,0 +1,203 @@
+{
+  "key": "auction_sealed",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\AuctionSealed\\AuctionSealedGame",
+  "family": "F8",
+  "players": {
+    "min": 2,
+    "max": 10,
+    "group_size": 4
+  },
+  "roles": [
+    "bidder"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "auction_first_price",
+      "category": "B",
+      "type": "classic",
+      "title": {
+        "es": "Subasta de Primer Precio (sobre cerrado)",
+        "en": "First-Price Sealed-Bid Auction"
+      },
+      "summary": {
+        "es": "Cada postor conoce solo el valor privado que el objeto tiene para él y entrega una oferta secreta. Gana la oferta más alta y paga lo que ofreció. Permite estudiar el ajuste de la oferta por debajo del valor y la sobreoferta respecto del equilibrio."
+      },
+      "fixed": {
+        "format": "first"
+      },
+      "no": 23,
+      "also": [
+        25
+      ],
+      "icon": "envelope"
+    },
+    {
+      "key": "auction_second_price",
+      "category": "B",
+      "type": "classic",
+      "title": {
+        "es": "Subasta de Segundo Precio (Vickrey)",
+        "en": "Second-Price Sealed-Bid (Vickrey) Auction"
+      },
+      "summary": {
+        "es": "Gana la oferta secreta más alta, pero paga la segunda oferta más alta. Ofrecer el propio valor es una estrategia dominante; el juego muestra con qué frecuencia las personas la descubren y cuánto se desvían de ella."
+      },
+      "fixed": {
+        "format": "second"
+      },
+      "no": 24,
+      "also": [],
+      "icon": "envelope-two"
+    }
+  ],
+  "parameters": {
+    "format": {
+      "type": "enum",
+      "label": "Regla de precio",
+      "values": {
+        "first": "Primer precio: el ganador paga su oferta",
+        "second": "Segundo precio: el ganador paga la segunda oferta más alta"
+      },
+      "default": "first"
+    },
+    "group_size": {
+      "type": "int",
+      "label": "Postores por subasta",
+      "min": 2,
+      "max": 10,
+      "default": 4
+    },
+    "value_min": {
+      "type": "int",
+      "label": "Valor privado mínimo",
+      "min": 0,
+      "max": 100000,
+      "default": 0
+    },
+    "value_max": {
+      "type": "int",
+      "label": "Valor privado máximo",
+      "min": 1,
+      "max": 100000,
+      "default": 100
+    },
+    "endowment": {
+      "type": "int",
+      "label": "Saldo inicial por ronda (cubre posibles pérdidas)",
+      "min": 0,
+      "max": 100000,
+      "default": 0
+    },
+    "feedback": {
+      "type": "enum",
+      "label": "Información al final de cada ronda",
+      "values": {
+        "price": "Solo el precio pagado y si ganó",
+        "bids": "Todas las ofertas del grupo (anónimas)"
+      },
+      "default": "price"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "equilibrium": {
+      "name": "Equilibrio (neutral al riesgo)",
+      "description": "Primer precio: ofrece mín + (N−1)/N × (valor − mín). Segundo precio: ofrece su valor."
+    },
+    "truthful": {
+      "name": "Ofrece su valor",
+      "description": "Ofrece exactamente su valor privado en ambas reglas."
+    },
+    "overbid": {
+      "name": "Sobreoferta",
+      "description": "Primer precio: ofrece 0,85 × valor. Segundo precio: ofrece 1,1 × valor (hasta el máximo)."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Ofrece un monto al azar entre el mínimo y su valor."
+    }
+  },
+  "variables": [
+    {
+      "code": "format",
+      "label": "Regla de precio",
+      "scale": "nominal",
+      "values": {
+        "first": "Primer precio",
+        "second": "Segundo precio"
+      }
+    },
+    {
+      "code": "n_bidders",
+      "label": "Postores en la subasta",
+      "scale": "ratio"
+    },
+    {
+      "code": "value",
+      "label": "Valor privado del objeto para el participante",
+      "scale": "ratio"
+    },
+    {
+      "code": "bid",
+      "label": "Oferta entregada",
+      "scale": "ratio"
+    },
+    {
+      "code": "bid_value_ratio",
+      "label": "Oferta / valor",
+      "scale": "ratio"
+    },
+    {
+      "code": "eq_bid",
+      "label": "Oferta de equilibrio con neutralidad al riesgo",
+      "scale": "ratio"
+    },
+    {
+      "code": "won",
+      "label": "Ganó la subasta",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "price",
+      "label": "Precio pagado por el ganador del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "efficient",
+      "label": "Ganó quien tenía el valor más alto",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "revenue",
+      "label": "Ingreso del subastador en el grupo",
+      "scale": "ratio"
+    }
+  ]
+}

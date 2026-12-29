@@ -1,0 +1,42 @@
+{
+  "key": "third_party",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\ThirdParty\\ThirdPartyGame",
+  "family": "F3",
+  "players": {"min": 3, "max": 3, "group_size": 3},
+  "roles": ["dictator", "recipient", "third"],
+  "turn_pattern": "sequential",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "perfect_stranger", "partner"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "third_party_punishment", "category": "A", "type": "classic",
+      "title": {"es": "Juego de Castigo a Terceros", "en": "Third-Party Punishment Game"},
+      "summary": {"es": "Un dictador reparte dinero con un receptor mientras un tercero no afectado observa y puede pagar para castigarlo. Mide la disposición a hacer cumplir normas sociales aun cuando uno no es la víctima."},
+      "fixed": {}, "no": 13, "also": [71], "icon": "scale"
+    }
+  ],
+  "parameters": {
+    "endowment": {"type": "int", "label": "Dotación del dictador", "min": 10, "max": 100000, "default": 100},
+    "third_endowment": {"type": "int", "label": "Dotación del tercero", "min": 1, "max": 100000, "default": 50},
+    "step": {"type": "int", "label": "Escalón de las transferencias", "min": 1, "max": 100000, "default": 10},
+    "impact": {"type": "int", "label": "Reducción que causa cada punto de castigo", "min": 1, "max": 10, "default": 3},
+    "elicitation": {"type": "enum", "label": "Forma de decidir del tercero", "values": {"strategy": "Método de estrategia: castigo para cada transferencia posible", "direct": "Decisión directa tras ver la transferencia"}, "default": "strategy"},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "typical": {"name": "Típico", "description": "Como dictador transfiere el 40 % de la mitad de su dotación; como tercero asigna 2 puntos de castigo por cada escalón que falta para la mitad."},
+    "selfish": {"name": "Egoísta", "description": "No transfiere nada y nunca castiga."},
+    "fair": {"name": "Igualitario", "description": "Transfiere la mitad de la dotación y castiga 3 puntos por cada escalón que falta para la mitad."},
+    "random": {"name": "Aleatorio", "description": "Transfiere y castiga al azar dentro de lo permitido."}
+  },
+  "variables": [
+    {"code": "transfer", "label": "Transferencia del dictador al receptor", "scale": "ratio"},
+    {"code": "transfer_pct", "label": "Transferencia como proporción de la dotación (0–1)", "scale": "ratio"},
+    {"code": "points", "label": "Puntos de castigo aplicados al dictador", "scale": "ratio"},
+    {"code": "deduction", "label": "Reducción efectiva del pago del dictador", "scale": "ratio"},
+    {"code": "plan_mean", "label": "Castigo planeado promedio (método de estrategia; solo el tercero)", "scale": "ratio"},
+    {"code": "plan_at_zero", "label": "Castigo planeado si el dictador no transfiere nada (solo el tercero)", "scale": "ratio"}
+  ]
+}

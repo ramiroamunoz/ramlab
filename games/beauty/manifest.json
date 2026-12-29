@@ -1,0 +1,156 @@
+{
+  "key": "beauty",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Beauty\\BeautyGame",
+  "family": "F6",
+  "players": {
+    "min": 2,
+    "max": 200,
+    "group_size": 0
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner",
+    "stranger"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "publishes": [
+    {
+      "key": "beauty_contest",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Concurso de Belleza (adivinanza p-media)",
+        "en": "Beauty Contest (p-beauty guessing game)"
+      },
+      "summary": {
+        "es": "Cada participante elige un número; gana quien más se acerque a una fracción del promedio del grupo. Permite observar cuántos pasos de razonamiento estratégico realizan las personas."
+      },
+      "fixed": {},
+      "no": 10,
+      "also": [],
+      "icon": "target"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo (0 = toda la sala en un solo grupo)",
+      "min": 0,
+      "max": 60,
+      "default": 0
+    },
+    "p": {
+      "type": "enum",
+      "label": "Fracción p del promedio",
+      "values": {
+        "2/3": "2/3 del promedio",
+        "1/2": "1/2 del promedio",
+        "4/3": "4/3 del promedio"
+      },
+      "default": "2/3"
+    },
+    "statistic": {
+      "type": "enum",
+      "label": "Estadístico del grupo",
+      "values": {
+        "mean": "Promedio",
+        "median": "Mediana"
+      },
+      "default": "mean"
+    },
+    "upper": {
+      "type": "int",
+      "label": "Número máximo elegible",
+      "min": 10,
+      "max": 1000,
+      "default": 100
+    },
+    "prize": {
+      "type": "int",
+      "label": "Premio para quien gane (se divide si hay empate)",
+      "min": 1,
+      "max": 100000,
+      "default": 100
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "level1": {
+      "name": "Nivel 1",
+      "description": "Supone que los demás eligen al azar (promedio en la mitad del rango) y elige p veces ese valor."
+    },
+    "level0": {
+      "name": "Nivel 0",
+      "description": "Elige un número al azar en todo el rango."
+    },
+    "level2": {
+      "name": "Nivel 2",
+      "description": "Supone que los demás son de nivel 1 y elige p² veces la mitad del rango."
+    },
+    "nash": {
+      "name": "Equilibrio",
+      "description": "Elige el número de equilibrio: 0 cuando p < 1 y el máximo cuando p > 1."
+    }
+  },
+  "variables": [
+    {
+      "code": "guess",
+      "label": "Número elegido",
+      "scale": "ratio"
+    },
+    {
+      "code": "stat_value",
+      "label": "Promedio (o mediana) del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "target",
+      "label": "Número objetivo (p × estadístico)",
+      "scale": "ratio"
+    },
+    {
+      "code": "distance",
+      "label": "Distancia absoluta al objetivo",
+      "scale": "ratio"
+    },
+    {
+      "code": "won",
+      "label": "Ganó la ronda",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "level_k",
+      "label": "Nivel de razonamiento más cercano (heurístico: máximo/2 × pᵏ, k = 0–3)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "p_value",
+      "label": "Fracción p",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_n",
+      "label": "Integrantes del grupo",
+      "scale": "ratio"
+    }
+  ]
+}

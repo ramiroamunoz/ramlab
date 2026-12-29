@@ -1,0 +1,69 @@
+{
+  "key": "lotteries",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Lotteries\\LotteriesGame",
+  "family": "F1",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["decider"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "allais_paradox", "category": "C", "type": "classic",
+      "title": {"es": "Paradoja de Allais (efecto certeza)", "en": "Allais Paradox (Certainty Effect)"},
+      "summary": {"es": "Cuatro elecciones entre loterías tomadas de Kahneman y Tversky (1979). Muchas personas prefieren lo seguro cuando hay certeza y lo arriesgado cuando no la hay, aunque la utilidad esperada exija la misma elección en ambos pares."},
+      "fixed": {"task": "allais"}, "defaults": {"scale": 0.01}, "no": 59, "also": [], "icon": "percent"
+    },
+    {
+      "key": "loss_aversion", "category": "C", "type": "classic",
+      "title": {"es": "Aversión a la Pérdida (loterías mixtas)", "en": "Loss Aversion (Mixed Lotteries)"},
+      "summary": {"es": "Seis loterías con 50 % de ganar 6 y 50 % de perder entre 2 y 7: la persona acepta o rechaza cada una. La pérdida más alta que acepta estima su aversión a la pérdida (Gächter, Johnson y Herrmann, 2022)."},
+      "fixed": {"task": "loss"}, "defaults": {"scale": 1, "base": 10, "shuffle": false}, "no": 43, "also": [], "icon": "trend-down"
+    },
+    {
+      "key": "ellsberg_paradox", "category": "C", "type": "classic",
+      "title": {"es": "Paradoja de Ellsberg (aversión a la ambigüedad)", "en": "Ellsberg Paradox (Ambiguity Aversion)"},
+      "summary": {"es": "Apuestas sobre urnas de composición conocida y desconocida. Preferir la urna conocida tanto para apostar al rojo como al negro revela aversión a la ambigüedad, incompatible con cualquier probabilidad subjetiva (Ellsberg, 1961)."},
+      "fixed": {"task": "ellsberg"}, "defaults": {"scale": 1}, "no": 60, "also": [], "icon": "urn-q"
+    }
+  ],
+  "parameters": {
+    "task": {"type": "enum", "label": "Tarea", "values": {"allais": "Paradoja de Allais", "loss": "Aversión a la pérdida", "ellsberg": "Paradoja de Ellsberg"}, "default": "allais"},
+    "shuffle": {"type": "bool", "label": "Presentar las elecciones en orden aleatorio", "default": true},
+    "pay": {"type": "bool", "label": "Pagar una elección sorteada (si no, las elecciones son hipotéticas)", "default": false},
+    "scale": {"type": "decimal", "label": "Multiplicador del pago (pago = resultado de la lotería × multiplicador)", "min": 0.0001, "max": 1000, "default": 1, "show_if": {"pay": true}},
+    "base": {"type": "int", "label": "Monto inicial (cubre posibles pérdidas)", "min": 0, "max": 10000, "default": 0, "show_if": {"pay": true}},
+    "prize": {"type": "int", "label": "Premio de cada apuesta ganadora (Ellsberg)", "min": 1, "max": 100000, "default": 100, "show_if": {"task": "ellsberg"}},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "expected_value": {"name": "Valor esperado", "description": "Elige siempre la opción de mayor valor esperado; en Ellsberg elige de forma coherente con una probabilidad subjetiva de 1/2 y 1/3."},
+    "prospect": {"name": "Teoría prospectiva", "description": "Reproduce las elecciones mayoritarias publicadas: lo seguro con certeza, lo arriesgado sin ella, aversión a la pérdida cercana a 2 y aversión a la ambigüedad."},
+    "random": {"name": "Aleatorio", "description": "Elige al azar en cada elección."}
+  },
+  "variables": [
+    {"code": "task", "label": "Tarea", "scale": "nominal", "values": {"allais": "Allais", "loss": "Aversión a la pérdida", "ellsberg": "Ellsberg"}},
+    {"code": "allais_p1_sure", "label": "Allais 1: eligió los 2.400 seguros (B)", "scale": "nominal", "values": {"1": "B (seguro)", "0": "A"}, "task": "allais"},
+    {"code": "allais_p2_d", "label": "Allais 2: eligió 2.400 con 34 % (D)", "scale": "nominal", "values": {"1": "D", "0": "C"}, "task": "allais"},
+    {"code": "allais_p3_sure", "label": "Allais 3: eligió los 3.000 seguros (B)", "scale": "nominal", "values": {"1": "B (seguro)", "0": "A"}, "task": "allais"},
+    {"code": "allais_p4_d", "label": "Allais 4: eligió 3.000 con 25 % (D)", "scale": "nominal", "values": {"1": "D", "0": "C"}, "task": "allais"},
+    {"code": "common_consequence_violation", "label": "Violación de consecuencia común (B en 1 y C en 2)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "allais"},
+    {"code": "common_ratio_violation", "label": "Violación de razón común (B en 3 y C en 4)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "allais"},
+    {"code": "la_accepted", "label": "Loterías mixtas aceptadas (0 a 6)", "scale": "ratio", "task": "loss"},
+    {"code": "la_max_loss", "label": "Pérdida más alta aceptada (0 si rechaza todas)", "scale": "ratio", "task": "loss"},
+    {"code": "la_consistent", "label": "Elecciones monótonas (un solo cambio)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "loss"},
+    {"code": "la_lambda_upper", "label": "Cota superior de la aversión a la pérdida (6 / pérdida más alta aceptada)", "scale": "ratio", "task": "loss"},
+    {"code": "la_averse", "label": "Rechaza la lotería con pérdida de 5 (aversión a la pérdida > 1,2)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "loss"},
+    {"code": "ell_red_known", "label": "Ellsberg 1: apuesta al rojo en la urna conocida", "scale": "nominal", "values": {"1": "Conocida", "0": "Desconocida"}, "task": "ellsberg"},
+    {"code": "ell_black_known", "label": "Ellsberg 2: apuesta al negro en la urna conocida", "scale": "nominal", "values": {"1": "Conocida", "0": "Desconocida"}, "task": "ellsberg"},
+    {"code": "ambiguity_averse", "label": "Urna conocida en ambas apuestas", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "ellsberg"},
+    {"code": "ambiguity_seeking", "label": "Urna desconocida en ambas apuestas", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "ellsberg"},
+    {"code": "ell3_red", "label": "Ellsberg 3: apuesta al rojo (I) frente al negro (II)", "scale": "nominal", "values": {"1": "Rojo (I)", "0": "Negro (II)"}, "task": "ellsberg"},
+    {"code": "ell4_black_yellow", "label": "Ellsberg 4: apuesta a negro o amarillo (IV) frente a rojo o amarillo (III)", "scale": "nominal", "values": {"1": "Negro o amarillo (IV)", "0": "Rojo o amarillo (III)"}, "task": "ellsberg"},
+    {"code": "ellsberg_pattern", "label": "Patrón de Ellsberg con tres colores (I y IV)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "ellsberg"},
+    {"code": "paid_item", "label": "Elección sorteada para el pago", "scale": "nominal"},
+    {"code": "paid_outcome", "label": "Resultado de la lotería pagada (antes del multiplicador)", "scale": "ratio"}
+  ]
+}

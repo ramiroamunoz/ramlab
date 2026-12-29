@@ -1,0 +1,39 @@
+{
+  "key": "compromise",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Compromise\\CompromiseGame",
+  "family": "F2",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["respondent"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "product_choice_compromise", "category": "E", "type": "classic",
+      "title": {"es": "Juego de Elección de Productos (efecto compromiso)", "en": "Product Choice (Compromise Effect)"},
+      "summary": {"es": "La persona elige entre dos o tres versiones de un producto que intercambian precio por calidad. Cuando una opción queda en el medio, gana participación aunque las demás no cambien: el efecto compromiso (Simonson, 1989)."},
+      "fixed": {}, "no": 85, "also": [], "icon": "sliders"
+    }
+  ],
+  "parameters": {
+    "condition": {"type": "enum", "label": "Asignación de la condición en cada producto", "values": {"random": "Al azar por participante y producto (par bajo, par alto o trío)", "pair_low": "Siempre el par económico (X, Y)", "pair_high": "Siempre el par superior (Y, Z)", "triple": "Siempre las tres opciones"}, "default": "random"},
+    "currency": {"type": "string", "label": "Moneda de los precios", "default": "Bs", "max_length": 10}
+  },
+  "bots": {
+    "compromise": {"name": "Busca el término medio", "description": "Con tres opciones elige la del medio; con dos, elige al azar."},
+    "stable": {"name": "Preferencia estable", "description": "Elige siempre Y si está disponible; si no, la más barata."},
+    "random": {"name": "Aleatorio", "description": "Elige al azar entre las opciones presentes."}
+  },
+  "variables": [
+    {"code": "cond_internet", "label": "Plan de internet: condición", "scale": "nominal", "values": {"pair_low": "X y Y", "pair_high": "Y y Z", "triple": "X, Y y Z"}},
+    {"code": "choice_internet", "label": "Plan de internet: opción elegida", "scale": "nominal", "values": {"X": "X (económica)", "Y": "Y (intermedia)", "Z": "Z (superior)"}},
+    {"code": "cond_apartment", "label": "Departamento: condición", "scale": "nominal", "values": {"pair_low": "X y Y", "pair_high": "Y y Z", "triple": "X, Y y Z"}},
+    {"code": "choice_apartment", "label": "Departamento: opción elegida", "scale": "nominal", "values": {"X": "X (económica)", "Y": "Y (intermedia)", "Z": "Z (superior)"}},
+    {"code": "cond_phone", "label": "Celular: condición", "scale": "nominal", "values": {"pair_low": "X y Y", "pair_high": "Y y Z", "triple": "X, Y y Z"}},
+    {"code": "choice_phone", "label": "Celular: opción elegida", "scale": "nominal", "values": {"X": "X (económica)", "Y": "Y (intermedia)", "Z": "Z (superior)"}},
+    {"code": "chose_middle", "label": "Elecciones de Y en los productos con tres opciones", "scale": "ratio"},
+    {"code": "n_triple", "label": "Productos en los que vio tres opciones", "scale": "ratio"}
+  ]
+}

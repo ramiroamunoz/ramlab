@@ -1,0 +1,63 @@
+{
+  "key": "oligopoly",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Oligopoly\\OligopolyGame",
+  "family": "F9",
+  "players": {"min": 2, "max": 6, "group_size": 2},
+  "roles": ["firm", "leader", "follower"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "partner", "perfect_stranger"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "cournot_competition", "category": "B", "type": "classic",
+      "title": {"es": "Competencia de Cantidades (Cournot)", "en": "Cournot Quantity Competition"},
+      "summary": {"es": "Cada empresa elige cuánto producir; el precio de mercado baja cuanto más se produce en total. Permite comparar el equilibrio de Cournot con la colusión y con la competencia perfecta, y ver cómo cambia la rivalidad con el número de empresas."},
+      "fixed": {"mode": "cournot"}, "no": 29, "also": [], "icon": "factory"
+    },
+    {
+      "key": "stackelberg_leadership", "category": "B", "type": "classic",
+      "title": {"es": "Competencia con Liderazgo (Stackelberg)", "en": "Stackelberg Leadership"},
+      "summary": {"es": "Una empresa líder decide primero cuánto producir y las seguidoras deciden después de verla. La teoría predice una ventaja para quien mueve primero y una producción total mayor que en Cournot."},
+      "fixed": {"mode": "stackelberg"}, "no": 30, "also": [], "icon": "podium"
+    },
+    {
+      "key": "monopolistic_competition", "category": "B", "type": "didactic",
+      "title": {"es": "Competencia Monopolística (precios con productos diferenciados)", "en": "Monopolistic Competition"},
+      "summary": {"es": "Cada empresa fija el precio de un producto parecido pero no idéntico al de las demás: si cobra más, pierde parte de su clientela, pero no toda. Muestra el equilibrio de precios por encima del costo y el incentivo a coludir."},
+      "fixed": {"mode": "differentiated"}, "defaults": {"cost": 10}, "no": 31, "also": [], "icon": "storefront"
+    }
+  ],
+  "parameters": {
+    "mode": {"type": "enum", "label": "Tipo de competencia", "values": {"cournot": "Cantidades simultáneas (Cournot)", "stackelberg": "Cantidades con líder (Stackelberg)", "differentiated": "Precios con productos diferenciados"}, "default": "cournot"},
+    "group_size": {"type": "int", "label": "Empresas por mercado", "min": 2, "max": 6, "default": 2},
+    "a": {"type": "int", "label": "Precio máximo de la demanda (a en P = a − b·Q)", "min": 2, "max": 100000, "default": 100, "show_if": {"mode": ["cournot", "stackelberg"]}},
+    "b": {"type": "decimal", "label": "Pendiente de la demanda (b)", "min": 0.01, "max": 1000, "default": 1, "show_if": {"mode": ["cournot", "stackelberg"]}},
+    "cost": {"type": "decimal", "label": "Costo por unidad", "min": 0, "max": 100000, "default": 1},
+    "qmax": {"type": "int", "label": "Producción máxima por empresa", "min": 1, "max": 100000, "default": 100, "show_if": {"mode": ["cournot", "stackelberg"]}},
+    "alpha": {"type": "decimal", "label": "Demanda base de cada producto (α en q = α − β·p + γ·p̄)", "min": 1, "max": 100000, "default": 60, "show_if": {"mode": ["differentiated"]}},
+    "beta": {"type": "decimal", "label": "Sensibilidad a su propio precio (β)", "min": 0.01, "max": 1000, "default": 2, "show_if": {"mode": ["differentiated"]}},
+    "gamma": {"type": "decimal", "label": "Sensibilidad al precio promedio de las demás (γ, menor que β)", "min": 0, "max": 1000, "default": 1, "show_if": {"mode": ["differentiated"]}},
+    "pmax": {"type": "int", "label": "Precio máximo permitido", "min": 1, "max": 100000, "default": 60, "show_if": {"mode": ["differentiated"]}},
+    "show_others": {"type": "bool", "label": "Mostrar la decisión de cada competidora al final de la ronda", "default": true},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "nash": {"name": "Equilibrio", "description": "Elige la cantidad o el precio del equilibrio de Nash (o del equilibrio perfecto, si es seguidora en Stackelberg)."},
+    "best_reply": {"name": "Mejor respuesta", "description": "Responde de forma óptima a lo que hicieron las demás en la ronda anterior."},
+    "collusive": {"name": "Colusivo", "description": "Elige su parte del resultado que maximiza la ganancia conjunta."},
+    "imitator": {"name": "Imitador", "description": "Copia la decisión de la empresa que más ganó en la ronda anterior."}
+  },
+  "variables": [
+    {"code": "choice", "label": "Decisión de la empresa (cantidad o precio)", "scale": "ratio"},
+    {"code": "is_leader", "label": "Empresa líder (Stackelberg)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "is_price", "label": "La decisión es un precio (productos diferenciados)", "scale": "nominal", "values": {"1": "Precio", "0": "Cantidad"}},
+    {"code": "market_total", "label": "Cantidad total del mercado (o precio promedio, con productos diferenciados)", "scale": "ratio"},
+    {"code": "market_price", "label": "Precio de mercado (o precio propio, con productos diferenciados)", "scale": "ratio"},
+    {"code": "sales", "label": "Unidades vendidas", "scale": "ratio"},
+    {"code": "nash_choice", "label": "Decisión de equilibrio para esta empresa", "scale": "ratio"},
+    {"code": "collusive_choice", "label": "Decisión colusiva para esta empresa", "scale": "ratio"},
+    {"code": "group_size", "label": "Empresas en el mercado", "scale": "ratio"}
+  ]
+}

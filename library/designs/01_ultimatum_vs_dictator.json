@@ -1,0 +1,43 @@
+{
+  "key": "ultimatum_vs_dictator",
+  "title": "Ultimátum frente a Dictador: ¿generosidad o estrategia?",
+  "game": "ultimatum",
+  "question": "¿Cuánto de lo que ofrece un proponente se debe al miedo a un rechazo y cuánto a la equidad?",
+  "summary": "Las mismas parejas reparten la misma dotación; en una condición el receptor puede rechazar (Ultimátum) y en la otra no (Dictador). La diferencia entre ambas ofertas medias estima la parte estratégica de la generosidad.",
+  "engine": {
+    "rounds": 1,
+    "modality": "pairs"
+  },
+  "params": {
+    "endowment": 100,
+    "step": 10,
+    "elicitation": "direct",
+    "frame": "neutral"
+  },
+  "conditions": [
+    {
+      "code": "ultimatum",
+      "title": "Ultimátum (el receptor puede rechazar)",
+      "params": {
+        "veto": true
+      }
+    },
+    {
+      "code": "dictator",
+      "title": "Dictador (sin rechazo)",
+      "params": {
+        "veto": false
+      }
+    }
+  ],
+  "expected": "Forsythe, Horowitz, Savin y Sefton (1994) encontraron que los dictadores entregan menos que los proponentes del Ultimátum, pero mucho más que cero.",
+  "minimum": "Al menos 20 parejas por condición para comparar medias con alguna precisión; en clase, cualquier número par sirve para la discusión.",
+  "notes": [
+    "Compare la oferta media y la distribución de ofertas en el panel «Análisis» › Comparar grupos, eligiendo la condición como grupo.",
+    "Con una sola ronda cada persona decide una vez; si usa varias rondas, elija extraños perfectos para evitar reputación."
+  ],
+  "references": [
+    "Forsythe, R., Horowitz, J. L., Savin, N. E., & Sefton, M. (1994). Fairness in simple bargaining experiments. *Games and Economic Behavior, 6*(3), 347–369. https://doi.org/10.1006/game.1994.1021"
+  ],
+  "order": 1
+}

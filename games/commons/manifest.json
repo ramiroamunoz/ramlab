@@ -1,0 +1,145 @@
+{
+  "key": "commons",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Commons\\CommonsGame",
+  "family": "F5",
+  "players": {
+    "min": 2,
+    "max": 12,
+    "group_size": 8
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "partner",
+    "stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "common_pool_resource",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Bienes Comunes",
+        "en": "Common-Pool Resource Game"
+      },
+      "summary": {
+        "es": "Cada integrante reparte fichas entre un mercado seguro y un recurso común cuyo rendimiento por ficha cae cuanto más se invierte en él. Reproduce el diseño de Ostrom, Gardner y Walker: la sobreexplotación disipa la renta del recurso."
+      },
+      "fixed": {},
+      "no": 15,
+      "also": [
+        119
+      ],
+      "icon": "well"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo",
+      "min": 2,
+      "max": 12,
+      "default": 8
+    },
+    "tokens": {
+      "type": "int",
+      "label": "Fichas por integrante y ronda",
+      "min": 1,
+      "max": 1000,
+      "default": 25
+    },
+    "a": {
+      "type": "decimal",
+      "label": "Coeficiente a de la producción F(X) = aX − bX²",
+      "min": 0.1,
+      "max": 10000,
+      "default": 23
+    },
+    "b": {
+      "type": "decimal",
+      "label": "Coeficiente b de la producción F(X) = aX − bX²",
+      "min": 0.01,
+      "max": 100,
+      "default": 0.25
+    },
+    "outside": {
+      "type": "decimal",
+      "label": "Rendimiento de cada ficha en el mercado seguro (w)",
+      "min": 0,
+      "max": 10000,
+      "default": 5
+    },
+    "show_total": {
+      "type": "bool",
+      "label": "Informar la inversión total del grupo al final de cada ronda",
+      "default": true
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "centavos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "nash": {
+      "name": "Equilibrio de Nash",
+      "description": "Invierte en el recurso la cantidad del equilibrio simétrico de Nash."
+    },
+    "optimal": {
+      "name": "Óptimo del grupo",
+      "description": "Invierte la parte que le corresponde de la inversión que maximiza la ganancia del grupo."
+    },
+    "greedy": {
+      "name": "Explotador",
+      "description": "Invierte todas sus fichas en el recurso común."
+    },
+    "adaptive": {
+      "name": "Adaptativo",
+      "description": "Empieza en el equilibrio de Nash y luego se mueve hacia el promedio que invirtieron los demás en la ronda anterior."
+    }
+  },
+  "variables": [
+    {
+      "code": "invest",
+      "label": "Fichas invertidas en el recurso común",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_invest",
+      "label": "Inversión total del grupo en el recurso",
+      "scale": "ratio"
+    },
+    {
+      "code": "return_per_token",
+      "label": "Rendimiento medio por ficha en el recurso (a − bX)",
+      "scale": "ratio"
+    },
+    {
+      "code": "rent_pct",
+      "label": "Renta del recurso obtenida como % de la renta máxima",
+      "scale": "ratio"
+    },
+    {
+      "code": "nash_invest",
+      "label": "Inversión individual del equilibrio de Nash",
+      "scale": "ratio"
+    },
+    {
+      "code": "optimal_invest",
+      "label": "Inversión individual óptima para el grupo",
+      "scale": "ratio"
+    }
+  ]
+}

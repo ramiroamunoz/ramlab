@@ -1,0 +1,44 @@
+{
+  "key": "cultural_market_worlds",
+  "title": "Mercado cultural: mundos con influencia social frente a un mundo independiente",
+  "game": "cultural_market",
+  "question": "¿Cuánto del éxito de una idea depende de su calidad y cuánto de quienes la apoyaron antes?",
+  "summary": "Varios mundos con influencia social (se ven los apoyos) y mundos independientes (no se ven). Al comparar mundos se mide la desigualdad y la impredecibilidad del éxito.",
+  "engine": {
+    "rounds": 1,
+    "modality": "pairs"
+  },
+  "params": {
+    "world_size": 8,
+    "display": "ranked",
+    "max_support": 3
+  },
+  "conditions": [
+    {
+      "code": "influence",
+      "title": "Influencia social (apoyos visibles, ordenados)",
+      "weight": 2,
+      "params": {
+        "influence": true
+      }
+    },
+    {
+      "code": "independent",
+      "title": "Independiente (sin apoyos visibles)",
+      "weight": 1,
+      "params": {
+        "influence": false
+      }
+    }
+  ],
+  "expected": "Salganik, Dodds y Watts (2006): con influencia social el éxito fue más desigual y menos predecible que en el mundo independiente.",
+  "minimum": "Al menos 24 personas para obtener dos mundos con influencia y uno independiente de 8 personas cada uno; la impredecibilidad necesita al menos dos mundos con influencia.",
+  "notes": [
+    "El peso 2 a 1 reproduce la idea del original: varios mundos con influencia y uno independiente como referencia de la «calidad».",
+    "Si es posible, escalone el ingreso: quienes deciden primero ven pocos apoyos."
+  ],
+  "references": [
+    "Salganik, M. J., Dodds, P. S., & Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market. *Science, 311*(5762), 854–856. https://doi.org/10.1126/science.1121066"
+  ],
+  "order": 6
+}

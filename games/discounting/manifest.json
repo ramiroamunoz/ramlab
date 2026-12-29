@@ -1,0 +1,53 @@
+{
+  "key": "discounting",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Discounting\\DiscountingGame",
+  "family": "F1",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["decider"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "temporal_discounting", "category": "C", "type": "classic",
+      "title": {"es": "Descuento Temporal (lista de precios múltiples)", "en": "Temporal Discounting (Multiple Price List)"},
+      "summary": {"es": "Una lista de elecciones entre un monto hoy y montos crecientes más adelante. La fila en la que la persona pasa a preferir esperar estima su tasa de descuento (Coller y Williams, 1999)."},
+      "fixed": {"design": "single"}, "no": 56, "also": [], "icon": "hourglass"
+    },
+    {
+      "key": "intertemporal_preference", "category": "C", "type": "classic",
+      "title": {"es": "Preferencia Intertemporal (sesgo del presente)", "en": "Intertemporal Preference (Present Bias)"},
+      "summary": {"es": "Dos listas con la misma espera de un mes: una empieza hoy y la otra dentro de varios meses. Ser más impaciente cuando la espera empieza hoy revela sesgo del presente, una inconsistencia temporal (Frederick, Loewenstein y O'Donoghue, 2002; Meier y Sprenger, 2010)."},
+      "fixed": {"design": "double"}, "no": 55, "also": [], "icon": "calendar"
+    }
+  ],
+  "parameters": {
+    "design": {"type": "enum", "label": "Diseño", "values": {"single": "Una lista (hoy frente a más adelante)", "double": "Dos listas (hoy y con espera previa)"}, "default": "single"},
+    "amount": {"type": "int", "label": "Monto más cercano en el tiempo", "min": 1, "max": 1000000, "default": 100},
+    "delay_days": {"type": "int", "label": "Espera hasta el monto posterior (días)", "min": 1, "max": 3650, "default": 30},
+    "front_months": {"type": "int", "label": "Espera previa de la segunda lista (meses)", "min": 1, "max": 24, "default": 6, "show_if": {"design": "double"}},
+    "unit": {"type": "string", "label": "Unidad", "default": "Bs", "max_length": 20}
+  },
+  "bots": {
+    "patient": {"name": "Paciente", "description": "Espera desde que el monto posterior es al menos 5 % mayor, en cualquier lista."},
+    "impatient": {"name": "Impaciente", "description": "Espera solo desde que el monto posterior es al menos 30 % mayor, en cualquier lista."},
+    "present_biased": {"name": "Sesgo del presente", "description": "Exige 20 % más para esperar desde hoy, pero solo 5 % cuando la espera empieza más adelante."},
+    "random": {"name": "Aleatorio", "description": "Elige al azar en cada fila."}
+  },
+  "variables": [
+    {"code": "design", "label": "Diseño", "scale": "nominal", "values": {"single": "Una lista", "double": "Dos listas"}},
+    {"code": "delay_days", "label": "Espera hasta el monto posterior (días)", "scale": "ratio"},
+    {"code": "switch_row", "label": "Primera fila en la que elige esperar (lista que empieza hoy; 0 si nunca)", "scale": "ordinal"},
+    {"code": "indiff_factor", "label": "Factor de indiferencia estimado (monto posterior / monto cercano)", "scale": "ratio"},
+    {"code": "rate_period", "label": "Tasa de descuento por período de espera (%)", "scale": "ratio"},
+    {"code": "rate_annual", "label": "Tasa de descuento anual equivalente (%)", "scale": "ratio"},
+    {"code": "never_waits", "label": "No eligió esperar en ninguna fila", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "consistent", "label": "Elecciones monótonas (un solo cambio en cada lista)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "switch_row_future", "label": "Primera fila en la que elige esperar (lista con espera previa; 0 si nunca)", "scale": "ordinal", "task": "double"},
+    {"code": "indiff_factor_future", "label": "Factor de indiferencia en la lista con espera previa", "scale": "ratio", "task": "double"},
+    {"code": "present_biased", "label": "Más impaciente cuando la espera empieza hoy", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "double"},
+    {"code": "future_biased", "label": "Más impaciente cuando la espera empieza más adelante", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "double"}
+  ]
+}

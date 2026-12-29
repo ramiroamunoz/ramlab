@@ -1,0 +1,41 @@
+{
+  "key": "cultural_market",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\CulturalMarket\\CulturalMarketGame",
+  "family": "F4",
+  "players": {"min": 1, "max": 50, "group_size": 10},
+  "roles": ["consumer"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["default_action", "bot_substitute", "exclude"],
+  "engine_fixed": {"rounds": 1},
+  "publishes": [
+    {
+      "key": "cultural_market", "category": "C", "type": "classic",
+      "title": {"es": "Efecto de Arrastre: el mercado cultural artificial (MusicLab)", "en": "Bandwagon Effect: Artificial Cultural Market (MusicLab)"},
+      "summary": {"es": "Cada «mundo» es un grupo que elige qué ideas de emprendimiento apoyar entre 16. En la condición de influencia social se ve cuántas personas apoyaron cada idea; en la independiente, no. Adapta el diseño de mundos múltiples de Salganik, Dodds y Watts (2006) para medir desigualdad e impredecibilidad del éxito."},
+      "fixed": {}, "no": 49, "also": [94], "icon": "bars-rank"
+    }
+  ],
+  "parameters": {
+    "world_size": {"type": "int", "label": "Personas por mundo (tamaño del grupo)", "min": 2, "max": 50, "default": 10},
+    "influence": {"type": "bool", "label": "Mostrar cuántas personas apoyaron cada idea (influencia social)", "default": true},
+    "display": {"type": "enum", "label": "Presentación de las ideas", "values": {"ranked": "Ordenadas por número de apoyos (experimento 2)", "grid": "En orden al azar, con los apoyos visibles (experimento 1)"}, "default": "ranked", "show_if": {"influence": true}},
+    "max_support": {"type": "int", "label": "Máximo de ideas que cada persona puede apoyar", "min": 1, "max": 16, "default": 3}
+  },
+  "bots": {
+    "herding": {"name": "Seguidor", "description": "Elige ideas según su atractivo propio y, si ve los apoyos, se inclina por las más apoyadas."},
+    "independent": {"name": "Independiente", "description": "Elige ideas solo según su atractivo propio, sin mirar los apoyos."}
+  },
+  "variables": [
+    {"code": "influence", "label": "Condición del mundo", "scale": "nominal", "values": {"1": "Influencia social", "0": "Independiente"}},
+    {"code": "world", "label": "Identificador del mundo (condición y grupo)", "scale": "nominal"},
+    {"code": "arrival", "label": "Orden de llegada de la decisión dentro del mundo", "scale": "ratio"},
+    {"code": "supports", "label": "Ideas apoyadas (códigos separados por punto y coma)", "scale": "nominal"},
+    {"code": "n_supported", "label": "Número de ideas apoyadas", "scale": "ratio"},
+    {"code": "n_opened", "label": "Número de ideas cuya descripción abrió", "scale": "ratio"},
+    {"code": "chose_leader", "label": "Apoyó la idea que lideraba al momento de decidir", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "leader_count", "label": "Apoyos de la idea líder al momento de decidir", "scale": "ratio"}
+  ]
+}

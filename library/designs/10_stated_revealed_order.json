@@ -1,0 +1,45 @@
+{
+  "key": "stated_revealed_order",
+  "title": "Sesgo hipotético con orden contrabalanceado",
+  "game": "stated_revealed",
+  "question": "¿Cuánto más declaramos en una pregunta hipotética que cuando la respuesta tiene consecuencias, y depende del orden de las preguntas?",
+  "summary": "Cada persona responde la pregunta hipotética y la pregunta BDM; la mitad lo hace en un orden y la otra mitad en el inverso.",
+  "engine": {
+    "rounds": 1,
+    "modality": "individual"
+  },
+  "params": {
+    "price_min": 0,
+    "price_max": 400,
+    "budget": 400,
+    "real_product": true,
+    "unit": "Bs"
+  },
+  "conditions": [
+    {
+      "code": "hyp_first",
+      "title": "Primero la hipotética",
+      "params": {
+        "order": "hyp_first"
+      }
+    },
+    {
+      "code": "real_first",
+      "title": "Primero la BDM",
+      "params": {
+        "order": "real_first"
+      }
+    }
+  ],
+  "expected": "Murphy, Allen, Stevens y Weatherhead (2005) estimaron una mediana del cociente hipotético / real de 1,35; List y Gallet (2001), un factor cercano a 3 en promedio.",
+  "minimum": "Al menos 30 personas por condición.",
+  "notes": [
+    "El diseño activa «El producto se entregará realmente»: si no puede entregarlo, desactívelo en el borrador y presente la actividad como demostración.",
+    "Defina el producto y su descripción en el borrador antes de abrir la sesión."
+  ],
+  "references": [
+    "List, J. A., & Gallet, C. A. (2001). What experimental protocol influence disparities between actual and hypothetical stated values? *Environmental and Resource Economics, 20*(3), 241–254. https://doi.org/10.1023/A:1012791822804",
+    "Murphy, J. J., Allen, P. G., Stevens, T. H., & Weatherhead, D. (2005). A meta-analysis of hypothetical bias in stated preference valuation. *Environmental and Resource Economics, 30*(3), 313–325. https://doi.org/10.1007/s10640-004-3332-z"
+  ],
+  "order": 10
+}

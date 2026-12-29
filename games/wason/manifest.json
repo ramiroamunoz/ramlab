@@ -1,0 +1,44 @@
+{
+  "key": "wason",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Wason\\WasonGame",
+  "family": "F2",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["respondent"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "confirmation_bias", "category": "C", "type": "classic",
+      "title": {"es": "Sesgo de Confirmación (tarea 2-4-6 y tarea de selección de Wason)", "en": "Confirmation Bias (Wason 2-4-6 and Selection Tasks)"},
+      "summary": {"es": "La persona descubre la regla detrás de la serie 2-4-6 proponiendo sus propias series, y luego decide qué tarjetas dar vuelta para comprobar una regla. Casi todos buscan casos que confirmen su idea en lugar de casos que podrían refutarla (Wason, 1960, 1968)."},
+      "fixed": {}, "no": 48, "also": [], "icon": "magnifier"
+    }
+  ],
+  "parameters": {
+    "task_246": {"type": "bool", "label": "Incluir la tarea 2-4-6 (descubrir la regla)", "default": true},
+    "max_tests": {"type": "int", "label": "Series que se pueden probar como máximo", "min": 1, "max": 20, "default": 8, "show_if": {"task_246": true}},
+    "task_selection": {"type": "bool", "label": "Incluir la tarea de selección de cuatro tarjetas", "default": true}
+  },
+  "bots": {
+    "confirmer": {"name": "Confirmador", "description": "Prueba series que aumentan de 2 en 2, anuncia «números que aumentan de 2 en 2» y elige las tarjetas E y 4."},
+    "falsifier": {"name": "Refutador", "description": "Prueba series que contradicen su hipótesis, anuncia la regla correcta y elige las tarjetas E y 7."},
+    "random": {"name": "Aleatorio", "description": "Prueba series al azar y elige al azar."}
+  },
+  "variables": [
+    {"code": "n_tests", "label": "Series probadas (tarea 2-4-6)", "scale": "ratio"},
+    {"code": "n_yes", "label": "Series que cumplían la regla", "scale": "ratio"},
+    {"code": "n_no", "label": "Series que no cumplían la regla (únicas que pueden refutar una hipótesis demasiado estrecha)", "scale": "ratio"},
+    {"code": "n_plus2", "label": "Series que aumentan de 2 en 2, como el ejemplo", "scale": "ratio"},
+    {"code": "rule_answer", "label": "Regla anunciada", "scale": "nominal", "values": {"ascending": "Cualquier serie creciente (correcta)", "plus2": "Aumentan de 2 en 2", "even_plus2": "Pares que aumentan de 2 en 2", "even": "Tres números pares", "sum": "El tercero es la suma de los otros dos", "any": "Cualquier serie de tres números"}},
+    {"code": "rule_correct", "label": "Anunció la regla correcta", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "sel_E", "label": "Dio vuelta la tarjeta E", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "sel_K", "label": "Dio vuelta la tarjeta K", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "sel_4", "label": "Dio vuelta la tarjeta 4", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "sel_7", "label": "Dio vuelta la tarjeta 7", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "sel_correct", "label": "Eligió exactamente E y 7", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "sel_matching", "label": "Eligió exactamente E y 4 (respuesta confirmatoria)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}}
+  ]
+}

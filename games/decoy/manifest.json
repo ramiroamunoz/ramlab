@@ -1,0 +1,39 @@
+{
+  "key": "decoy",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Decoy\\DecoyGame",
+  "family": "F2",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["respondent"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "decoy_effect", "category": "C", "type": "classic",
+      "title": {"es": "Efecto Señuelo (dominancia asimétrica)", "en": "Decoy Effect (Asymmetric Dominance)"},
+      "summary": {"es": "La persona elige entre productos descritos por precio y calidad. A veces aparece una tercera opción claramente peor que una de las dos (el señuelo). Agregar el señuelo aumenta la elección de la opción que lo domina (Huber, Payne y Puto, 1982)."},
+      "fixed": {}, "no": 51, "also": [], "icon": "decoy"
+    }
+  ],
+  "parameters": {
+    "condition": {"type": "enum", "label": "Asignación de la condición en cada producto", "values": {"random": "Al azar por participante y producto (sin señuelo, señuelo de A o señuelo de B)", "core": "Siempre sin señuelo", "decoy_a": "Siempre con señuelo de A", "decoy_b": "Siempre con señuelo de B"}, "default": "random"},
+    "currency": {"type": "string", "label": "Moneda de los precios", "default": "Bs", "max_length": 10}
+  },
+  "bots": {
+    "attracted": {"name": "Atraído por el señuelo", "description": "Elige la opción que domina al señuelo; sin señuelo elige al azar entre A y B."},
+    "stable": {"name": "Preferencia estable", "description": "Elige siempre la opción de mayor calidad (A), haya o no señuelo."},
+    "random": {"name": "Aleatorio", "description": "Elige al azar entre las opciones presentes."}
+  },
+  "variables": [
+    {"code": "cond_internet", "label": "Plan de internet: condición", "scale": "nominal", "values": {"core": "Sin señuelo", "decoy_a": "Señuelo de A", "decoy_b": "Señuelo de B"}},
+    {"code": "choice_internet", "label": "Plan de internet: opción elegida", "scale": "nominal", "values": {"A": "A (calidad)", "B": "B (precio)", "D": "Señuelo"}},
+    {"code": "cond_apartment", "label": "Departamento: condición", "scale": "nominal", "values": {"core": "Sin señuelo", "decoy_a": "Señuelo de A", "decoy_b": "Señuelo de B"}},
+    {"code": "choice_apartment", "label": "Departamento: opción elegida", "scale": "nominal", "values": {"A": "A (calidad)", "B": "B (precio)", "D": "Señuelo"}},
+    {"code": "cond_phone", "label": "Celular: condición", "scale": "nominal", "values": {"core": "Sin señuelo", "decoy_a": "Señuelo de A", "decoy_b": "Señuelo de B"}},
+    {"code": "choice_phone", "label": "Celular: opción elegida", "scale": "nominal", "values": {"A": "A (calidad)", "B": "B (precio)", "D": "Señuelo"}},
+    {"code": "chose_dominating", "label": "Elecciones de la opción que domina al señuelo (en los productos con señuelo)", "scale": "ratio"},
+    {"code": "n_with_decoy", "label": "Productos en los que vio un señuelo", "scale": "ratio"}
+  ]
+}

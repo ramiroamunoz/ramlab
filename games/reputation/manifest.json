@@ -1,0 +1,151 @@
+{
+  "key": "reputation",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Reputation\\ReputationGame",
+  "family": "F3",
+  "players": {
+    "min": 3,
+    "max": 200,
+    "group_size": 0
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "engine_fixed": {
+    "matching": "partner",
+    "payment_rule": "cumulative"
+  },
+  "publishes": [
+    {
+      "key": "reputation_image_scoring",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Reputación (puntaje de imagen y reciprocidad indirecta)",
+        "en": "Reputation: Image Scoring and Indirect Reciprocity"
+      },
+      "summary": {
+        "es": "En cada ronda, cada persona decide si ayuda, con un costo propio, a otra que nunca podrá devolverle el favor directamente. Antes de decidir ve su reputación: cuántas veces ayudó a otros. Si la gente ayuda más a quien tiene buena reputación, cooperar se vuelve conveniente."
+      },
+      "fixed": {},
+      "no": 69,
+      "also": [],
+      "icon": "star"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo (0 = toda la sala)",
+      "min": 0,
+      "max": 60,
+      "default": 0
+    },
+    "info": {
+      "type": "enum",
+      "label": "Información sobre el receptor",
+      "values": {
+        "score": "Puntaje de imagen: veces que ayudó − veces que no ayudó",
+        "history": "Sus últimas tres decisiones como donante",
+        "none": "Ninguna (control)"
+      },
+      "default": "score"
+    },
+    "benefit": {
+      "type": "int",
+      "label": "Beneficio para quien recibe la ayuda (b)",
+      "min": 1,
+      "max": 10000,
+      "default": 4
+    },
+    "cost": {
+      "type": "int",
+      "label": "Costo para quien ayuda (c)",
+      "min": 1,
+      "max": 10000,
+      "default": 1
+    },
+    "endowment": {
+      "type": "int",
+      "label": "Saldo inicial (se acredita en la primera ronda)",
+      "min": 0,
+      "max": 100000,
+      "default": 5
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "discriminator": {
+      "name": "Discriminador",
+      "description": "Ayuda si el receptor tiene puntaje de imagen igual o mayor que 0 (o si no hay información)."
+    },
+    "cooperator": {
+      "name": "Siempre ayuda",
+      "description": "Ayuda en todas las rondas."
+    },
+    "defector": {
+      "name": "Nunca ayuda",
+      "description": "No ayuda nunca."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Ayuda con probabilidad 0,5."
+    }
+  },
+  "variables": [
+    {
+      "code": "info",
+      "label": "Información sobre el receptor",
+      "scale": "nominal",
+      "values": {
+        "score": "Puntaje",
+        "history": "Historial",
+        "none": "Ninguna"
+      }
+    },
+    {
+      "code": "gave",
+      "label": "Ayudó al receptor",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "recipient_score",
+      "label": "Puntaje de imagen del receptor al decidir",
+      "scale": "interval"
+    },
+    {
+      "code": "own_score",
+      "label": "Puntaje de imagen propio antes de la ronda",
+      "scale": "interval"
+    },
+    {
+      "code": "received",
+      "label": "Recibió ayuda en la ronda",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    }
+  ]
+}

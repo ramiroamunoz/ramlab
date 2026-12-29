@@ -1,0 +1,42 @@
+{
+  "key": "endowment",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Endowment\\EndowmentGame",
+  "family": "F1",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["decider"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "endowment_effect", "category": "C", "type": "classic",
+      "title": {"es": "Efecto Dotación (vendedores, compradores y electores)", "en": "Endowment Effect"},
+      "summary": {"es": "Al azar, unas personas reciben un objeto y dicen a qué precio lo venderían; otras dicen cuánto pagarían por él, y otras eligen entre el objeto y dinero. Quien posee el objeto suele pedir mucho más de lo que los demás están dispuestos a pagar (Kahneman, Knetsch y Thaler, 1990)."},
+      "fixed": {}, "no": 44, "also": [], "icon": "mug"
+    }
+  ],
+  "parameters": {
+    "object": {"type": "string", "label": "Objeto", "default": "una taza con el logo de la universidad", "max_length": 120},
+    "role_mode": {"type": "enum", "label": "Asignación del papel", "values": {"random3": "Al azar entre vendedor, comprador y elector", "random2": "Al azar entre vendedor y comprador", "seller": "Todos vendedores", "buyer": "Todos compradores", "chooser": "Todos electores"}, "default": "random3"},
+    "step": {"type": "decimal", "label": "Salto entre precios de la lista", "min": 0.01, "max": 1000, "default": 0.5},
+    "pmax": {"type": "decimal", "label": "Precio más alto de la lista", "min": 0.1, "max": 100000, "default": 9.5},
+    "bdm": {"type": "bool", "label": "Sortear un precio y ejecutar el intercambio (mecanismo BDM; el docente entrega el objeto y el dinero)", "default": false},
+    "unit": {"type": "string", "label": "Unidad", "default": "Bs", "max_length": 20}
+  },
+  "bots": {
+    "endowed": {"name": "Con efecto dotación", "description": "Valora el objeto en el 75 % del precio más alto como vendedor, en el 33 % como elector y en el 30 % como comprador, como en el experimento 6 de Kahneman et al. (1990)."},
+    "neutral": {"name": "Sin efecto dotación", "description": "Valora el objeto en 4 en cualquier papel."},
+    "random": {"name": "Aleatorio", "description": "Elige al azar en cada fila."}
+  },
+  "variables": [
+    {"code": "val_role", "label": "Papel asignado", "scale": "nominal", "values": {"seller": "Vendedor (posee el objeto)", "buyer": "Comprador", "chooser": "Elector"}},
+    {"code": "valuation", "label": "Valoración estimada del objeto (punto medio del cambio)", "scale": "ratio"},
+    {"code": "switch_row", "label": "Primera fila en la que prefiere el dinero (0 si nunca)", "scale": "ordinal"},
+    {"code": "censored", "label": "Valoración fuera de la lista", "scale": "nominal", "values": {"low": "Por debajo del primer precio", "high": "Por encima del último precio", "none": "Dentro de la lista"}},
+    {"code": "consistent", "label": "Un solo cambio del objeto al dinero", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "bdm_price", "label": "Precio sorteado (BDM)", "scale": "ratio"},
+    {"code": "trade", "label": "Hubo intercambio con el precio sorteado", "scale": "nominal", "values": {"1": "Sí", "0": "No"}}
+  ]
+}

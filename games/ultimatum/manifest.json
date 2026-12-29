@@ -1,0 +1,213 @@
+{
+  "key": "ultimatum",
+  "version": "1.1.0",
+  "class": "RamLab\\Games\\Ultimatum\\UltimatumGame",
+  "family": "F3",
+  "players": {
+    "min": 2,
+    "max": 2,
+    "group_size": 2
+  },
+  "roles": [
+    "proposer",
+    "responder"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "default_action",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "ultimatum",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego del Ultimátum",
+        "en": "Ultimatum Game"
+      },
+      "summary": {
+        "es": "Un proponente ofrece repartir una dotación; si el respondente rechaza, ninguno recibe nada. Mide equidad, reciprocidad negativa y anticipación estratégica."
+      },
+      "fixed": {},
+      "no": 1,
+      "also": [],
+      "icon": "pie"
+    },
+    {
+      "key": "dictator",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego del Dictador",
+        "en": "Dictator Game"
+      },
+      "summary": {
+        "es": "El dictador decide cuánto entregar a un receptor pasivo, que no puede rechazar. Aísla el altruismo de la anticipación de un rechazo."
+      },
+      "fixed": {
+        "veto": false,
+        "elicitation": "direct"
+      },
+      "no": 2,
+      "also": [],
+      "icon": "gift"
+    }
+  ],
+  "parameters": {
+    "endowment": {
+      "type": "int",
+      "label": "Dotación a repartir",
+      "min": 1,
+      "max": 100000,
+      "default": 100
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    },
+    "step": {
+      "type": "int",
+      "label": "Incremento de la oferta",
+      "min": 1,
+      "max": 10000,
+      "default": 10
+    },
+    "elicitation": {
+      "type": "enum",
+      "label": "Forma de respuesta",
+      "values": {
+        "direct": "Respuesta directa: el respondente ve la oferta y decide",
+        "strategy": "Método de estrategia: el respondente fija antes su mínimo aceptable"
+      },
+      "default": "direct"
+    },
+    "veto": {
+      "type": "bool",
+      "label": "El respondente puede rechazar (desactivar = Dictador)",
+      "default": true
+    },
+    "frame": {
+      "type": "enum",
+      "label": "Encuadre",
+      "values": {
+        "neutral": "Neutral (reparto)",
+        "price": "Compraventa (el proponente fija un precio)"
+      },
+      "default": "neutral"
+    },
+    "bot_offer_pct": {
+      "type": "int",
+      "label": "Agente «umbral»: oferta (% de la dotación)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "show_if": {
+        "bot_profile": "threshold"
+      }
+    },
+    "bot_accept_pct": {
+      "type": "int",
+      "label": "Agente «umbral»: mínimo que acepta (% de la dotación)",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "show_if": {
+        "bot_profile": "threshold"
+      }
+    }
+  },
+  "bots": {
+    "fair": {
+      "name": "Equitativo",
+      "description": "Ofrece la mitad de la dotación y acepta ofertas iguales o superiores al 40 %."
+    },
+    "rational": {
+      "name": "Racional (maximizador)",
+      "description": "Ofrece el menor monto positivo y acepta cualquier oferta mayor que cero."
+    },
+    "threshold": {
+      "name": "Umbral configurable",
+      "description": "Ofrece el porcentaje fijado por el docente y acepta solo si la oferta alcanza el mínimo fijado."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Ofrece un monto al azar; acepta con probabilidad igual a oferta ÷ (mitad de la dotación), con tope de 1."
+    }
+  },
+  "variables": [
+    {
+      "code": "offer",
+      "label": "Monto ofrecido al respondente",
+      "scale": "ratio"
+    },
+    {
+      "code": "offer_pct",
+      "label": "Oferta como proporción de la dotación (0–1)",
+      "scale": "ratio"
+    },
+    {
+      "code": "price",
+      "label": "Precio fijado (encuadre de compraventa)",
+      "scale": "ratio"
+    },
+    {
+      "code": "accepted",
+      "label": "Oferta aceptada",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "threshold",
+      "label": "Mínimo aceptable declarado (método de estrategia)",
+      "scale": "ratio"
+    },
+    {
+      "code": "endowment",
+      "label": "Dotación",
+      "scale": "ratio"
+    },
+    {
+      "code": "elicitation",
+      "label": "Forma de respuesta",
+      "scale": "nominal",
+      "values": {
+        "direct": "Directa",
+        "strategy": "Estrategia"
+      }
+    },
+    {
+      "code": "frame",
+      "label": "Encuadre",
+      "scale": "nominal",
+      "values": {
+        "neutral": "Neutral",
+        "price": "Compraventa"
+      }
+    },
+    {
+      "code": "veto",
+      "label": "Con derecho a veto (0 = Dictador)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    }
+  ]
+}

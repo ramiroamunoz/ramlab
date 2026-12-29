@@ -1,0 +1,264 @@
+{
+  "key": "anchoring",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Anchoring\\AnchoringGame",
+  "family": "F2",
+  "players": {
+    "min": 1,
+    "max": 1,
+    "group_size": 1
+  },
+  "roles": [
+    "respondent"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "publishes": [
+    {
+      "key": "anchoring_effect",
+      "category": "C",
+      "type": "classic",
+      "title": {
+        "es": "Efecto Anclaje",
+        "en": "Anchoring Effect"
+      },
+      "summary": {
+        "es": "Antes de estimar una cantidad, cada participante compara su respuesta con un número alto o bajo asignado al azar. Las estimaciones se desplazan hacia el número mostrado aunque sea irrelevante, y el índice de anclaje mide cuánto."
+      },
+      "fixed": {},
+      "no": 41,
+      "also": [
+        90
+      ],
+      "icon": "anchor"
+    }
+  ],
+  "parameters": {
+    "items": {
+      "type": "text",
+      "label": "Preguntas (una por línea: pregunta | unidad | ancla baja | ancla alta)",
+      "rows": 6,
+      "max_length": 3000,
+      "default": "¿Qué porcentaje de los países miembros de las Naciones Unidas está en África? | % | 10 | 65\n¿Cuántos metros de altura tiene el nevado Illimani? | m | 3500 | 9000\n¿Cuántos kilómetros de longitud tiene el río Amazonas? | km | 2000 | 12000\n¿Cuánto pagaría por una mochila de buena calidad para la universidad? | Bs | 80 | 900",
+      "hint": "Hasta 6 preguntas. Conviene que las anclas queden claramente por debajo y por encima de las respuestas habituales."
+    },
+    "assignment": {
+      "type": "enum",
+      "label": "Asignación de las anclas",
+      "values": {
+        "per_item": "Al azar en cada pregunta",
+        "per_person": "Al azar por persona (todas altas o todas bajas)"
+      },
+      "default": "per_item"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad del pago",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "anchored": {
+      "name": "Anclado",
+      "description": "Estima un valor cercano al ancla mostrada."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Estima un valor al azar entre las dos anclas."
+    }
+  },
+  "variables": [
+    {
+      "code": "assignment",
+      "label": "Forma de asignar las anclas",
+      "scale": "nominal",
+      "values": {
+        "per_item": "Al azar en cada pregunta",
+        "per_person": "Misma dirección en todas las preguntas"
+      }
+    },
+    {
+      "code": "n_items",
+      "label": "Número de preguntas",
+      "scale": "ratio"
+    },
+    {
+      "code": "anchor_1",
+      "label": "Ancla mostrada en la pregunta 1",
+      "scale": "nominal",
+      "values": {
+        "low": "Baja",
+        "high": "Alta"
+      }
+    },
+    {
+      "code": "anchor_value_1",
+      "label": "Valor del ancla en la pregunta 1",
+      "scale": "ratio"
+    },
+    {
+      "code": "above_1",
+      "label": "Respondió que el valor es mayor que el ancla en la pregunta 1",
+      "scale": "nominal",
+      "values": {
+        "1": "Mayor",
+        "0": "Menor"
+      }
+    },
+    {
+      "code": "estimate_1",
+      "label": "Estimación en la pregunta 1",
+      "scale": "ratio"
+    },
+    {
+      "code": "anchor_2",
+      "label": "Ancla mostrada en la pregunta 2",
+      "scale": "nominal",
+      "values": {
+        "low": "Baja",
+        "high": "Alta"
+      }
+    },
+    {
+      "code": "anchor_value_2",
+      "label": "Valor del ancla en la pregunta 2",
+      "scale": "ratio"
+    },
+    {
+      "code": "above_2",
+      "label": "Respondió que el valor es mayor que el ancla en la pregunta 2",
+      "scale": "nominal",
+      "values": {
+        "1": "Mayor",
+        "0": "Menor"
+      }
+    },
+    {
+      "code": "estimate_2",
+      "label": "Estimación en la pregunta 2",
+      "scale": "ratio"
+    },
+    {
+      "code": "anchor_3",
+      "label": "Ancla mostrada en la pregunta 3",
+      "scale": "nominal",
+      "values": {
+        "low": "Baja",
+        "high": "Alta"
+      }
+    },
+    {
+      "code": "anchor_value_3",
+      "label": "Valor del ancla en la pregunta 3",
+      "scale": "ratio"
+    },
+    {
+      "code": "above_3",
+      "label": "Respondió que el valor es mayor que el ancla en la pregunta 3",
+      "scale": "nominal",
+      "values": {
+        "1": "Mayor",
+        "0": "Menor"
+      }
+    },
+    {
+      "code": "estimate_3",
+      "label": "Estimación en la pregunta 3",
+      "scale": "ratio"
+    },
+    {
+      "code": "anchor_4",
+      "label": "Ancla mostrada en la pregunta 4",
+      "scale": "nominal",
+      "values": {
+        "low": "Baja",
+        "high": "Alta"
+      }
+    },
+    {
+      "code": "anchor_value_4",
+      "label": "Valor del ancla en la pregunta 4",
+      "scale": "ratio"
+    },
+    {
+      "code": "above_4",
+      "label": "Respondió que el valor es mayor que el ancla en la pregunta 4",
+      "scale": "nominal",
+      "values": {
+        "1": "Mayor",
+        "0": "Menor"
+      }
+    },
+    {
+      "code": "estimate_4",
+      "label": "Estimación en la pregunta 4",
+      "scale": "ratio"
+    },
+    {
+      "code": "anchor_5",
+      "label": "Ancla mostrada en la pregunta 5",
+      "scale": "nominal",
+      "values": {
+        "low": "Baja",
+        "high": "Alta"
+      }
+    },
+    {
+      "code": "anchor_value_5",
+      "label": "Valor del ancla en la pregunta 5",
+      "scale": "ratio"
+    },
+    {
+      "code": "above_5",
+      "label": "Respondió que el valor es mayor que el ancla en la pregunta 5",
+      "scale": "nominal",
+      "values": {
+        "1": "Mayor",
+        "0": "Menor"
+      }
+    },
+    {
+      "code": "estimate_5",
+      "label": "Estimación en la pregunta 5",
+      "scale": "ratio"
+    },
+    {
+      "code": "anchor_6",
+      "label": "Ancla mostrada en la pregunta 6",
+      "scale": "nominal",
+      "values": {
+        "low": "Baja",
+        "high": "Alta"
+      }
+    },
+    {
+      "code": "anchor_value_6",
+      "label": "Valor del ancla en la pregunta 6",
+      "scale": "ratio"
+    },
+    {
+      "code": "above_6",
+      "label": "Respondió que el valor es mayor que el ancla en la pregunta 6",
+      "scale": "nominal",
+      "values": {
+        "1": "Mayor",
+        "0": "Menor"
+      }
+    },
+    {
+      "code": "estimate_6",
+      "label": "Estimación en la pregunta 6",
+      "scale": "ratio"
+    }
+  ]
+}

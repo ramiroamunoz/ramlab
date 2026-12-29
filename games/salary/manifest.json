@@ -1,0 +1,44 @@
+{
+  "key": "salary",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Salary\\SalaryGame",
+  "family": "F3",
+  "players": {"min": 2, "max": 2, "group_size": 2},
+  "roles": ["employer", "candidate"],
+  "turn_pattern": "event",
+  "modalities": ["pairs"],
+  "matching": ["partner", "stranger"],
+  "timeout_policies": ["default_action"],
+  "chat": true,
+  "engine_fixed": {"decision_seconds": 0, "timeout_policy": "default_action"},
+  "publishes": [
+    {
+      "key": "salary_negotiation", "category": "F", "type": "classic",
+      "title": {"es": "Juego de Negociación Salarial (la primera oferta como ancla)", "en": "Salary Negotiation (First Offers as Anchors)"},
+      "summary": {"es": "Una empleadora y un candidato negocian un sueldo por chat y con ofertas formales, cada uno con su límite privado. Permite asignar quién hace la primera oferta: en los experimentos, quien la hace suele obtener un mejor acuerdo (Galinsky y Mussweiler, 2001)."},
+      "fixed": {}, "no": 101, "also": [], "icon": "contract"
+    }
+  ],
+  "parameters": {
+    "first": {"type": "enum", "label": "Primera oferta", "values": {"free": "Libre: cualquiera puede ofertar primero", "employer": "Debe hacerla la empleadora", "candidate": "Debe hacerla el candidato", "random": "Al azar por pareja (empleadora o candidato)"}, "default": "random"},
+    "minutes": {"type": "int", "label": "Tiempo para negociar (minutos)", "min": 2, "max": 30, "default": 8},
+    "max_offers": {"type": "int", "label": "Máximo de ofertas formales por pareja", "min": 2, "max": 40, "default": 12},
+    "candidate_min": {"type": "int", "label": "Sueldo mínimo aceptable para el candidato (privado)", "min": 0, "max": 100000, "default": 5000},
+    "employer_max": {"type": "int", "label": "Sueldo máximo que puede pagar la empleadora (privado)", "min": 0, "max": 100000, "default": 7000},
+    "step": {"type": "int", "label": "Escala de puntos: cada cuántos bolivianos de excedente se gana 1 punto", "min": 1, "max": 10000, "default": 100}
+  },
+  "bots": {
+    "splitter": {"name": "Divide la diferencia", "description": "Ofrece lejos de su límite y concede un 20 % de la distancia en cada oferta; acepta si la oferta del otro está dentro de su límite y supera la mitad de la zona de acuerdo."}
+  },
+  "variables": [
+    {"code": "first_rule", "label": "Regla de primera oferta", "scale": "nominal", "values": {"free": "Libre", "employer": "Empleadora", "candidate": "Candidato"}},
+    {"code": "first_by", "label": "Quién hizo la primera oferta", "scale": "nominal", "values": {"employer": "Empleadora", "candidate": "Candidato"}},
+    {"code": "first_offer", "label": "Monto de la primera oferta", "scale": "ratio"},
+    {"code": "agreed", "label": "Hubo acuerdo", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "salary", "label": "Sueldo acordado", "scale": "ratio"},
+    {"code": "offers", "label": "Ofertas formales en la pareja", "scale": "ratio"},
+    {"code": "made_first", "label": "La persona hizo la primera oferta", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "surplus_share", "label": "Proporción del excedente obtenida (0 a 1)", "scale": "ratio"},
+    {"code": "seconds", "label": "Segundos hasta el acuerdo o el cierre", "scale": "ratio"}
+  ]
+}

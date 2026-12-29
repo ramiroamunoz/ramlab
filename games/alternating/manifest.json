@@ -1,0 +1,158 @@
+{
+  "key": "alternating",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Alternating\\AlternatingGame",
+  "family": "F3",
+  "players": {
+    "min": 2,
+    "max": 2,
+    "group_size": 2
+  },
+  "roles": [
+    "first",
+    "second"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "stranger",
+    "perfect_stranger",
+    "partner"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "sequential_bargaining",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Negociación Secuencial (ofertas alternadas)",
+        "en": "Alternating-Offers Bargaining"
+      },
+      "summary": {
+        "es": "Dos personas se turnan para proponer cómo repartir un monto que se reduce con cada rechazo. La teoría predice un acuerdo inmediato que depende de cuánto se encoge el monto; en el laboratorio abundan las propuestas igualitarias y las contraofertas desventajosas."
+      },
+      "fixed": {},
+      "no": 19,
+      "also": [],
+      "icon": "turns"
+    }
+  ],
+  "parameters": {
+    "pie": {
+      "type": "int",
+      "label": "Monto inicial",
+      "min": 2,
+      "max": 100000,
+      "default": 100
+    },
+    "stages": {
+      "type": "int",
+      "label": "Número máximo de propuestas",
+      "min": 2,
+      "max": 6,
+      "default": 3
+    },
+    "delta": {
+      "type": "decimal",
+      "label": "Fracción del monto que se conserva tras cada rechazo (δ)",
+      "min": 0.05,
+      "max": 1,
+      "default": 0.5
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "fair": {
+      "name": "Igualitario",
+      "description": "Propone la mitad y acepta ofertas de al menos el 40 % del monto vigente."
+    },
+    "spe": {
+      "name": "Equilibrio perfecto",
+      "description": "Propone y acepta según el equilibrio perfecto en subjuegos (inducción hacia atrás)."
+    },
+    "tough": {
+      "name": "Duro",
+      "description": "Ofrece el 20 % y solo acepta ofertas de al menos la mitad del monto vigente."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Ofrece una parte al azar y acepta con probabilidad igual a la proporción ofrecida."
+    }
+  },
+  "variables": [
+    {
+      "code": "agreement",
+      "label": "Hubo acuerdo",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "agreed_stage",
+      "label": "Propuesta en que se llegó al acuerdo (vacío si no hubo)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "first_offer",
+      "label": "Oferta inicial al Jugador 2",
+      "scale": "ratio"
+    },
+    {
+      "code": "first_offer_pct",
+      "label": "Oferta inicial como proporción del monto (0–1)",
+      "scale": "ratio"
+    },
+    {
+      "code": "first_accepted",
+      "label": "La primera propuesta fue aceptada",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "spe_offer",
+      "label": "Oferta inicial del equilibrio perfecto en subjuegos",
+      "scale": "ratio"
+    },
+    {
+      "code": "spe_offer_pct",
+      "label": "Oferta del equilibrio perfecto como proporción del monto (0–1)",
+      "scale": "ratio"
+    },
+    {
+      "code": "disadv_counter",
+      "label": "Contraoferta desventajosa: rechazó y luego pidió menos de lo que le ofrecían",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "stages",
+      "label": "Número máximo de propuestas",
+      "scale": "ratio"
+    },
+    {
+      "code": "delta",
+      "label": "Fracción conservada tras cada rechazo (δ)",
+      "scale": "ratio"
+    }
+  ]
+}

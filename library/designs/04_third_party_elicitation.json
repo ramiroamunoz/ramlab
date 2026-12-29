@@ -1,0 +1,43 @@
+{
+  "key": "third_party_elicitation",
+  "title": "Castigo de terceros: método de la estrategia frente a respuesta directa",
+  "game": "third_party_punishment",
+  "question": "¿Castiga lo mismo un tercero cuando declara su castigo para todos los repartos posibles que cuando reacciona al reparto que realmente ocurrió?",
+  "summary": "Un diseño metodológico: la misma situación de castigo de terceros con dos formas de obtener la decisión.",
+  "engine": {
+    "rounds": 1,
+    "modality": "pairs"
+  },
+  "params": {
+    "endowment": 100,
+    "third_endowment": 50,
+    "step": 10,
+    "impact": 3
+  },
+  "conditions": [
+    {
+      "code": "strategy",
+      "title": "Método de la estrategia",
+      "params": {
+        "elicitation": "strategy"
+      }
+    },
+    {
+      "code": "direct",
+      "title": "Respuesta directa",
+      "params": {
+        "elicitation": "direct"
+      }
+    }
+  ],
+  "expected": "En su revisión de comparaciones experimentales, Brandts y Charness (2011) concluyeron que ambos métodos suelen dar resultados parecidos, aunque en algunos estudios el castigo fue mayor con respuesta directa.",
+  "minimum": "Al menos 20 grupos de tres por condición.",
+  "notes": [
+    "Útil en cursos de metodología: muestra que la forma de medir puede o no cambiar el resultado, y por qué se usa el método de la estrategia (más datos por persona)."
+  ],
+  "references": [
+    "Brandts, J., & Charness, G. (2011). The strategy versus the direct-response method: A first survey of experimental comparisons. *Experimental Economics, 14*(3), 375–398. https://doi.org/10.1007/s10683-011-9272-x",
+    "Fehr, E., & Fischbacher, U. (2004). Third-party punishment and social norms. *Evolution and Human Behavior, 25*(2), 63–87. https://doi.org/10.1016/S1090-5138(04)00005-4"
+  ],
+  "order": 4
+}

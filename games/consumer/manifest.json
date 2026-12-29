@@ -1,0 +1,80 @@
+{
+  "key": "consumer",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Consumer\\ConsumerGame",
+  "family": "F2",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["respondent"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "value_perception", "category": "E", "type": "classic",
+      "title": {"es": "Juego de Percepción de Valor (la cerveza del hotel y la del almacén)", "en": "Perceived Value (Beer on the Beach)"},
+      "summary": {"es": "Cuánto pagaría por la misma bebida fría si la compra un amigo en un hotel de lujo o en un almacén de barrio. La bebida es idéntica y se toma en la playa, pero la disposición a pagar cambia con el lugar de compra (Thaler, 1985)."},
+      "fixed": {"scenario": "beer"}, "no": 83, "also": [82], "icon": "glass"
+    },
+    {
+      "key": "discount_framing", "category": "E", "type": "classic",
+      "title": {"es": "Juego de Promociones y Descuentos (porcentaje o monto)", "en": "Discount Framing"},
+      "summary": {"es": "El mismo descuento se presenta como porcentaje o como monto en un producto barato y en uno caro. En productos baratos suele parecer mayor el porcentaje; en los caros, el monto (Chen, Monroe y Lou, 1998)."},
+      "fixed": {"scenario": "discount_frame"}, "no": 88, "also": [], "icon": "percent"
+    },
+    {
+      "key": "psychological_pricing", "category": "E", "type": "classic",
+      "title": {"es": "Juego de Precios Psicológicos (efecto del dígito izquierdo)", "en": "Psychological Pricing (Left-Digit Effect)"},
+      "summary": {"es": "Cada persona ve un solo precio: 299, 300, 289 o 290. Bajar un boliviano parece mucho más cuando cambia el primer dígito (300 → 299) que cuando no cambia (290 → 289), como mostraron Thomas y Morwitz (2005)."},
+      "fixed": {"scenario": "psych_pricing"}, "no": 89, "also": [], "icon": "pricetag"
+    },
+    {
+      "key": "bundling", "category": "E", "type": "classic",
+      "title": {"es": "Juego de Paquetes y Bundling (menos es más)", "en": "Bundling (Less Is Better)"},
+      "summary": {"es": "Una vajilla completa de 24 piezas y otra de 40 piezas con 9 rotas, valuadas por separado o juntas. Evaluada sola, la vajilla más chica suele valer más; comparadas lado a lado, se invierte (Hsee, 1998)."},
+      "fixed": {"scenario": "bundle"}, "no": 91, "also": [], "icon": "boxes"
+    },
+    {
+      "key": "portfolio_choice", "category": "E", "type": "classic",
+      "title": {"es": "Juego de Elección de Portafolio (heurística 1/n)", "en": "Portfolio Choice (1/n Heuristic)"},
+      "summary": {"es": "Reparte sus ahorros de jubilación entre los dos fondos que le ofrecen. Lo que se invierte en acciones depende mucho del menú: muchas personas dividen en partes iguales lo que tienen delante (Benartzi y Thaler, 2001)."},
+      "fixed": {"scenario": "portfolio"}, "no": 92, "also": [], "icon": "pie"
+    },
+    {
+      "key": "mental_accounting", "category": "E", "type": "classic",
+      "title": {"es": "Juego de Decisión de Compra (contabilidad mental)", "en": "Purchase Decision (Mental Accounting)"},
+      "summary": {"es": "Dos problemas de Tversky y Kahneman (1981): volver a comprar una entrada perdida y viajar 20 minutos para ahorrar el mismo monto en un producto barato o en uno caro. Decisiones económicamente equivalentes reciben respuestas distintas según la «cuenta mental»."},
+      "fixed": {"scenario": "mental_accounting"}, "no": 99, "also": [], "icon": "wallet"
+    }
+  ],
+  "parameters": {
+    "scenario": {"type": "enum", "label": "Situación", "values": {"beer": "Percepción de valor (bebida)", "discount_frame": "Encuadre del descuento", "psych_pricing": "Precio psicológico", "bundle": "Paquetes (vajilla)", "portfolio": "Elección de portafolio", "mental_accounting": "Contabilidad mental"}, "default": "beer"},
+    "condition": {"type": "enum", "label": "Asignación de la condición", "values": {"random": "Al azar por participante", "a": "Siempre la condición 1", "b": "Siempre la condición 2", "c": "Siempre la condición 3", "d": "Siempre la condición 4"}, "default": "random"},
+    "currency": {"type": "string", "label": "Moneda", "default": "Bs", "max_length": 10}
+  },
+  "bots": {
+    "biased": {"name": "Sesgado", "description": "Responde en la dirección encontrada por los estudios originales."},
+    "rational": {"name": "Normativo", "description": "Responde igual en las condiciones económicamente equivalentes."},
+    "random": {"name": "Aleatorio", "description": "Responde al azar dentro de rangos razonables."}
+  },
+  "variables": [
+    {"code": "scenario", "label": "Situación", "scale": "nominal", "values": {"beer": "Bebida", "discount_frame": "Descuento", "psych_pricing": "Precio psicológico", "bundle": "Vajilla", "portfolio": "Portafolio", "mental_accounting": "Contabilidad mental"}},
+    {"code": "arm", "label": "Condición asignada", "scale": "nominal", "values": {"hotel": "Hotel de lujo", "grocery": "Almacén de barrio", "pct_low": "Porcentaje en el barato y monto en el caro", "abs_low": "Monto en el barato y porcentaje en el caro", "p299": "Precio 299", "p300": "Precio 300", "p289": "Precio 289", "p290": "Precio 290", "sep_a": "Solo la vajilla A", "sep_b": "Solo la vajilla B", "joint": "Las dos vajillas", "stock_bond": "Fondos: acciones y bonos", "stock_bal": "Fondos: acciones y balanceado", "bond_bal": "Fondos: bonos y balanceado", "bill_low": "Billete perdido y calculadora barata", "bill_high": "Billete perdido y calculadora cara", "ticket_low": "Entrada perdida y calculadora barata", "ticket_high": "Entrada perdida y calculadora cara"}},
+    {"code": "wtp", "label": "Precio máximo que pagaría por la bebida", "scale": "ratio", "task": "beer"},
+    {"code": "frame_low", "label": "Encuadre del descuento en el producto barato", "scale": "nominal", "values": {"pct": "Porcentaje", "abs": "Monto"}, "task": "discount_frame"},
+    {"code": "attract_low", "label": "Atractivo de la oferta del producto barato (1 a 7)", "scale": "ordinal", "task": "discount_frame"},
+    {"code": "attract_high", "label": "Atractivo de la oferta del producto caro (1 a 7)", "scale": "ordinal", "task": "discount_frame"},
+    {"code": "price", "label": "Precio mostrado", "scale": "ratio", "task": "psych_pricing"},
+    {"code": "left_digit", "label": "Primer dígito del precio", "scale": "ordinal", "task": "psych_pricing"},
+    {"code": "expensive", "label": "Qué tan caro le parece (1 = muy barato, 7 = muy caro)", "scale": "ordinal", "task": "psych_pricing"},
+    {"code": "buy", "label": "Probabilidad de compra (1 a 7)", "scale": "ordinal", "task": "psych_pricing"},
+    {"code": "wtp_a", "label": "Precio que pagaría por la vajilla A (24 piezas, todas enteras); vacío si no la vio", "scale": "ratio", "task": "bundle"},
+    {"code": "wtp_b", "label": "Precio que pagaría por la vajilla B (40 piezas, 9 rotas); vacío si no la vio", "scale": "ratio", "task": "bundle"},
+    {"code": "alloc_a", "label": "Porcentaje asignado al primer fondo", "scale": "ratio", "task": "portfolio"},
+    {"code": "stock_share", "label": "Porcentaje total invertido en acciones (el fondo balanceado cuenta la mitad)", "scale": "ratio", "task": "portfolio"},
+    {"code": "lost", "label": "Qué perdió en el problema 1", "scale": "nominal", "values": {"bill": "Un billete del mismo valor", "ticket": "La entrada"}, "task": "mental_accounting"},
+    {"code": "buy_ticket", "label": "Compraría la entrada", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "mental_accounting"},
+    {"code": "calc_price", "label": "Precio de la calculadora en el problema 2", "scale": "nominal", "values": {"low": "Barata", "high": "Cara"}, "task": "mental_accounting"},
+    {"code": "travel", "label": "Iría a la otra tienda para ahorrar", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "mental_accounting"}
+  ]
+}

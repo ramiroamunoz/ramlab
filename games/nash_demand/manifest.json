@@ -1,0 +1,41 @@
+{
+  "key": "nash_demand",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\NashDemand\\NashDemandGame",
+  "family": "F1",
+  "players": {"min": 2, "max": 2, "group_size": 2},
+  "roles": ["first", "second"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "perfect_stranger", "partner"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "bilateral_bargaining", "category": "A", "type": "classic",
+      "title": {"es": "Juego de Negociación Bilateral (demanda de Nash)", "en": "Nash Demand Game"},
+      "summary": {"es": "Dos personas piden al mismo tiempo una parte de un monto. Si lo pedido no supera el total, cada una recibe su demanda; si lo supera, ambas reciben el pago de desacuerdo. Muestra la tensión entre pedir más y asegurar el acuerdo."},
+      "fixed": {}, "no": 18, "also": [], "icon": "handshake"
+    }
+  ],
+  "parameters": {
+    "pie": {"type": "int", "label": "Monto a repartir", "min": 2, "max": 100000, "default": 100},
+    "step": {"type": "int", "label": "Escalón de las demandas", "min": 1, "max": 100000, "default": 5},
+    "d_first": {"type": "int", "label": "Pago de desacuerdo del Jugador 1", "min": 0, "max": 100000, "default": 0},
+    "d_second": {"type": "int", "label": "Pago de desacuerdo del Jugador 2", "min": 0, "max": 100000, "default": 0},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "nash": {"name": "Solución de Nash", "description": "Pide la parte de la solución de negociación de Nash: su pago de desacuerdo más la mitad del excedente."},
+    "greedy": {"name": "Exigente", "description": "Pide el 70 % del monto."},
+    "adaptive": {"name": "Adaptativo", "description": "Empieza con la solución de Nash y luego pide lo que dejó libre la demanda de su pareja en la ronda anterior."},
+    "random": {"name": "Aleatorio", "description": "Pide una parte al azar del monto."}
+  },
+  "variables": [
+    {"code": "demand", "label": "Demanda", "scale": "ratio"},
+    {"code": "demand_pct", "label": "Demanda como proporción del monto (0–1)", "scale": "ratio"},
+    {"code": "other_demand", "label": "Demanda de la pareja", "scale": "ratio"},
+    {"code": "agreement", "label": "Hubo acuerdo (las demandas no superaron el monto)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "wasted", "label": "Monto no repartido cuando hubo acuerdo", "scale": "ratio"},
+    {"code": "nash_share", "label": "Parte que corresponde a esta persona según la solución de Nash", "scale": "ratio"}
+  ]
+}

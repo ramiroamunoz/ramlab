@@ -1,0 +1,149 @@
+{
+  "key": "coordination",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Coordination\\CoordinationGame",
+  "family": "F4",
+  "players": {
+    "min": 2,
+    "max": 16,
+    "group_size": 4
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner",
+    "stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "coordination_min_effort",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Coordinación (esfuerzo mínimo)",
+        "en": "Minimum-Effort Coordination Game"
+      },
+      "summary": {
+        "es": "Cada integrante elige un nivel de esfuerzo del 1 al 7; el pago depende del esfuerzo mínimo del grupo. Hay varios equilibrios y el grupo puede quedar atrapado en el menos eficiente."
+      },
+      "fixed": {},
+      "no": 9,
+      "also": [
+        109
+      ],
+      "icon": "steps"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo",
+      "min": 2,
+      "max": 16,
+      "default": 4
+    },
+    "a": {
+      "type": "int",
+      "label": "Pago por cada nivel del mínimo del grupo (a)",
+      "min": 1,
+      "max": 10000,
+      "default": 20
+    },
+    "b": {
+      "type": "int",
+      "label": "Costo por cada nivel del esfuerzo propio (b)",
+      "min": 0,
+      "max": 10000,
+      "default": 10
+    },
+    "c": {
+      "type": "int",
+      "label": "Pago fijo (c)",
+      "min": 0,
+      "max": 100000,
+      "default": 60
+    },
+    "feedback": {
+      "type": "enum",
+      "label": "Información al final de cada ronda",
+      "values": {
+        "min": "Solo el mínimo del grupo",
+        "all": "Mínimo y esfuerzos de todos (anónimos)"
+      },
+      "default": "min"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "follower": {
+      "name": "Seguidor del mínimo",
+      "description": "Elige 4 en la primera ronda y luego el mínimo de su grupo en la ronda anterior."
+    },
+    "secure": {
+      "name": "Seguro",
+      "description": "Elige siempre 1, el esfuerzo que garantiza el mayor pago mínimo."
+    },
+    "efficient": {
+      "name": "Eficiente",
+      "description": "Elige siempre 7, el esfuerzo del equilibrio que más paga si todos lo eligen."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Elige un esfuerzo al azar entre 1 y 7."
+    }
+  },
+  "variables": [
+    {
+      "code": "effort",
+      "label": "Esfuerzo elegido (1–7)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "group_min",
+      "label": "Esfuerzo mínimo del grupo",
+      "scale": "ordinal"
+    },
+    {
+      "code": "above_min",
+      "label": "Esfuerzo propio menos el mínimo del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "coordinated",
+      "label": "Todo el grupo eligió el mismo esfuerzo",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "efficient",
+      "label": "Todo el grupo eligió 7",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "group_n",
+      "label": "Integrantes del grupo",
+      "scale": "ratio"
+    }
+  ]
+}

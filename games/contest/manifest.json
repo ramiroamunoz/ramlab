@@ -1,0 +1,39 @@
+{
+  "key": "contest",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Contest\\ContestGame",
+  "family": "F5",
+  "players": {"min": 2, "max": 6, "group_size": 4},
+  "roles": ["player"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner", "stranger"],
+  "timeout_policies": ["default_action", "bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "rent_seeking_contest", "category": "F", "type": "classic",
+      "title": {"es": "Juego de Conflicto Organizacional (concurso de Tullock por un premio)", "en": "Organizational Conflict (Tullock Contest)"},
+      "summary": {"es": "Varias áreas compiten por un premio, como un presupuesto o un ascenso. Cada una gasta recursos en la disputa; cuanto más gasta, más probable es ganar, pero lo gastado se pierde. En los experimentos el gasto suele superar con creces el del equilibrio (Sheremeta, 2013)."},
+      "fixed": {}, "no": 106, "also": [], "icon": "swords"
+    }
+  ],
+  "parameters": {
+    "group_size": {"type": "int", "label": "Competidores por grupo", "min": 2, "max": 6, "default": 4},
+    "endowment": {"type": "int", "label": "Dotación por ronda", "min": 1, "max": 10000, "default": 80},
+    "prize": {"type": "int", "label": "Valor del premio", "min": 1, "max": 10000, "default": 60},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "nash": {"name": "Equilibrio", "description": "Gasta lo que predice el equilibrio de Nash: (n − 1) · V / n²."},
+    "aggressive": {"name": "Agresivo", "description": "Gasta el doble del equilibrio (sin superar la dotación)."},
+    "random": {"name": "Aleatorio", "description": "Gasta una cantidad al azar entre 0 y el valor del premio."}
+  },
+  "variables": [
+    {"code": "bid", "label": "Gasto en la disputa", "scale": "ratio"},
+    {"code": "group_bids", "label": "Gasto total del grupo", "scale": "ratio"},
+    {"code": "win_prob", "label": "Probabilidad de ganar (gasto propio / gasto total)", "scale": "ratio"},
+    {"code": "won", "label": "Ganó el premio", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "nash_bid", "label": "Gasto de equilibrio", "scale": "ratio"},
+    {"code": "group_size", "label": "Competidores", "scale": "ratio"}
+  ]
+}

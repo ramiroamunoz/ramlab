@@ -1,0 +1,47 @@
+{
+  "key": "public_goods_punishment",
+  "title": "Bienes públicos con y sin castigo",
+  "game": "public_goods",
+  "question": "¿Puede el castigo entre pares sostener la cooperación que, sin él, se erosiona con la repetición?",
+  "summary": "Grupos de cuatro juegan 10 rondas de bienes públicos. En una condición, después de ver los aportes, cada integrante puede pagar para reducir la ganancia de otros.",
+  "engine": {
+    "rounds": 10,
+    "modality": "pairs",
+    "matching": "partner"
+  },
+  "params": {
+    "group_size": 4,
+    "endowment": 20,
+    "multiplier": 1.6,
+    "info": "individual",
+    "punish_max": 10,
+    "punish_cost": 1,
+    "punish_impact": 3
+  },
+  "conditions": [
+    {
+      "code": "no_punishment",
+      "title": "Sin castigo",
+      "params": {
+        "punishment": false
+      }
+    },
+    {
+      "code": "punishment",
+      "title": "Con castigo entre pares",
+      "params": {
+        "punishment": true
+      }
+    }
+  ],
+  "expected": "Fehr y Gächter (2000): sin castigo los aportes disminuyen ronda a ronda; con castigo se mantienen altos, y el castigo se dirige sobre todo a quienes aportan menos.",
+  "minimum": "Al menos 6 grupos de 4 por condición (48 personas). Con menos personas, los agentes programados completan los grupos: úselo entonces solo como demostración.",
+  "notes": [
+    "Fehr y Gächter compararon ambas condiciones con las mismas personas en dos bloques; aquí cada persona juega una sola condición, lo que evita efectos de orden.",
+    "Muestre en el panel «Análisis» › Evolución por ronda el aporte medio de cada condición."
+  ],
+  "references": [
+    "Fehr, E., & Gächter, S. (2000). Cooperation and punishment in public goods experiments. *American Economic Review, 90*(4), 980–994. https://doi.org/10.1257/aer.90.4.980"
+  ],
+  "order": 3
+}

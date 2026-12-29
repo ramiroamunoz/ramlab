@@ -1,0 +1,44 @@
+{
+  "key": "ultimatum_exchange_frame",
+  "title": "Ultimátum con marco neutral frente a marco de compraventa",
+  "game": "ultimatum",
+  "question": "¿Cambia la oferta si el mismo reparto se presenta como una compraventa entre vendedor y comprador?",
+  "summary": "Ambas condiciones son matemáticamente idénticas: solo cambia la presentación. En el marco de compraventa el proponente fija un precio y el respondente decide si compra.",
+  "engine": {
+    "rounds": 1,
+    "modality": "pairs"
+  },
+  "params": {
+    "endowment": 100,
+    "step": 10,
+    "elicitation": "direct",
+    "veto": true
+  },
+  "conditions": [
+    {
+      "code": "neutral",
+      "title": "Marco neutral (reparto)",
+      "params": {
+        "frame": "neutral"
+      }
+    },
+    {
+      "code": "exchange",
+      "title": "Marco de compraventa",
+      "params": {
+        "frame": "price"
+      }
+    }
+  ],
+  "expected": "Hoffman, McCabe, Shachat y Smith (1994) observaron ofertas más bajas cuando el juego se presentaba como un intercambio de mercado; Hoffman, McCabe y Smith (2000) mostraron que pedir al vendedor pensar en lo que haría el comprador volvía a elevarlas.",
+  "minimum": "Al menos 20 parejas por condición.",
+  "notes": [
+    "Es un buen diseño para discutir cómo el contexto activa normas distintas (equidad frente a mercado).",
+    "Mantenga la misma dotación e incremento en ambas condiciones; el diseño ya lo fija."
+  ],
+  "references": [
+    "Hoffman, E., McCabe, K., Shachat, K., & Smith, V. (1994). Preferences, property rights, and anonymity in bargaining games. *Games and Economic Behavior, 7*(3), 346–380.",
+    "Hoffman, E., McCabe, K., & Smith, V. (2000). The impact of exchange context on the activation of equity in ultimatum games. *Experimental Economics, 3*(1), 5–9. https://doi.org/10.1023/A:1009925123187"
+  ],
+  "order": 2
+}

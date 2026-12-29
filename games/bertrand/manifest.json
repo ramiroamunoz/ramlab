@@ -1,0 +1,157 @@
+{
+  "key": "bertrand",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Bertrand\\BertrandGame",
+  "family": "F9",
+  "players": {
+    "min": 2,
+    "max": 6,
+    "group_size": 2
+  },
+  "roles": [
+    "firm"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "price_competition",
+      "category": "B",
+      "type": "classic",
+      "title": {
+        "es": "Competencia de Precios (Bertrand)",
+        "en": "Price Competition (Bertrand)"
+      },
+      "summary": {
+        "es": "Varias empresas venden un producto idéntico y fijan su precio al mismo tiempo; los consumidores compran a la más barata. La teoría predice precios iguales al costo incluso con dos empresas; el juego muestra cuánto se aleja la conducta real de esa predicción según el número de competidores."
+      },
+      "fixed": {},
+      "no": 28,
+      "also": [],
+      "icon": "tag"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Empresas por mercado",
+      "min": 2,
+      "max": 6,
+      "default": 2
+    },
+    "cost": {
+      "type": "int",
+      "label": "Costo unitario de producción",
+      "min": 0,
+      "max": 10000,
+      "default": 0
+    },
+    "p_min": {
+      "type": "int",
+      "label": "Precio mínimo permitido",
+      "min": 0,
+      "max": 10000,
+      "default": 2
+    },
+    "p_max": {
+      "type": "int",
+      "label": "Precio máximo permitido (precio de reserva de los consumidores)",
+      "min": 1,
+      "max": 100000,
+      "default": 100
+    },
+    "demand": {
+      "type": "int",
+      "label": "Unidades que compran los consumidores",
+      "min": 1,
+      "max": 1000,
+      "default": 1
+    },
+    "feedback": {
+      "type": "enum",
+      "label": "Información al final de cada ronda",
+      "values": {
+        "winning": "Solo el precio ganador",
+        "all": "Todos los precios del mercado (anónimos)"
+      },
+      "default": "all"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "nash": {
+      "name": "Equilibrio de Nash",
+      "description": "Fija el menor precio permitido que no da pérdida."
+    },
+    "collusive": {
+      "name": "Colusorio",
+      "description": "Fija el precio máximo y espera que los demás lo imiten."
+    },
+    "undercut": {
+      "name": "Socava al rival",
+      "description": "Fija un paso menos que el precio ganador de la ronda anterior (en la primera, el máximo)."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Fija un precio al azar entre el mínimo y el máximo."
+    }
+  },
+  "variables": [
+    {
+      "code": "n_firms",
+      "label": "Empresas en el mercado",
+      "scale": "ratio"
+    },
+    {
+      "code": "price",
+      "label": "Precio fijado",
+      "scale": "ratio"
+    },
+    {
+      "code": "market_price",
+      "label": "Precio ganador del mercado (el menor)",
+      "scale": "ratio"
+    },
+    {
+      "code": "won",
+      "label": "Vendió (tuvo el menor precio)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "share",
+      "label": "Proporción de la demanda obtenida",
+      "scale": "ratio"
+    },
+    {
+      "code": "nash_price",
+      "label": "Precio de equilibrio de Nash (menor precio sin pérdida)",
+      "scale": "ratio"
+    },
+    {
+      "code": "monopoly_price",
+      "label": "Precio de monopolio (precio máximo)",
+      "scale": "ratio"
+    }
+  ]
+}

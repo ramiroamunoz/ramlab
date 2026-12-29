@@ -1,0 +1,238 @@
+{
+  "key": "prisoners",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Prisoners\\PrisonersGame",
+  "family": "F4",
+  "players": {
+    "min": 2,
+    "max": 2,
+    "group_size": 2
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "partner",
+    "stranger",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "prisoners_dilemma",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Dilema del Prisionero",
+        "en": "Prisoner's Dilemma"
+      },
+      "summary": {
+        "es": "Dos personas eligen a la vez entre cooperar o no. No cooperar conviene individualmente, pero la cooperación mutua deja mejor a ambos. Con repetición permite estudiar reciprocidad y reputación."
+      },
+      "fixed": {},
+      "no": 4,
+      "also": [],
+      "icon": "matrix"
+    },
+    {
+      "key": "cooperation_uncertainty",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Cooperación bajo Incertidumbre (dilema repetido con errores)",
+        "en": "Cooperation under Uncertainty (Noisy Repeated PD)"
+      },
+      "summary": {
+        "es": "Dilema del prisionero repetido de duración indefinida en el que, por azar, a veces se ejecuta la acción contraria a la elegida. Permite estudiar si las estrategias que perdonan errores sostienen la cooperación mejor que las que castigan de inmediato (Fudenberg, Rand y Dreber, 2012)."
+      },
+      "fixed": {},
+      "defaults": {
+        "noise": 12.5,
+        "horizon": "random",
+        "delta": 88,
+        "R": 30,
+        "T": 40,
+        "P": 0,
+        "S": -10,
+        "labels": "cooperate"
+      },
+      "no": 80,
+      "also": [],
+      "icon": "dice-noise"
+    }
+  ],
+  "parameters": {
+    "R": {
+      "type": "int",
+      "label": "Pago si ambos cooperan (R)",
+      "min": -100000,
+      "max": 100000,
+      "default": 30
+    },
+    "T": {
+      "type": "int",
+      "label": "Pago por no cooperar si el otro coopera (T)",
+      "min": -100000,
+      "max": 100000,
+      "default": 50
+    },
+    "P": {
+      "type": "int",
+      "label": "Pago si ninguno coopera (P)",
+      "min": -100000,
+      "max": 100000,
+      "default": 10
+    },
+    "S": {
+      "type": "int",
+      "label": "Pago por cooperar si el otro no coopera (S)",
+      "min": -100000,
+      "max": 100000,
+      "default": 0
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    },
+    "labels": {
+      "type": "enum",
+      "label": "Nombre de las opciones",
+      "values": {
+        "neutral": "Neutral (Opción A / Opción B)",
+        "cooperate": "Explícito (Cooperar / No cooperar)"
+      },
+      "default": "neutral"
+    },
+    "horizon": {
+      "type": "enum",
+      "label": "Duración",
+      "values": {
+        "known": "Número de rondas conocido",
+        "random": "Indefinida: probabilidad de continuar tras cada ronda"
+      },
+      "default": "known"
+    },
+    "delta": {
+      "type": "int",
+      "label": "Probabilidad de continuar (%), si la duración es indefinida",
+      "min": 1,
+      "max": 99,
+      "default": 75,
+      "show_if": {
+        "horizon": "random"
+      }
+    },
+    "show_history": {
+      "type": "bool",
+      "label": "Mostrar al participante su historial de rondas anteriores",
+      "default": true
+    },
+    "noise": {
+      "type": "decimal",
+      "label": "Probabilidad de error de ejecución (%): la acción elegida se invierte por azar",
+      "min": 0,
+      "max": 40,
+      "default": 0
+    }
+  },
+  "bots": {
+    "tft": {
+      "name": "Ojo por ojo",
+      "description": "Coopera en la primera ronda y luego repite lo que hizo su compañero de la ronda anterior."
+    },
+    "cooperator": {
+      "name": "Siempre coopera",
+      "description": "Coopera en todas las rondas."
+    },
+    "defector": {
+      "name": "Nunca coopera",
+      "description": "No coopera en ninguna ronda (equilibrio de Nash del juego de una ronda)."
+    },
+    "grim": {
+      "name": "Gatillo",
+      "description": "Coopera hasta que alguno de sus compañeros deja de cooperar; desde entonces nunca coopera."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Coopera con probabilidad 0,5, con la semilla del experimento."
+    },
+    "tf2t": {
+      "name": "Ojo por dos ojos",
+      "description": "Coopera salvo que su compañero no haya cooperado en las dos rondas anteriores: perdona un error aislado."
+    }
+  },
+  "variables": [
+    {
+      "code": "action",
+      "label": "Cooperó (acción elegida)",
+      "scale": "nominal",
+      "values": {
+        "1": "Coopera",
+        "0": "No coopera"
+      }
+    },
+    {
+      "code": "partner_action",
+      "label": "Cooperó el compañero (acción ejecutada, la que se observa)",
+      "scale": "nominal",
+      "values": {
+        "1": "Coopera",
+        "0": "No coopera"
+      }
+    },
+    {
+      "code": "outcome_type",
+      "label": "Resultado de la pareja con las acciones ejecutadas (propio-compañero)",
+      "scale": "nominal",
+      "values": {
+        "CC": "Cooperación mutua",
+        "CD": "Coopera y es explotado",
+        "DC": "Explota",
+        "DD": "Defección mutua"
+      }
+    },
+    {
+      "code": "horizon",
+      "label": "Duración (known = conocida, random = indefinida)",
+      "scale": "nominal"
+    },
+    {
+      "code": "delta",
+      "label": "Probabilidad de continuar (%)",
+      "scale": "ratio"
+    },
+    {
+      "code": "realized_action",
+      "label": "Acción ejecutada (después del posible error)",
+      "scale": "nominal",
+      "values": {
+        "1": "Coopera",
+        "0": "No coopera"
+      }
+    },
+    {
+      "code": "error",
+      "label": "Su acción fue invertida por error",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "noise",
+      "label": "Probabilidad de error de ejecución (%)",
+      "scale": "ratio"
+    }
+  ]
+}

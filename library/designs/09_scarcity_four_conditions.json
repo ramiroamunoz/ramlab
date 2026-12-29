@@ -1,0 +1,53 @@
+{
+  "key": "scarcity_four_conditions",
+  "title": "Escasez: abundancia, escasez y dos causas de escasez",
+  "game": "scarcity",
+  "question": "¿Valoramos más lo escaso, y más aún si la escasez se debe a que otros lo quisieron?",
+  "summary": "Las cuatro condiciones del frasco de galletas como tratamientos, para balancear su tamaño y compararlas con las herramientas de análisis.",
+  "engine": {
+    "rounds": 1,
+    "modality": "individual"
+  },
+  "params": {
+    "currency": "Bs"
+  },
+  "conditions": [
+    {
+      "code": "abundant",
+      "title": "Abundancia constante (10)",
+      "params": {
+        "condition": "abundant"
+      }
+    },
+    {
+      "code": "scarce",
+      "title": "Escasez constante (2)",
+      "params": {
+        "condition": "scarce"
+      }
+    },
+    {
+      "code": "drop_demand",
+      "title": "De 10 a 2 por demanda",
+      "params": {
+        "condition": "drop_demand"
+      }
+    },
+    {
+      "code": "drop_accident",
+      "title": "De 10 a 2 por accidente",
+      "params": {
+        "condition": "drop_accident"
+      }
+    }
+  ],
+  "expected": "Worchel, Lee y Adewole (1975): las galletas escasas se valoraron más que las abundantes; la escasez reciente y la escasez por demanda produjeron las valoraciones más altas.",
+  "minimum": "Al menos 20 personas por condición (80 en total).",
+  "notes": [
+    "Es una versión en viñeta: compare el orden de las condiciones, no las cifras, con el estudio original."
+  ],
+  "references": [
+    "Worchel, S., Lee, J., & Adewole, A. (1975). Effects of supply and demand on ratings of object value. *Journal of Personality and Social Psychology, 32*(5), 906–914. https://doi.org/10.1037/0022-3514.32.5.906"
+  ],
+  "order": 9
+}

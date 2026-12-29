@@ -1,0 +1,41 @@
+{
+  "key": "choice_overload_between",
+  "title": "Sobrecarga de opciones: 6 frente a 30 bombones",
+  "game": "choice_overload",
+  "question": "¿Un surtido más amplio reduce la satisfacción y la disposición a llevarse el producto?",
+  "summary": "El juego de sobrecarga de opciones con el surtido fijado por condición, para analizarlo con las herramientas de tratamientos (balance por bloques, comparación de grupos).",
+  "engine": {
+    "rounds": 1,
+    "modality": "individual"
+  },
+  "params": {
+    "cash": 35,
+    "currency": "Bs"
+  },
+  "conditions": [
+    {
+      "code": "limited",
+      "title": "Surtido limitado (6 opciones)",
+      "params": {
+        "condition": "small"
+      }
+    },
+    {
+      "code": "extensive",
+      "title": "Surtido extenso (30 opciones)",
+      "params": {
+        "condition": "large"
+      }
+    }
+  ],
+  "expected": "Iyengar y Lepper (2000) observaron menos satisfacción y menos elección de la caja de chocolates con 30 opciones; el metaanálisis de Scheibehenne, Greifeneder y Todd (2010) encontró un efecto medio cercano a cero, con mucha variación entre estudios.",
+  "minimum": "Al menos 30 personas por condición para comparar porcentajes.",
+  "notes": [
+    "Presente el resultado como una pregunta abierta: no se espera que el efecto aparezca siempre."
+  ],
+  "references": [
+    "Iyengar, S. S., & Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? *Journal of Personality and Social Psychology, 79*(6), 995–1006. https://doi.org/10.1037/0022-3514.79.6.995",
+    "Scheibehenne, B., Greifeneder, R., & Todd, P. M. (2010). Can there ever be too many options? A meta-analytic review of choice overload. *Journal of Consumer Research, 37*(3), 409–425. https://doi.org/10.1086/651235"
+  ],
+  "order": 7
+}

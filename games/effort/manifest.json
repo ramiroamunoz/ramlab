@@ -1,0 +1,257 @@
+{
+  "key": "effort",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Effort\\EffortGame",
+  "family": "F2",
+  "players": {
+    "min": 1,
+    "max": 2,
+    "group_size": 1
+  },
+  "roles": [
+    "worker"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual",
+    "pairs"
+  ],
+  "matching": [
+    "partner",
+    "stranger"
+  ],
+  "timeout_policies": [
+    "default_action",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "labor_incentives",
+      "category": "F",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Incentivos Laborales (salario fijo o pago por pieza)",
+        "en": "Labor Incentives (Fixed Wage vs Piece Rate)"
+      },
+      "summary": {
+        "es": "Tarea real de esfuerzo: contar ceros en tablas durante un tiempo fijo. Al azar, cada persona cobra un salario fijo o un pago por cada tabla bien contada. Permite comparar productividad bajo los dos esquemas (Lazear, 2000)."
+      },
+      "fixed": {
+        "scheme": "random_fp"
+      },
+      "no": 102,
+      "also": [],
+      "icon": "stopwatch",
+      "engine_defaults": {
+        "decision_seconds": 150
+      }
+    },
+    {
+      "key": "effort_tournament",
+      "category": "F",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Esfuerzo y Recompensa (torneo por desempeño relativo)",
+        "en": "Effort and Reward (Rank-Order Tournament)"
+      },
+      "summary": {
+        "es": "Dos personas cuentan ceros durante el mismo tiempo; quien resuelve más tablas recibe el premio mayor. Es la evaluación por desempeño relativo de la teoría de torneos (Lazear y Rosen, 1981; Bull, Schotter y Weigelt, 1987)."
+      },
+      "fixed": {
+        "scheme": "tournament"
+      },
+      "no": 103,
+      "also": [
+        113
+      ],
+      "icon": "podium",
+      "engine_defaults": {
+        "decision_seconds": 150
+      }
+    },
+    {
+      "key": "pay_enough",
+      "category": "F",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Motivación Intrínseca y Extrínseca (pague bien o no pague)",
+        "en": "Intrinsic and Extrinsic Motivation (Pay Enough or Don't Pay)"
+      },
+      "summary": {
+        "es": "La misma tarea sin pago, con un pago muy pequeño por tabla o con un pago alto. Gneezy y Rustichini (2000) encontraron que un pago pequeño puede rendir menos que no pagar nada."
+      },
+      "fixed": {
+        "scheme": "random_motiv"
+      },
+      "no": 114,
+      "also": [],
+      "icon": "spark",
+      "engine_defaults": {
+        "decision_seconds": 150
+      }
+    }
+  ],
+  "parameters": {
+    "scheme": {
+      "type": "enum",
+      "label": "Esquema de pago",
+      "values": {
+        "fixed": "Salario fijo",
+        "piece": "Pago por pieza",
+        "random_fp": "Al azar: salario fijo o pago por pieza",
+        "tournament": "Torneo en parejas",
+        "none": "Sin pago",
+        "random_motiv": "Al azar: sin pago, pago pequeño o pago alto"
+      },
+      "default": "random_fp"
+    },
+    "duration": {
+      "type": "int",
+      "label": "Duración de cada ronda de trabajo (segundos)",
+      "min": 30,
+      "max": 600,
+      "default": 120
+    },
+    "wage": {
+      "type": "decimal",
+      "label": "Salario fijo por ronda",
+      "min": 0,
+      "max": 10000,
+      "default": 20,
+      "show_if": {
+        "scheme": [
+          "fixed",
+          "random_fp"
+        ]
+      }
+    },
+    "rate": {
+      "type": "decimal",
+      "label": "Pago por tabla correcta (pago por pieza o pago alto)",
+      "min": 0,
+      "max": 1000,
+      "default": 2,
+      "show_if": {
+        "scheme": [
+          "piece",
+          "random_fp",
+          "random_motiv"
+        ]
+      }
+    },
+    "small_rate": {
+      "type": "decimal",
+      "label": "Pago pequeño por tabla correcta",
+      "min": 0,
+      "max": 1000,
+      "default": 0.2,
+      "show_if": {
+        "scheme": [
+          "random_motiv"
+        ]
+      }
+    },
+    "prize_win": {
+      "type": "decimal",
+      "label": "Premio para quien resuelve más tablas",
+      "min": 0,
+      "max": 10000,
+      "default": 40,
+      "show_if": {
+        "scheme": [
+          "tournament"
+        ]
+      }
+    },
+    "prize_lose": {
+      "type": "decimal",
+      "label": "Premio para quien resuelve menos tablas",
+      "min": 0,
+      "max": 10000,
+      "default": 10,
+      "show_if": {
+        "scheme": [
+          "tournament"
+        ]
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "average": {
+      "name": "Rendimiento medio",
+      "description": "Resuelve entre 8 y 12 tablas correctas."
+    },
+    "strong": {
+      "name": "Rendimiento alto",
+      "description": "Resuelve entre 13 y 17 tablas correctas."
+    },
+    "weak": {
+      "name": "Rendimiento bajo",
+      "description": "Resuelve entre 4 y 7 tablas correctas."
+    }
+  },
+  "variables": [
+    {
+      "code": "scheme",
+      "label": "Esquema de pago asignado",
+      "scale": "nominal",
+      "values": {
+        "fixed": "Salario fijo",
+        "piece": "Pago por pieza",
+        "tournament": "Torneo",
+        "none": "Sin pago",
+        "small": "Pago pequeño",
+        "large": "Pago alto"
+      }
+    },
+    {
+      "code": "score",
+      "label": "Tablas contadas correctamente",
+      "scale": "ratio"
+    },
+    {
+      "code": "attempted",
+      "label": "Tablas respondidas",
+      "scale": "ratio"
+    },
+    {
+      "code": "errors",
+      "label": "Tablas respondidas con error",
+      "scale": "ratio"
+    },
+    {
+      "code": "rival_score",
+      "label": "Tablas correctas del rival (solo torneo)",
+      "scale": "ratio"
+    },
+    {
+      "code": "won",
+      "label": "Ganó el torneo (solo torneo)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "duration",
+      "label": "Duración de la ronda (segundos)",
+      "scale": "ratio"
+    },
+    {
+      "code": "late",
+      "label": "Entregó después del plazo",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    }
+  ]
+}

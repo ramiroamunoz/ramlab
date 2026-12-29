@@ -1,0 +1,221 @@
+{
+  "key": "auction_clock",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\AuctionClock\\AuctionClockGame",
+  "family": "F8",
+  "players": {
+    "min": 2,
+    "max": 8,
+    "group_size": 4
+  },
+  "roles": [
+    "bidder"
+  ],
+  "turn_pattern": "event",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "default_action"
+  ],
+  "engine_fixed": {
+    "decision_seconds": 0,
+    "timeout_policy": "default_action"
+  },
+  "publishes": [
+    {
+      "key": "auction_english",
+      "category": "B",
+      "type": "classic",
+      "title": {
+        "es": "Subasta Inglesa (reloj ascendente)",
+        "en": "English (Ascending Clock) Auction"
+      },
+      "summary": {
+        "es": "El precio sube automáticamente y cada postor decide cuándo retirarse. Gana quien queda último y paga el precio al que se retiró el penúltimo. Permanecer hasta el propio valor es la estrategia dominante."
+      },
+      "fixed": {
+        "format": "english"
+      },
+      "no": 21,
+      "also": [],
+      "icon": "gavel-up"
+    },
+    {
+      "key": "auction_dutch",
+      "category": "B",
+      "type": "classic",
+      "title": {
+        "es": "Subasta Holandesa (reloj descendente)",
+        "en": "Dutch (Descending Clock) Auction"
+      },
+      "summary": {
+        "es": "El precio baja automáticamente y el primero que acepta compra a ese precio. Es estratégicamente equivalente a la subasta de primer precio, pero en el laboratorio suele recaudar menos."
+      },
+      "fixed": {
+        "format": "dutch"
+      },
+      "no": 22,
+      "also": [],
+      "icon": "gavel-down"
+    }
+  ],
+  "parameters": {
+    "format": {
+      "type": "enum",
+      "label": "Tipo de reloj",
+      "values": {
+        "english": "Inglesa: el precio sube y los postores se retiran",
+        "dutch": "Holandesa: el precio baja y el primero que acepta compra"
+      },
+      "default": "english"
+    },
+    "group_size": {
+      "type": "int",
+      "label": "Postores por subasta",
+      "min": 2,
+      "max": 8,
+      "default": 4
+    },
+    "value_min": {
+      "type": "int",
+      "label": "Valor privado mínimo (y precio inicial de la inglesa)",
+      "min": 0,
+      "max": 100000,
+      "default": 0
+    },
+    "value_max": {
+      "type": "int",
+      "label": "Valor privado máximo (y precio inicial de la holandesa)",
+      "min": 1,
+      "max": 100000,
+      "default": 100
+    },
+    "step": {
+      "type": "int",
+      "label": "Cambio del precio en cada paso del reloj",
+      "min": 1,
+      "max": 10000,
+      "default": 2
+    },
+    "tick_seconds": {
+      "type": "decimal",
+      "label": "Segundos entre pasos del reloj",
+      "min": 0.5,
+      "max": 10,
+      "default": 1
+    },
+    "show_active": {
+      "type": "bool",
+      "label": "Mostrar cuántos postores siguen activos (subasta inglesa)",
+      "default": true,
+      "show_if": {
+        "format": "english"
+      }
+    },
+    "endowment": {
+      "type": "int",
+      "label": "Saldo inicial por ronda (cubre posibles pérdidas)",
+      "min": 0,
+      "max": 100000,
+      "default": 0
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "equilibrium": {
+      "name": "Equilibrio (neutral al riesgo)",
+      "description": "Inglesa: se retira cuando el precio llega a su valor. Holandesa: compra cuando el precio baja a mín + (N−1)/N × (valor − mín)."
+    },
+    "eager": {
+      "name": "Impaciente",
+      "description": "Inglesa: permanece hasta 1,1 × su valor. Holandesa: compra en cuanto el precio baja a 0,95 × su valor."
+    },
+    "cautious": {
+      "name": "Cauteloso",
+      "description": "Inglesa: se retira al 80 % de su valor. Holandesa: espera hasta el 60 % de su valor."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Actúa a un precio al azar entre el mínimo y su valor."
+    }
+  },
+  "variables": [
+    {
+      "code": "format",
+      "label": "Tipo de reloj",
+      "scale": "nominal",
+      "values": {
+        "english": "Inglesa",
+        "dutch": "Holandesa"
+      }
+    },
+    {
+      "code": "n_bidders",
+      "label": "Postores en la subasta",
+      "scale": "ratio"
+    },
+    {
+      "code": "value",
+      "label": "Valor privado del objeto para el participante",
+      "scale": "ratio"
+    },
+    {
+      "code": "clock_price",
+      "label": "Precio del reloj al que el participante actuó (inglesa: se retiró; holandesa: compró)",
+      "scale": "ratio"
+    },
+    {
+      "code": "acted_after_s",
+      "label": "Segundos desde el inicio del reloj hasta su acción",
+      "scale": "ratio"
+    },
+    {
+      "code": "won",
+      "label": "Ganó la subasta",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "price",
+      "label": "Precio pagado por el ganador del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "sold",
+      "label": "El objeto se vendió",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "efficient",
+      "label": "Ganó quien tenía el valor más alto",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "eq_price",
+      "label": "Precio de equilibrio con neutralidad al riesgo (inglesa: segundo valor; holandesa: oferta de equilibrio del valor más alto)",
+      "scale": "ratio"
+    }
+  ]
+}

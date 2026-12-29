@@ -1,0 +1,146 @@
+{
+  "key": "conformity",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Conformity\\ConformityGame",
+  "family": "F7",
+  "players": {
+    "min": 1,
+    "max": 1,
+    "group_size": 1
+  },
+  "roles": [
+    "participant"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "deception": true,
+  "debriefing": {
+    "es": "Las respuestas de los «otros integrantes» que vio durante la tarea fueron generadas por el sistema: no eran personas reales. En varios ensayos, esa mayoría simulada eligió a propósito una línea incorrecta. El experimento reproduce el estudio de Solomon Asch sobre la presión de la mayoría. Si en algún ensayo coincidió con la mayoría en lugar de con lo que veía, no es un error personal: le ocurre a buena parte de las personas en este procedimiento. Sus respuestas se analizan solo de forma agregada y anónima."
+  },
+  "publishes": [
+    {
+      "key": "social_conformity",
+      "category": "D",
+      "type": "didactic",
+      "title": {
+        "es": "Conformidad Social (paradigma de Asch)",
+        "en": "Social Conformity (Asch paradigm)"
+      },
+      "summary": {
+        "es": "Los participantes comparan líneas después de ver las respuestas de una mayoría que, en algunos ensayos, se equivoca de forma unánime. La mayoría es simulada por el sistema y se revela al final. Mide cuánto cede el juicio individual ante la presión del grupo."
+      },
+      "fixed": {},
+      "no": 62,
+      "also": [],
+      "icon": "lines"
+    }
+  ],
+  "parameters": {
+    "condition": {
+      "type": "enum",
+      "label": "Condición",
+      "values": {
+        "random": "Asignación al azar: mitad con mayoría simulada, mitad solos (control)",
+        "group": "Todos con mayoría simulada",
+        "alone": "Todos solos (control)"
+      },
+      "default": "random"
+    },
+    "majority": {
+      "type": "int",
+      "label": "Integrantes simulados de la mayoría",
+      "min": 3,
+      "max": 12,
+      "default": 6
+    },
+    "trials": {
+      "type": "int",
+      "label": "Ensayos",
+      "min": 6,
+      "max": 18,
+      "default": 12
+    },
+    "critical": {
+      "type": "int",
+      "label": "Ensayos críticos (la mayoría se equivoca a propósito)",
+      "min": 2,
+      "max": 12,
+      "default": 8
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "independent": {
+      "name": "Independiente",
+      "description": "Responde siempre la línea correcta."
+    },
+    "conformist": {
+      "name": "Conformista",
+      "description": "En los ensayos críticos sigue a la mayoría con probabilidad 0,4."
+    }
+  },
+  "variables": [
+    {
+      "code": "arm",
+      "label": "Condición",
+      "scale": "nominal",
+      "values": {
+        "group": "Con mayoría simulada",
+        "alone": "Solo (control)"
+      }
+    },
+    {
+      "code": "n_trials",
+      "label": "Ensayos",
+      "scale": "ratio"
+    },
+    {
+      "code": "n_critical",
+      "label": "Ensayos críticos",
+      "scale": "ratio"
+    },
+    {
+      "code": "errors_critical",
+      "label": "Errores en ensayos críticos",
+      "scale": "ratio"
+    },
+    {
+      "code": "conformed",
+      "label": "Ensayos críticos en que eligió la misma línea errónea que la mayoría",
+      "scale": "ratio"
+    },
+    {
+      "code": "conformity_rate",
+      "label": "Proporción de ensayos críticos con conformidad",
+      "scale": "ratio"
+    },
+    {
+      "code": "any_conformity",
+      "label": "Se conformó al menos una vez",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "errors_neutral",
+      "label": "Errores en ensayos neutros",
+      "scale": "ratio"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "key": "volunteer",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Volunteer\\VolunteerGame",
+  "family": "F5",
+  "players": {
+    "min": 2,
+    "max": 10,
+    "group_size": 3
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "volunteers_dilemma",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Dilema del Voluntario",
+        "en": "Volunteer's Dilemma"
+      },
+      "summary": {
+        "es": "Basta con que una persona del grupo asuma un costo para que todos reciban un beneficio. Cada uno prefiere que otro se ofrezca, y la probabilidad de que nadie lo haga crece con el tamaño del grupo."
+      },
+      "fixed": {},
+      "no": 7,
+      "also": [
+        64
+      ],
+      "icon": "hand"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo",
+      "min": 2,
+      "max": 10,
+      "default": 3
+    },
+    "U": {
+      "type": "int",
+      "label": "Beneficio para todos si alguien se ofrece (U)",
+      "min": 1,
+      "max": 100000,
+      "default": 100
+    },
+    "K": {
+      "type": "int",
+      "label": "Costo para cada voluntario (K)",
+      "min": 1,
+      "max": 100000,
+      "default": 40
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "equilibrium": {
+      "name": "Equilibrio mixto",
+      "description": "Se ofrece con la probabilidad del equilibrio simétrico: 1 − (K/U)^(1/(N−1))."
+    },
+    "always": {
+      "name": "Siempre voluntario",
+      "description": "Se ofrece en todas las rondas."
+    },
+    "never": {
+      "name": "Nunca voluntario",
+      "description": "No se ofrece nunca."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Se ofrece con probabilidad 0,5."
+    }
+  },
+  "variables": [
+    {
+      "code": "volunteered",
+      "label": "Se ofreció como voluntario",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "provided",
+      "label": "El bien se produjo (al menos un voluntario)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "n_volunteers",
+      "label": "Número de voluntarios en el grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_n",
+      "label": "Integrantes del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "eq_volunteer_prob",
+      "label": "Probabilidad teórica de ofrecerse en el equilibrio simétrico",
+      "scale": "ratio"
+    }
+  ]
+}

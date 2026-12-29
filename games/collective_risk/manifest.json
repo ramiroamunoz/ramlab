@@ -1,0 +1,234 @@
+{
+  "key": "collective_risk",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\CollectiveRisk\\CollectiveRiskGame",
+  "family": "F5",
+  "players": {
+    "min": 2,
+    "max": 10,
+    "group_size": 6
+  },
+  "roles": [
+    "player",
+    "rich",
+    "poor"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "default_action",
+    "exclude"
+  ],
+  "engine_fixed": {
+    "matching": "partner",
+    "payment_rule": "cumulative"
+  },
+  "publishes": [
+    {
+      "key": "collective_risk",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Cooperación Colectiva bajo Riesgo (dilema de riesgo colectivo)",
+        "en": "Collective-Risk Social Dilemma"
+      },
+      "summary": {
+        "es": "Un grupo debe reunir, a lo largo de varias rondas, una meta de aportes a una cuenta común. Si no la alcanza, todos pueden perder lo que guardaron. Representa problemas como el cambio climático: el beneficio es colectivo, el costo es individual y el daño es incierto."
+      },
+      "fixed": {},
+      "no": 65,
+      "also": [
+        116,
+        122
+      ],
+      "icon": "globe"
+    },
+    {
+      "key": "climate_negotiation",
+      "category": "G",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Negociación Ambiental (desigualdad y promesas)",
+        "en": "Climate Negotiation (Inequality and Pledges)"
+      },
+      "summary": {
+        "es": "Seis países, tres ricos y tres pobres, deben reunir una meta común para evitar un daño climático que ocurre con 50 % de probabilidad. Antes de empezar, cada uno anuncia cuánto piensa aportar. En el experimento original, la desigualdad redujo el éxito y la comunicación de intenciones lo aumentó mucho (Tavoni et al., 2011)."
+      },
+      "fixed": {
+        "inequality": true
+      },
+      "defaults": {
+        "group_size": 6,
+        "endowment": 40,
+        "poor_gap": 12,
+        "max_give": 4,
+        "target_pct": 41,
+        "risk": 50,
+        "pledge": true
+      },
+      "no": 124,
+      "also": [],
+      "icon": "globe-hand",
+      "engine_defaults": {
+        "rounds": 7
+      }
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo",
+      "min": 2,
+      "max": 10,
+      "default": 6
+    },
+    "endowment": {
+      "type": "int",
+      "label": "Dotación inicial de cada persona",
+      "min": 4,
+      "max": 100000,
+      "default": 40
+    },
+    "max_give": {
+      "type": "int",
+      "label": "Aporte máximo por ronda (las opciones son 0, la mitad y el máximo)",
+      "min": 2,
+      "max": 100000,
+      "default": 4
+    },
+    "target_pct": {
+      "type": "int",
+      "label": "Meta del grupo como porcentaje de la dotación total",
+      "min": 10,
+      "max": 100,
+      "default": 50
+    },
+    "risk": {
+      "type": "int",
+      "label": "Probabilidad de perder lo guardado si no se alcanza la meta (%)",
+      "min": 0,
+      "max": 100,
+      "default": 90
+    },
+    "inequality": {
+      "type": "bool",
+      "label": "Desigualdad: la mitad del grupo recibe una dotación menor",
+      "default": false
+    },
+    "poor_gap": {
+      "type": "int",
+      "label": "Diferencia de dotación de la mitad «pobre»",
+      "min": 1,
+      "max": 1000,
+      "default": 12,
+      "show_if": {
+        "inequality": true
+      }
+    },
+    "pledge": {
+      "type": "bool",
+      "label": "Promesas: antes de la primera ronda cada integrante anuncia cuánto piensa aportar en total (no obligatorio)",
+      "default": false
+    },
+    "show_members": {
+      "type": "bool",
+      "label": "Mostrar los aportes de cada integrante (anónimos) en cada ronda",
+      "default": true
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "fair": {
+      "name": "Parte justa",
+      "description": "Aporta la mitad del máximo en cada ronda."
+    },
+    "free_rider": {
+      "name": "Aprovechado",
+      "description": "No aporta nunca."
+    },
+    "generous": {
+      "name": "Generoso",
+      "description": "Aporta el máximo en cada ronda."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Elige al azar entre las tres opciones."
+    }
+  },
+  "variables": [
+    {
+      "code": "contribution",
+      "label": "Aporte en la ronda",
+      "scale": "ratio"
+    },
+    {
+      "code": "my_total",
+      "label": "Aporte acumulado propio",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_total",
+      "label": "Aporte acumulado del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "target",
+      "label": "Meta del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "risk",
+      "label": "Probabilidad de pérdida si no se alcanza la meta (%)",
+      "scale": "ratio"
+    },
+    {
+      "code": "reached",
+      "label": "El grupo alcanzó la meta (última ronda)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "disaster",
+      "label": "Ocurrió la pérdida (última ronda)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "role",
+      "label": "Posición en el grupo",
+      "scale": "nominal",
+      "values": {
+        "player": "Sin desigualdad",
+        "rich": "Rica (dotación completa)",
+        "poor": "Pobre (dotación menor)"
+      }
+    },
+    {
+      "code": "endowment",
+      "label": "Dotación propia",
+      "scale": "ratio"
+    },
+    {
+      "code": "pledge",
+      "label": "Aporte total prometido antes de la primera ronda (vacío sin promesas)",
+      "scale": "ratio"
+    }
+  ]
+}

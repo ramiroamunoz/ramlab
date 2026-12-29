@@ -1,0 +1,46 @@
+{
+  "key": "decoy_three_sets",
+  "title": "Efecto señuelo: conjunto base frente a dos señuelos",
+  "game": "decoy_effect",
+  "question": "¿Agregar una opción que nadie debería elegir cambia la preferencia entre las otras dos?",
+  "summary": "Tres condiciones entre sujetos: solo A y B; A y B con un señuelo dominado por A; A y B con un señuelo dominado por B.",
+  "engine": {
+    "rounds": 1,
+    "modality": "individual"
+  },
+  "params": {
+    "currency": "Bs"
+  },
+  "conditions": [
+    {
+      "code": "core",
+      "title": "Conjunto base (A y B)",
+      "params": {
+        "condition": "core"
+      }
+    },
+    {
+      "code": "decoy_a",
+      "title": "Con señuelo de A",
+      "params": {
+        "condition": "decoy_a"
+      }
+    },
+    {
+      "code": "decoy_b",
+      "title": "Con señuelo de B",
+      "params": {
+        "condition": "decoy_b"
+      }
+    }
+  ],
+  "expected": "Huber, Payne y Puto (1982): el señuelo aumenta la proporción que elige la opción que lo domina.",
+  "minimum": "Al menos 25 personas por condición.",
+  "notes": [
+    "Compare en el panel «Análisis» › Tabla de contingencia la opción elegida por condición."
+  ],
+  "references": [
+    "Huber, J., Payne, J. W., & Puto, C. (1982). Adding asymmetrically dominated alternatives: Violations of regularity and the similarity hypothesis. *Journal of Consumer Research, 9*(1), 90–98. https://doi.org/10.1086/208899"
+  ],
+  "order": 8
+}

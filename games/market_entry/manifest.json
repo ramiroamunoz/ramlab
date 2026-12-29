@@ -1,0 +1,141 @@
+{
+  "key": "market_entry",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\MarketEntry\\MarketEntryGame",
+  "family": "F9",
+  "players": {
+    "min": 3,
+    "max": 200,
+    "group_size": 0
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner",
+    "stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "market_entry",
+      "category": "B",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Entrada al Mercado",
+        "en": "Market Entry Game"
+      },
+      "summary": {
+        "es": "Cada participante decide si entra a un mercado con capacidad limitada o se queda fuera con un pago seguro. Entrar conviene solo si entran pocos. Sin comunicarse, los grupos suelen acercarse a la capacidad del mercado, un resultado que Kahneman llamó «magia»."
+      },
+      "fixed": {},
+      "no": 27,
+      "also": [],
+      "icon": "door"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo (0 = toda la sala en un solo grupo)",
+      "min": 0,
+      "max": 60,
+      "default": 0
+    },
+    "capacity_mode": {
+      "type": "enum",
+      "label": "Capacidad del mercado",
+      "values": {
+        "fixed": "La misma en todas las rondas",
+        "random": "Sorteada en cada ronda y anunciada antes de decidir"
+      },
+      "default": "random"
+    },
+    "capacity": {
+      "type": "int",
+      "label": "Capacidad fija (c)",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "show_if": {
+        "capacity_mode": "fixed"
+      }
+    },
+    "k": {
+      "type": "int",
+      "label": "Pago seguro por quedarse fuera (k)",
+      "min": 0,
+      "max": 10000,
+      "default": 10
+    },
+    "r": {
+      "type": "int",
+      "label": "Ganancia o pérdida por cada lugar libre u ocupado de más (r)",
+      "min": 1,
+      "max": 1000,
+      "default": 2
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "equilibrium": {
+      "name": "Equilibrio mixto",
+      "description": "Entra con probabilidad (c − 1)/(N − 1), la del equilibrio simétrico."
+    },
+    "cutoff": {
+      "name": "Umbral",
+      "description": "Entra si la capacidad supera la mitad del grupo."
+    },
+    "always": {
+      "name": "Siempre entra",
+      "description": "Entra en todas las rondas."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Entra con probabilidad 0,5."
+    }
+  },
+  "variables": [
+    {
+      "code": "group_n",
+      "label": "Integrantes del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "capacity",
+      "label": "Capacidad del mercado en la ronda (c)",
+      "scale": "ratio"
+    },
+    {
+      "code": "entered",
+      "label": "Entró al mercado",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "entrants",
+      "label": "Número de entrantes en el grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "excess_entry",
+      "label": "Entrantes − capacidad",
+      "scale": "interval"
+    }
+  ]
+}

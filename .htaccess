@@ -1,0 +1,7 @@
+# Raíz de RAM LAB: nada aquí debe ser accesible por web.
+# Si el subdominio apunta a esta carpeta en lugar de public/, se redirige.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{DOCUMENT_ROOT} !/public/?$
+RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

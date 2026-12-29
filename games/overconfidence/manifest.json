@@ -1,0 +1,40 @@
+{
+  "key": "overconfidence",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Overconfidence\\OverconfidenceGame",
+  "family": "F2",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["respondent"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "engine_fixed": {"rounds": 1},
+  "publishes": [
+    {
+      "key": "overconfidence", "category": "C", "type": "classic",
+      "title": {"es": "Exceso de Confianza (sobreestimación, sobreubicación y sobreprecisión)", "en": "Overconfidence (Overestimation, Overplacement and Overprecision)"},
+      "summary": {"es": "La persona da intervalos de confianza del 90 % para diez cantidades, responde un cuestionario de conocimientos y estima su puntaje y el de los demás. Separa las tres formas de exceso de confianza que distinguen Moore y Healy (2008)."},
+      "fixed": {}, "no": 46, "also": [], "icon": "interval"
+    }
+  ],
+  "parameters": {
+    "intervals": {"type": "bool", "label": "Incluir los intervalos de confianza del 90 % (sobreprecisión)", "default": true},
+    "quiz": {"type": "bool", "label": "Incluir el cuestionario y las estimaciones de puntaje (sobreestimación y sobreubicación)", "default": true}
+  },
+  "bots": {
+    "overconfident": {"name": "Confiado", "description": "Da intervalos estrechos (±10 % de su estimación), acierta cerca del 60 % del cuestionario y se atribuye dos aciertos más de los que tuvo y uno más que los demás."},
+    "calibrated": {"name": "Calibrado", "description": "Da intervalos amplios (±50 % de su estimación) y estima su puntaje y el de los demás sin sesgo."},
+    "random": {"name": "Aleatorio", "description": "Responde y estima al azar."}
+  },
+  "variables": [
+    {"code": "hits", "label": "Intervalos del 90 % que contienen el valor verdadero (0 a 10)", "scale": "ratio", "task": "intervals"},
+    {"code": "hit_rate", "label": "Proporción de aciertos de los intervalos (0–1; la calibración perfecta es 0,9)", "scale": "ratio", "task": "intervals"},
+    {"code": "median_width", "label": "Ancho mediano de los intervalos, como proporción del valor verdadero", "scale": "ratio", "task": "intervals"},
+    {"code": "score", "label": "Respuestas correctas en el cuestionario (0 a 10)", "scale": "ratio", "task": "quiz"},
+    {"code": "est_own", "label": "Puntaje propio estimado", "scale": "ratio", "task": "quiz"},
+    {"code": "est_others", "label": "Puntaje estimado del participante promedio", "scale": "ratio", "task": "quiz"},
+    {"code": "overestimation", "label": "Sobreestimación: puntaje estimado menos puntaje real", "scale": "interval", "task": "quiz"},
+    {"code": "placement_belief", "label": "Ubicación creída: puntaje propio estimado menos el estimado para los demás", "scale": "interval", "task": "quiz"}
+  ]
+}

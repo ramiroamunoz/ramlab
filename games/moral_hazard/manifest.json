@@ -1,0 +1,48 @@
+{
+  "key": "moral_hazard",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\MoralHazard\\MoralHazardGame",
+  "family": "F3",
+  "players": {"min": 2, "max": 2, "group_size": 2},
+  "roles": ["principal", "agent"],
+  "turn_pattern": "sequential",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "perfect_stranger", "partner"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "moral_hazard", "category": "B", "type": "didactic",
+      "title": {"es": "Juego de Riesgo Moral (principal y agente)", "en": "Moral Hazard (Principal-Agent)"},
+      "summary": {"es": "Un principal ofrece un contrato con salario fijo y bono por resultado; el agente lo acepta o lo rechaza y luego elige su esfuerzo, que el principal no observa. Muestra por qué el contrato debe pagar el éxito para inducir esfuerzo (Holmström, 1979) y permite compararlo con esfuerzo observable."},
+      "fixed": {}, "no": 36, "also": [], "icon": "contract"
+    }
+  ],
+  "parameters": {
+    "value": {"type": "int", "label": "Ingreso del principal si el proyecto tiene éxito", "min": 1, "max": 10000, "default": 100},
+    "p_high": {"type": "decimal", "label": "Probabilidad de éxito con esfuerzo alto", "min": 0.01, "max": 1, "default": 0.8},
+    "p_low": {"type": "decimal", "label": "Probabilidad de éxito con esfuerzo bajo", "min": 0, "max": 0.99, "default": 0.3},
+    "effort_cost": {"type": "int", "label": "Costo del esfuerzo alto para el agente", "min": 0, "max": 1000, "default": 20},
+    "outside": {"type": "int", "label": "Pago del agente si rechaza (y del principal sin contrato)", "min": 0, "max": 1000, "default": 10},
+    "wmax": {"type": "int", "label": "Salario fijo máximo", "min": 1, "max": 10000, "default": 100},
+    "bmax": {"type": "int", "label": "Bono máximo", "min": 1, "max": 10000, "default": 100},
+    "observable": {"type": "bool", "label": "Esfuerzo observable (el bono se paga por esfuerzo alto, no por éxito)", "default": false},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "optimal": {"name": "Contrato óptimo", "description": "Principal: ofrece el contrato más barato que induce esfuerzo alto, si le conviene. Agente: acepta si gana al menos su alternativa y elige el esfuerzo que más le rinde."},
+    "reciprocal": {"name": "Recíproco", "description": "Principal: ofrece un contrato generoso. Agente: se esfuerza si el contrato le deja al menos un tercio del excedente esperado, aunque el bono no alcance."},
+    "random": {"name": "Aleatorio", "description": "Elige contrato, aceptación y esfuerzo al azar."}
+  },
+  "variables": [
+    {"code": "is_principal", "label": "Principal", "scale": "nominal", "values": {"1": "Principal", "0": "Agente"}},
+    {"code": "wage", "label": "Salario fijo ofrecido", "scale": "ratio"},
+    {"code": "bonus", "label": "Bono ofrecido", "scale": "ratio"},
+    {"code": "accepted", "label": "Contrato aceptado", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "effort_high", "label": "Esfuerzo alto", "scale": "nominal", "values": {"1": "Alto", "0": "Bajo"}},
+    {"code": "success", "label": "Proyecto exitoso", "scale": "nominal", "values": {"1": "Éxito", "0": "Fracaso"}},
+    {"code": "incentive_compatible", "label": "El bono hace que el esfuerzo alto convenga al agente", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "min_bonus", "label": "Bono mínimo que induce esfuerzo alto", "scale": "ratio"},
+    {"code": "agent_expected", "label": "Pago esperado del agente con su mejor esfuerzo", "scale": "ratio"},
+    {"code": "observable", "label": "Esfuerzo observable", "scale": "nominal", "values": {"1": "Sí", "0": "No"}}
+  ]
+}

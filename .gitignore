@@ -1,0 +1,10 @@
+# Claves y datos: nunca se suben
+/config/local.php
+/storage/**
+!/storage/*/
+!/storage/.htaccess
+!/storage/**/.gitkeep
+*.zip
+*.log
+error_log
+__pycache__/

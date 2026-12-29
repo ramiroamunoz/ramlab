@@ -1,0 +1,41 @@
+{
+  "key": "scarcity",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Scarcity\\ScarcityGame",
+  "family": "F2",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["rater"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "engine_fixed": {"rounds": 1},
+  "publishes": [
+    {
+      "key": "scarcity", "category": "C", "type": "classic",
+      "title": {"es": "Efecto de Escasez (el frasco de galletas)", "en": "Scarcity Effect (Cookie Jar)"},
+      "summary": {"es": "Cada persona ve un frasco con 10 o con 2 galletas, a veces con un cambio de abundancia a escasez por demanda o por accidente, y valora las galletas. Adapta a viñeta el experimento de Worchel, Lee y Adewole (1975)."},
+      "fixed": {}, "no": 53, "also": [], "icon": "jar"
+    }
+  ],
+  "parameters": {
+    "condition": {"type": "enum", "label": "Asignación de la condición", "values": {
+      "random": "Al azar por participante entre las cuatro condiciones principales",
+      "abundant": "Abundancia constante (10 galletas)",
+      "scarce": "Escasez constante (2 galletas)",
+      "drop_demand": "De 10 a 2 galletas por alta demanda",
+      "drop_accident": "De 10 a 2 galletas por un accidente"}, "default": "random"},
+    "currency": {"type": "string", "label": "Moneda", "default": "Bs", "max_length": 10}
+  },
+  "bots": {
+    "scarcity_prone": {"name": "Sensible a la escasez", "description": "Valora más las galletas escasas, más aún si la escasez se debe a la demanda."},
+    "neutral": {"name": "Neutral", "description": "Valora igual las galletas en todas las condiciones."}
+  },
+  "variables": [
+    {"code": "supply", "label": "Condición de suministro", "scale": "nominal", "values": {"abundant": "Abundancia constante", "scarce": "Escasez constante", "drop_demand": "Escasez por demanda", "drop_accident": "Escasez por accidente"}},
+    {"code": "final_count", "label": "Galletas en el frasco al valorar", "scale": "ratio"},
+    {"code": "desire", "label": "Deseo de comer una galleta (1 a 7)", "scale": "ordinal"},
+    {"code": "attractive", "label": "Atractivo de las galletas (1 a 7)", "scale": "ordinal"},
+    {"code": "price", "label": "Precio que pagaría por una galleta", "scale": "ratio"}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "key": "polarization",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Polarization\\PolarizationGame",
+  "family": "F5",
+  "players": {"min": 3, "max": 6, "group_size": 4},
+  "roles": ["member"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs"],
+  "matching": ["partner"],
+  "timeout_policies": ["default_action", "exclude"],
+  "chat": true,
+  "engine_fixed": {"rounds": 1},
+  "publishes": [
+    {
+      "key": "group_polarization", "category": "D", "type": "classic",
+      "title": {"es": "Juego de Polarización de Grupo (decisiones antes y después de discutir)", "en": "Group Polarization (Choice Dilemmas)"},
+      "summary": {"es": "Cada persona responde dilemas de elección entre una opción segura y una arriesgada, conversa con su grupo por chat y vuelve a responder. Tras discutir, las posiciones suelen volverse más extremas en la dirección que el grupo ya prefería (Moscovici y Zavalloni, 1969; Isenberg, 1986)."},
+      "fixed": {}, "no": 74, "also": [], "icon": "chat-split"
+    }
+  ],
+  "parameters": {
+    "group_size": {"type": "int", "label": "Integrantes por grupo", "min": 3, "max": 6, "default": 4},
+    "discuss_seconds": {"type": "int", "label": "Duración máxima de la discusión (segundos)", "min": 60, "max": 1800, "default": 300}
+  },
+  "bots": {
+    "stable": {"name": "Estable", "description": "Responde lo mismo antes y después; no escribe en el chat."}
+  },
+  "variables": [
+    {"code": "pre_job", "label": "Empleo: probabilidad mínima exigida antes de discutir (1 a 10 de 10)", "scale": "ordinal"},
+    {"code": "post_job", "label": "Empleo: probabilidad mínima exigida después de discutir", "scale": "ordinal"},
+    {"code": "pre_thesis", "label": "Tesis: antes de discutir", "scale": "ordinal"},
+    {"code": "post_thesis", "label": "Tesis: después de discutir", "scale": "ordinal"},
+    {"code": "pre_loan", "label": "Préstamo: antes de discutir", "scale": "ordinal"},
+    {"code": "post_loan", "label": "Préstamo: después de discutir", "scale": "ordinal"},
+    {"code": "pre_match", "label": "Partido: antes de discutir", "scale": "ordinal"},
+    {"code": "post_match", "label": "Partido: después de discutir", "scale": "ordinal"},
+    {"code": "pre_mean", "label": "Promedio personal antes de discutir", "scale": "interval"},
+    {"code": "post_mean", "label": "Promedio personal después de discutir", "scale": "interval"},
+    {"code": "shift", "label": "Cambio medio (después − antes; negativo = más arriesgado)", "scale": "interval"},
+    {"code": "group_pre_mean", "label": "Promedio del grupo antes de discutir", "scale": "interval"},
+    {"code": "toward_group", "label": "Ítems en que la persona se movió en la dirección inicial del grupo", "scale": "ratio"}
+  ]
+}

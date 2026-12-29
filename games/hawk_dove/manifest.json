@@ -1,0 +1,40 @@
+{
+  "key": "hawk_dove",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\HawkDove\\HawkDoveGame",
+  "family": "F1",
+  "players": {"min": 2, "max": 2, "group_size": 2},
+  "roles": ["player"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "perfect_stranger", "partner"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "hawk_dove", "category": "A", "type": "classic",
+      "title": {"es": "Juego Halcón-Paloma", "en": "Hawk-Dove Game"},
+      "summary": {"es": "Dos personas disputan un recurso: pueden pelear (halcón) o ceder (paloma). Si ambas pelean, el conflicto les cuesta más de lo que vale el recurso. Modela conflictos de anticoordinación, como negociaciones tensas o guerras de precios."},
+      "fixed": {}, "no": 8, "also": [], "icon": "hawk"
+    }
+  ],
+  "parameters": {
+    "value": {"type": "int", "label": "Valor del recurso (V)", "min": 2, "max": 10000, "default": 20},
+    "cost": {"type": "int", "label": "Costo del conflicto (C, mayor que V)", "min": 3, "max": 10000, "default": 30},
+    "base": {"type": "int", "label": "Monto base por ronda (evita pagos negativos)", "min": 0, "max": 10000, "default": 10},
+    "show_history": {"type": "bool", "label": "Mostrar la elección anterior de la pareja", "default": true},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "mixed": {"name": "Equilibrio mixto", "description": "Elige halcón con probabilidad V/C, la del equilibrio simétrico."},
+    "hawk": {"name": "Siempre halcón", "description": "Elige halcón en todas las rondas."},
+    "dove": {"name": "Siempre paloma", "description": "Elige paloma en todas las rondas."},
+    "reciprocal": {"name": "Recíproco", "description": "Empieza con paloma y luego repite la última elección de su pareja."}
+  },
+  "variables": [
+    {"code": "hawk", "label": "Eligió halcón", "scale": "nominal", "values": {"1": "Halcón", "0": "Paloma"}},
+    {"code": "other_hawk", "label": "La pareja eligió halcón", "scale": "nominal", "values": {"1": "Halcón", "0": "Paloma"}},
+    {"code": "outcome", "label": "Resultado de la pareja", "scale": "nominal", "values": {"HH": "Ambos halcón (conflicto)", "HD": "Uno halcón y otro paloma", "DD": "Ambos paloma"}},
+    {"code": "value", "label": "Valor del recurso (V)", "scale": "ratio"},
+    {"code": "cost", "label": "Costo del conflicto (C)", "scale": "ratio"}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "key": "intergroup",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Intergroup\\IntergroupGame",
+  "family": "F5",
+  "players": {"min": 2, "max": 10, "group_size": 6},
+  "roles": ["team_a", "team_b"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner", "stranger"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "intergroup_cooperation", "category": "D", "type": "classic",
+      "title": {"es": "Juego de Cooperación Intergrupal (dilema del prisionero entre equipos)", "en": "Intergroup Prisoner's Dilemma"},
+      "summary": {"es": "Dos equipos compiten: aportar beneficia a los compañeros y perjudica al otro equipo, pero le cuesta a quien aporta. Puede compararse con el mismo dilema sin equipo rival. En el laboratorio se coopera más cuando el dilema está dentro de un conflicto entre grupos (Bornstein y Ben-Yossef, 1994)."},
+      "fixed": {}, "no": 67, "also": [], "icon": "teams"
+    }
+  ],
+  "parameters": {
+    "structure": {"type": "enum", "label": "Estructura", "values": {"intergroup": "Dos equipos que compiten (dilema intergrupal)", "single": "Un solo equipo, sin rival (control)"}, "default": "intergroup"},
+    "team_size": {"type": "int", "label": "Integrantes por equipo", "min": 2, "max": 5, "default": 3},
+    "endowment": {"type": "int", "label": "Dotación que se arriesga al aportar", "min": 1, "max": 1000, "default": 6},
+    "k": {"type": "decimal", "label": "Efecto de cada aporte sobre cada integrante (k)", "min": 0.1, "max": 1000, "default": 3},
+    "base": {"type": "int", "label": "Monto fijo por ronda (evita pagos negativos)", "min": 0, "max": 10000, "default": 10},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "conditional": {"name": "Condicional", "description": "Aporta en la primera ronda y luego si la mayoría de su equipo aportó en la ronda anterior."},
+    "cooperator": {"name": "Leal al equipo", "description": "Aporta siempre."},
+    "defector": {"name": "Individualista", "description": "No aporta nunca."},
+    "random": {"name": "Aleatorio", "description": "Aporta con probabilidad 0,5."}
+  },
+  "variables": [
+    {"code": "structure", "label": "Estructura", "scale": "nominal", "values": {"intergroup": "Dos equipos", "single": "Un equipo"}},
+    {"code": "team", "label": "Equipo", "scale": "nominal", "values": {"A": "Equipo A", "B": "Equipo B"}},
+    {"code": "contribute", "label": "Aportó", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "team_contributors", "label": "Aportantes en su equipo (incluida la persona)", "scale": "ratio"},
+    {"code": "rival_contributors", "label": "Aportantes en el equipo rival (vacío sin rival)", "scale": "ratio"},
+    {"code": "team_size", "label": "Integrantes por equipo", "scale": "ratio"}
+  ]
+}

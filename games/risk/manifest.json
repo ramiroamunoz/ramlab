@@ -1,0 +1,133 @@
+{
+  "key": "risk",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Risk\\RiskGame",
+  "family": "F1",
+  "players": {
+    "min": 1,
+    "max": 1,
+    "group_size": 1
+  },
+  "roles": [
+    "decider"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "publishes": [
+    {
+      "key": "risk_choice",
+      "category": "C",
+      "type": "classic",
+      "title": {
+        "es": "Elección bajo Riesgo (lista de loterías)",
+        "en": "Choice under Risk (Holt-Laury)"
+      },
+      "summary": {
+        "es": "Diez elecciones entre una lotería segura y una arriesgada cuya probabilidad de premio alto crece en cada fila. El punto de cambio estima la aversión al riesgo."
+      },
+      "fixed": {},
+      "no": 57,
+      "also": [
+        58
+      ],
+      "icon": "dice"
+    }
+  ],
+  "parameters": {
+    "scale": {
+      "type": "int",
+      "label": "Multiplicador de los premios",
+      "min": 1,
+      "max": 100,
+      "default": 1
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "Bs",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "neutral": {
+      "name": "Neutral al riesgo",
+      "description": "Elige la opción segura en las cuatro primeras filas y la arriesgada desde la quinta, como predice la maximización del valor esperado."
+    },
+    "averse": {
+      "name": "Averso al riesgo",
+      "description": "Elige la opción segura en las seis primeras filas."
+    },
+    "loving": {
+      "name": "Propenso al riesgo",
+      "description": "Elige la opción segura solo en las dos primeras filas."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Elige al azar en cada fila, con la semilla del experimento."
+    }
+  },
+  "variables": [
+    {
+      "code": "safe_choices",
+      "label": "Número de elecciones de la opción segura (A), 0–10",
+      "scale": "ratio"
+    },
+    {
+      "code": "switch_row",
+      "label": "Primera fila en que elige B (solo si cambia una sola vez)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "consistent",
+      "label": "Patrón coherente: un único cambio de A a B y B en la fila 10",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "crra_interval",
+      "label": "Intervalo del coeficiente de aversión relativa al riesgo (Holt & Laury, 2002, tabla 3)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "paid_row",
+      "label": "Fila sorteada para el pago",
+      "scale": "ordinal"
+    },
+    {
+      "code": "die",
+      "label": "Resultado del dado de 10 caras para la lotería",
+      "scale": "ordinal"
+    },
+    {
+      "code": "chosen",
+      "label": "Opción elegida en la fila pagada",
+      "scale": "nominal",
+      "values": {
+        "A": "Segura",
+        "B": "Arriesgada"
+      }
+    },
+    {
+      "code": "choices",
+      "label": "Secuencia de las 10 elecciones (p. ej. AAAABBBBBB)",
+      "scale": "nominal"
+    },
+    {
+      "code": "scale_factor",
+      "label": "Multiplicador de los premios",
+      "scale": "ratio"
+    }
+  ]
+}

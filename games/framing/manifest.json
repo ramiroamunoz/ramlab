@@ -1,0 +1,137 @@
+{
+  "key": "framing",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Framing\\FramingGame",
+  "family": "F2",
+  "players": {
+    "min": 1,
+    "max": 1,
+    "group_size": 1
+  },
+  "roles": [
+    "respondent"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "exclude",
+    "bot_substitute"
+  ],
+  "publishes": [
+    {
+      "key": "framing_effect",
+      "category": "C",
+      "type": "classic",
+      "title": {
+        "es": "Efecto Encuadre",
+        "en": "Framing Effect"
+      },
+      "summary": {
+        "es": "La misma información se presenta en términos de ganancias o de pérdidas, de forma positiva o negativa, según la condición asignada al azar. Incluye el problema de la enfermedad asiática (elección arriesgada) y un encuadre de atributo de producto."
+      },
+      "fixed": {},
+      "no": 42,
+      "also": [],
+      "icon": "frame"
+    }
+  ],
+  "parameters": {
+    "risky": {
+      "type": "bool",
+      "label": "Incluir el problema de elección arriesgada (enfermedad asiática)",
+      "default": true
+    },
+    "attribute": {
+      "type": "bool",
+      "label": "Incluir el encuadre de atributo de un producto",
+      "default": true
+    },
+    "attr_product": {
+      "type": "string",
+      "label": "Producto del encuadre de atributo",
+      "default": "carne molida",
+      "max_length": 80,
+      "show_if": {
+        "attribute": true
+      }
+    },
+    "attr_positive": {
+      "type": "string",
+      "label": "Descripción positiva",
+      "default": "75 % magra",
+      "max_length": 80,
+      "show_if": {
+        "attribute": true
+      }
+    },
+    "attr_negative": {
+      "type": "string",
+      "label": "Descripción negativa equivalente",
+      "default": "25 % grasa",
+      "max_length": 80,
+      "show_if": {
+        "attribute": true
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad del pago",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "framed": {
+      "name": "Sensible al encuadre",
+      "description": "Elige la opción segura en ganancias y la arriesgada en pérdidas; califica mejor la descripción positiva."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Responde al azar."
+    }
+  },
+  "variables": [
+    {
+      "code": "frame_risky",
+      "label": "Encuadre del problema de elección arriesgada",
+      "scale": "nominal",
+      "values": {
+        "gain": "Ganancias (vidas salvadas)",
+        "loss": "Pérdidas (muertes)"
+      }
+    },
+    {
+      "code": "chose_risky",
+      "label": "Eligió el programa arriesgado",
+      "scale": "nominal",
+      "values": {
+        "1": "Arriesgado",
+        "0": "Seguro"
+      }
+    },
+    {
+      "code": "frame_attr",
+      "label": "Encuadre del atributo",
+      "scale": "nominal",
+      "values": {
+        "positive": "Positivo",
+        "negative": "Negativo"
+      }
+    },
+    {
+      "code": "attr_quality",
+      "label": "Calidad percibida del producto (1 a 7)",
+      "scale": "interval"
+    },
+    {
+      "code": "attr_buy",
+      "label": "Intención de compra (1 a 7)",
+      "scale": "interval"
+    }
+  ]
+}

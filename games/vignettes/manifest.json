@@ -1,0 +1,55 @@
+{
+  "key": "vignettes",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Vignettes\\VignettesGame",
+  "family": "F2",
+  "players": {"min": 1, "max": 1, "group_size": 1},
+  "roles": ["respondent"],
+  "turn_pattern": "individual",
+  "modalities": ["individual"],
+  "matching": ["partner"],
+  "timeout_policies": ["exclude", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "sunk_cost", "category": "C", "type": "classic",
+      "title": {"es": "Costos Hundidos (viaje y proyecto)", "en": "Sunk Cost Fallacy"},
+      "summary": {"es": "Dos situaciones de Arkes y Blumer (1985): elegir entre dos viajes ya pagados y decidir si terminar un proyecto que ya consumió casi todo su presupuesto. El dinero gastado no debería influir en la decisión, pero suele hacerlo."},
+      "fixed": {"scenario": "sunk_cost"}, "no": 45, "also": [], "icon": "anchor-down"
+    },
+    {
+      "key": "default_effect", "category": "C", "type": "classic",
+      "title": {"es": "Efecto de la Opción por Defecto (donación de órganos)", "en": "Default Effect"},
+      "summary": {"es": "La misma decisión sobre ser donante de órganos se presenta con la opción «donante» marcada, con la opción «no donante» marcada o sin ninguna marcada. La opción preseleccionada cambia mucho la decisión final (Johnson y Goldstein, 2003)."},
+      "fixed": {"scenario": "default"}, "no": 50, "also": [], "icon": "toggle"
+    },
+    {
+      "key": "primacy_recency", "category": "C", "type": "classic",
+      "title": {"es": "Efecto de Primacía en la Formación de Impresiones", "en": "Primacy Effect in Impression Formation"},
+      "summary": {"es": "Seis rasgos de una persona se presentan con los positivos primero o con los negativos primero. Aunque la información es la misma, la impresión es más favorable cuando los rasgos positivos van al principio (Asch, 1946)."},
+      "fixed": {"scenario": "primacy"}, "no": 54, "also": [], "icon": "list-order"
+    }
+  ],
+  "parameters": {
+    "scenario": {"type": "enum", "label": "Situación", "values": {"sunk_cost": "Costos hundidos", "default": "Opción por defecto", "primacy": "Primacía"}, "default": "sunk_cost"},
+    "condition": {"type": "enum", "label": "Asignación de la condición", "values": {"random": "Al azar por participante", "a": "Siempre la primera condición", "b": "Siempre la segunda condición", "c": "Siempre la tercera condición (solo opción por defecto)"}, "default": "random"},
+    "currency": {"type": "string", "label": "Moneda del viaje (costos hundidos)", "default": "Bs", "max_length": 10, "show_if": {"scenario": "sunk_cost"}}
+  },
+  "bots": {
+    "biased": {"name": "Sesgado", "description": "Responde como la mayoría de los estudios originales: se deja llevar por el costo hundido, conserva la opción marcada y forma una impresión más favorable cuando los rasgos positivos van primero."},
+    "rational": {"name": "Normativo", "description": "Ignora el costo hundido, decide la donación sin mirar la opción marcada y no se ve afectado por el orden de los rasgos."},
+    "random": {"name": "Aleatorio", "description": "Responde al azar."}
+  },
+  "variables": [
+    {"code": "scenario", "label": "Situación", "scale": "nominal", "values": {"sunk_cost": "Costos hundidos", "default": "Opción por defecto", "primacy": "Primacía"}},
+    {"code": "arm", "label": "Condición asignada", "scale": "nominal", "values": {"sunk": "Con costo hundido", "no_sunk": "Sin costo hundido", "opt_in": "Marcado «no donante» (hay que optar por donar)", "opt_out": "Marcado «donante» (hay que optar por no donar)", "neutral": "Ninguna opción marcada", "pos_first": "Rasgos positivos primero", "neg_first": "Rasgos negativos primero"}},
+    {"code": "trip_expensive", "label": "Eligió el viaje más caro (que disfrutaría menos)", "scale": "nominal", "values": {"1": "Viaje caro", "0": "Viaje barato"}, "task": "sunk_cost"},
+    {"code": "invest", "label": "Decidió seguir invirtiendo en el proyecto", "scale": "nominal", "values": {"1": "Sí", "0": "No"}, "task": "sunk_cost"},
+    {"code": "donor", "label": "Quedó registrado como donante", "scale": "nominal", "values": {"1": "Donante", "0": "No donante"}, "task": "default"},
+    {"code": "kept_default", "label": "Conservó la opción marcada (vacío si no había ninguna)", "scale": "nominal", "values": {"1": "Sí", "0": "La cambió"}, "task": "default"},
+    {"code": "impression", "label": "Impresión general de la persona (1 = muy desfavorable, 7 = muy favorable)", "scale": "ordinal", "task": "primacy"},
+    {"code": "generous", "label": "Probabilidad de que sea generosa (1 a 7)", "scale": "ordinal", "task": "primacy"},
+    {"code": "sociable", "label": "Probabilidad de que sea sociable (1 a 7)", "scale": "ordinal", "task": "primacy"},
+    {"code": "happy", "label": "Probabilidad de que sea feliz (1 a 7)", "scale": "ordinal", "task": "primacy"},
+    {"code": "impression_index", "label": "Índice de impresión (media de las cuatro escalas)", "scale": "interval", "task": "primacy"}
+  ]
+}

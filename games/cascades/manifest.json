@@ -1,0 +1,180 @@
+{
+  "key": "cascades",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Cascades\\CascadesGame",
+  "family": "F7",
+  "players": {
+    "min": 2,
+    "max": 10,
+    "group_size": 6
+  },
+  "roles": [
+    "player"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "information_cascades",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Cascadas de Información",
+        "en": "Information Cascades"
+      },
+      "summary": {
+        "es": "Cada participante recibe una pista privada sobre cuál de dos urnas se usó y anuncia su predicción en orden, viendo las predicciones anteriores. Pronto puede convenir seguir a los demás e ignorar la propia pista, y el grupo entero puede quedar encadenado a una respuesta equivocada."
+      },
+      "fixed": {},
+      "no": 61,
+      "also": [],
+      "icon": "urn"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo",
+      "min": 2,
+      "max": 10,
+      "default": 6
+    },
+    "precision": {
+      "type": "enum",
+      "label": "Composición de las urnas (precisión de la pista)",
+      "values": {
+        "2/3": "2 de 3 bolas del tipo de la urna (2/3)",
+        "3/5": "3 de 5 bolas (3/5)",
+        "3/4": "3 de 4 bolas (3/4)"
+      },
+      "default": "2/3"
+    },
+    "prize": {
+      "type": "int",
+      "label": "Premio por acertar la urna",
+      "min": 1,
+      "max": 100000,
+      "default": 20
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "bayes": {
+      "name": "Bayesiano",
+      "description": "Combina su pista con lo que revelan las predicciones anteriores (sigue su pista en caso de empate)."
+    },
+    "signal": {
+      "name": "Sigue su pista",
+      "description": "Predice siempre la urna que indica su propia bola."
+    },
+    "majority": {
+      "name": "Sigue a la mayoría",
+      "description": "Predice lo que eligió la mayoría anterior; si hay empate, su pista."
+    }
+  },
+  "variables": [
+    {
+      "code": "precision",
+      "label": "Precisión de la pista",
+      "scale": "ratio"
+    },
+    {
+      "code": "position",
+      "label": "Turno en que predijo (1 = primero)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "urn",
+      "label": "Urna verdadera",
+      "scale": "nominal",
+      "values": {
+        "A": "Urna A",
+        "B": "Urna B"
+      }
+    },
+    {
+      "code": "signal",
+      "label": "Pista privada (bola extraída)",
+      "scale": "nominal",
+      "values": {
+        "a": "a",
+        "b": "b"
+      }
+    },
+    {
+      "code": "choice",
+      "label": "Urna predicha",
+      "scale": "nominal",
+      "values": {
+        "A": "Urna A",
+        "B": "Urna B"
+      }
+    },
+    {
+      "code": "followed_signal",
+      "label": "Predijo la urna que indica su pista",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "public_diff",
+      "label": "Diferencia de pistas inferidas a favor de A antes de su turno",
+      "scale": "interval"
+    },
+    {
+      "code": "bayes_choice",
+      "label": "Predicción bayesiana dados la pista y el historial",
+      "scale": "nominal",
+      "values": {
+        "A": "Urna A",
+        "B": "Urna B"
+      }
+    },
+    {
+      "code": "bayes_consistent",
+      "label": "Su predicción coincide con la bayesiana",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "cascade_situation",
+      "label": "Estaba en situación de cascada (el historial pesa más que cualquier pista)",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "correct",
+      "label": "Acertó la urna",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    }
+  ]
+}

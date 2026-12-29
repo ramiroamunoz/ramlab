@@ -1,0 +1,41 @@
+{
+  "key": "hotelling",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Hotelling\\HotellingGame",
+  "family": "F9",
+  "players": {"min": 2, "max": 6, "group_size": 2},
+  "roles": ["firm"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "partner", "perfect_stranger"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "product_differentiation", "category": "B", "type": "classic",
+      "title": {"es": "Juego de Diferenciación de Productos (localización de Hotelling)", "en": "Product Differentiation (Hotelling Location)"},
+      "summary": {"es": "Cada empresa elige dónde ubicar su producto en una línea de preferencias de 0 a 100; los consumidores compran a la más cercana. Con dos empresas la teoría predice que ambas se juntan en el centro (diferenciación mínima)."},
+      "fixed": {}, "no": 37, "also": [86], "icon": "ruler"
+    }
+  ],
+  "parameters": {
+    "group_size": {"type": "int", "label": "Empresas por mercado", "min": 2, "max": 6, "default": 2},
+    "consumers": {"type": "int", "label": "Consumidores en el mercado (repartidos de 0 a 100)", "min": 10, "max": 1000, "default": 100},
+    "margin": {"type": "decimal", "label": "Ganancia por consumidor atendido", "min": 0.01, "max": 100, "default": 1},
+    "show_others": {"type": "bool", "label": "Mostrar la ubicación de cada competidora al final de la ronda", "default": true},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "center": {"name": "Centro", "description": "Se ubica siempre en el centro (50)."},
+    "best_reply": {"name": "Mejor respuesta", "description": "Elige la ubicación que más clientes le habría dado frente a las ubicaciones de la ronda anterior."},
+    "spread": {"name": "Dispersa", "description": "Se ubica en un punto que reparte el mercado en partes iguales (25 y 75 con dos empresas)."},
+    "random": {"name": "Aleatorio", "description": "Elige una ubicación al azar."}
+  },
+  "variables": [
+    {"code": "location", "label": "Ubicación elegida (0–100)", "scale": "interval"},
+    {"code": "dist_center", "label": "Distancia al centro", "scale": "ratio"},
+    {"code": "share_pct", "label": "Participación de mercado (%)", "scale": "ratio"},
+    {"code": "market_spread", "label": "Distancia entre la empresa más a la izquierda y la más a la derecha", "scale": "ratio"},
+    {"code": "mean_travel", "label": "Distancia media que recorre un consumidor", "scale": "ratio"},
+    {"code": "group_size", "label": "Empresas en el mercado", "scale": "ratio"}
+  ]
+}

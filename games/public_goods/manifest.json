@@ -1,0 +1,269 @@
+{
+  "key": "public_goods",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\PublicGoods\\PublicGoodsGame",
+  "family": "F5",
+  "players": {
+    "min": 2,
+    "max": 10,
+    "group_size": 4
+  },
+  "roles": [
+    "member",
+    "leader"
+  ],
+  "turn_pattern": "simultaneous",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner",
+    "stranger",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "default_action",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "public_goods",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Bienes Públicos",
+        "en": "Public Goods Game"
+      },
+      "summary": {
+        "es": "Cada integrante del grupo reparte su dotación entre una cuenta privada y un fondo común que se multiplica y se divide entre todos. Mide cooperación, aprovechamiento gratuito y, con castigo, el cumplimiento de normas."
+      },
+      "fixed": {},
+      "no": 5,
+      "also": [
+        17,
+        120,
+        125
+      ],
+      "icon": "pot"
+    },
+    {
+      "key": "antisocial_punishment",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Castigo Antisocial",
+        "en": "Antisocial Punishment"
+      },
+      "summary": {
+        "es": "Bienes públicos con castigo entre pares, en el diseño de Herrmann, Thöni y Gächter (2008). Además del castigo a quienes aportan poco, registra el castigo antisocial: el que reciben quienes aportaron igual o más que quien castiga."
+      },
+      "fixed": {
+        "punishment": true
+      },
+      "no": 14,
+      "also": [],
+      "icon": "alert"
+    },
+    {
+      "key": "leading_by_example",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Liderazgo (liderar con el ejemplo)",
+        "en": "Leading by Example"
+      },
+      "summary": {
+        "es": "Juego de bienes públicos en el que una persona líder aporta primero y las demás deciden después de ver su aporte. Permite estudiar si el ejemplo del líder eleva la cooperación del grupo (Güth, Levati, Sutter y van der Heijden, 2007)."
+      },
+      "fixed": {
+        "leader": true,
+        "punishment": false
+      },
+      "no": 72,
+      "also": [
+        105
+      ],
+      "icon": "flag"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes por grupo",
+      "min": 2,
+      "max": 10,
+      "default": 4
+    },
+    "endowment": {
+      "type": "int",
+      "label": "Dotación por integrante",
+      "min": 1,
+      "max": 10000,
+      "default": 20
+    },
+    "multiplier": {
+      "type": "decimal",
+      "label": "Multiplicador del fondo común",
+      "min": 1.01,
+      "max": 9.99,
+      "step": 0.1,
+      "default": 1.6
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "fichas",
+      "max_length": 20
+    },
+    "info": {
+      "type": "enum",
+      "label": "Información al final de cada ronda",
+      "values": {
+        "individual": "Aportes de cada integrante (anónimos)",
+        "total": "Solo el total del grupo"
+      },
+      "default": "individual"
+    },
+    "leader": {
+      "type": "bool",
+      "label": "Liderazgo con el ejemplo: una persona aporta primero y las demás ven su aporte",
+      "default": false
+    },
+    "punishment": {
+      "type": "bool",
+      "label": "Etapa de castigo entre pares después de aportar",
+      "default": false
+    },
+    "punish_max": {
+      "type": "int",
+      "label": "Máximo de puntos de castigo por integrante",
+      "min": 1,
+      "max": 100,
+      "default": 10,
+      "show_if": {
+        "punishment": "1"
+      }
+    },
+    "punish_cost": {
+      "type": "decimal",
+      "label": "Costo de cada punto para quien castiga",
+      "min": 0.1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1,
+      "show_if": {
+        "punishment": "1"
+      }
+    },
+    "punish_impact": {
+      "type": "decimal",
+      "label": "Reducción que produce cada punto en el castigado",
+      "min": 0.1,
+      "max": 10,
+      "step": 0.1,
+      "default": 3,
+      "show_if": {
+        "punishment": "1"
+      }
+    }
+  },
+  "bots": {
+    "conditional": {
+      "name": "Cooperador condicional",
+      "description": "Aporta la mitad en la primera ronda y luego el promedio que aportaron los demás en su grupo anterior. Castiga con 1 punto por cada 25 % de la dotación que otro aportó por debajo del promedio del grupo."
+    },
+    "free_rider": {
+      "name": "Aprovechado",
+      "description": "No aporta nada y nunca castiga (predicción con preferencias egoístas)."
+    },
+    "full": {
+      "name": "Cooperador incondicional",
+      "description": "Aporta toda su dotación y nunca castiga."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Aporta un monto al azar y asigna al azar 0, 1 o 2 puntos de castigo."
+    }
+  },
+  "variables": [
+    {
+      "code": "contribution",
+      "label": "Aporte al fondo común",
+      "scale": "ratio"
+    },
+    {
+      "code": "contribution_pct",
+      "label": "Aporte como proporción de la dotación (0–1)",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_total",
+      "label": "Aporte total del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "others_avg",
+      "label": "Aporte promedio de los demás integrantes",
+      "scale": "ratio"
+    },
+    {
+      "code": "payoff_stage1",
+      "label": "Ganancia antes del castigo",
+      "scale": "ratio"
+    },
+    {
+      "code": "punish_given",
+      "label": "Puntos de castigo asignados",
+      "scale": "ratio"
+    },
+    {
+      "code": "punish_received",
+      "label": "Puntos de castigo recibidos",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_size",
+      "label": "Integrantes del grupo",
+      "scale": "ratio"
+    },
+    {
+      "code": "mpcr",
+      "label": "Retorno marginal per cápita (multiplicador ÷ integrantes)",
+      "scale": "ratio"
+    },
+    {
+      "code": "punishment",
+      "label": "Con etapa de castigo",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "punish_antisocial",
+      "label": "Puntos asignados a quienes aportaron igual o más que esta persona (castigo antisocial)",
+      "scale": "ratio"
+    },
+    {
+      "code": "punish_prosocial",
+      "label": "Puntos asignados a quienes aportaron menos que esta persona",
+      "scale": "ratio"
+    },
+    {
+      "code": "is_leader",
+      "label": "Fue la persona líder de su grupo en la ronda",
+      "scale": "nominal",
+      "values": {
+        "1": "Líder",
+        "0": "No"
+      }
+    },
+    {
+      "code": "leader_contribution",
+      "label": "Aporte de la persona líder del grupo (vacío si no hay líder)",
+      "scale": "ratio"
+    }
+  ]
+}

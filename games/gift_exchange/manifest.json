@@ -1,0 +1,134 @@
+{
+  "key": "gift_exchange",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\GiftExchange\\GiftExchangeGame",
+  "family": "F3",
+  "players": {
+    "min": 2,
+    "max": 2,
+    "group_size": 2
+  },
+  "roles": [
+    "employer",
+    "worker"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "default_action",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "gift_exchange",
+      "category": "D",
+      "type": "classic",
+      "title": {
+        "es": "Reciprocidad: Intercambio de Regalos",
+        "en": "Reciprocity: Gift Exchange Game"
+      },
+      "summary": {
+        "es": "Una empresa ofrece un salario y el trabajador decide cuánto esfuerzo costoso entrega. Como el esfuerzo no puede exigirse, la teoría predice salario mínimo y esfuerzo mínimo; en el laboratorio, salarios más altos suelen recibir más esfuerzo."
+      },
+      "fixed": {},
+      "no": 70,
+      "also": [
+        12
+      ],
+      "icon": "briefcase"
+    }
+  ],
+  "parameters": {
+    "v": {
+      "type": "int",
+      "label": "Valor del trabajo para la empresa (v)",
+      "min": 30,
+      "max": 100000,
+      "default": 120
+    },
+    "w_min": {
+      "type": "int",
+      "label": "Salario mínimo permitido",
+      "min": 0,
+      "max": 100000,
+      "default": 20
+    },
+    "fixed_cost": {
+      "type": "int",
+      "label": "Costo fijo de trabajar para el trabajador",
+      "min": 0,
+      "max": 100000,
+      "default": 20
+    },
+    "desired": {
+      "type": "bool",
+      "label": "La empresa indica el esfuerzo que desea (no vinculante)",
+      "default": true
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "reciprocal": {
+      "name": "Recíproco",
+      "description": "Empresa: ofrece 60. Trabajador: su esfuerzo crece con el salario recibido."
+    },
+    "selfish": {
+      "name": "Egoísta",
+      "description": "Empresa: ofrece el salario mínimo. Trabajador: elige el esfuerzo mínimo."
+    },
+    "generous": {
+      "name": "Generoso",
+      "description": "Empresa: ofrece 90. Trabajador: elige un esfuerzo alto (0,8)."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Elige salario y esfuerzo al azar."
+    }
+  },
+  "variables": [
+    {
+      "code": "wage",
+      "label": "Salario ofrecido",
+      "scale": "ratio"
+    },
+    {
+      "code": "desired_effort",
+      "label": "Esfuerzo deseado por la empresa",
+      "scale": "ratio"
+    },
+    {
+      "code": "effort",
+      "label": "Esfuerzo elegido por el trabajador (0,1 a 1)",
+      "scale": "ratio"
+    },
+    {
+      "code": "effort_cost",
+      "label": "Costo del esfuerzo para el trabajador",
+      "scale": "ratio"
+    },
+    {
+      "code": "employer_payoff",
+      "label": "Ganancia de la empresa: (v − salario) × esfuerzo",
+      "scale": "ratio"
+    },
+    {
+      "code": "worker_payoff",
+      "label": "Ganancia del trabajador: salario − costo del esfuerzo − costo fijo",
+      "scale": "ratio"
+    }
+  ]
+}

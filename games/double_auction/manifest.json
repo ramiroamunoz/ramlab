@@ -1,0 +1,207 @@
+{
+  "key": "double_auction",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\DoubleAuction\\DoubleAuctionGame",
+  "family": "F8",
+  "players": {
+    "min": 2,
+    "max": 200,
+    "group_size": 0
+  },
+  "roles": [
+    "buyer",
+    "seller"
+  ],
+  "turn_pattern": "event",
+  "modalities": [
+    "pairs"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "default_action"
+  ],
+  "engine_fixed": {
+    "decision_seconds": 0,
+    "timeout_policy": "default_action",
+    "matching": "partner",
+    "role_assignment": "fixed"
+  },
+  "publishes": [
+    {
+      "key": "double_auction",
+      "category": "B",
+      "type": "classic",
+      "title": {
+        "es": "Doble Subasta Continua (oferta y demanda)",
+        "en": "Continuous Double Auction (supply and demand)"
+      },
+      "summary": {
+        "es": "Compradores y vendedores con valores y costos privados publican ofertas de compra y de venta en un mercado abierto. Aun con pocos participantes y sin conocer la oferta ni la demanda, los precios suelen converger al equilibrio competitivo (Smith, 1962)."
+      },
+      "fixed": {},
+      "no": 26,
+      "also": [
+        39
+      ],
+      "icon": "cross"
+    }
+  ],
+  "parameters": {
+    "market_size": {
+      "type": "int",
+      "label": "Participantes por mercado (0 = toda la sala en un solo mercado)",
+      "min": 0,
+      "max": 60,
+      "default": 0,
+      "hint": "Los roles se alternan: comprador, vendedor, comprador… Con un número impar de personas sobra un comprador."
+    },
+    "units": {
+      "type": "int",
+      "label": "Unidades por persona en cada período",
+      "min": 1,
+      "max": 3,
+      "default": 2
+    },
+    "value_lo": {
+      "type": "int",
+      "label": "Valor mínimo de los compradores",
+      "min": 0,
+      "max": 100000,
+      "default": 60
+    },
+    "value_hi": {
+      "type": "int",
+      "label": "Valor máximo de los compradores",
+      "min": 1,
+      "max": 100000,
+      "default": 160
+    },
+    "cost_lo": {
+      "type": "int",
+      "label": "Costo mínimo de los vendedores",
+      "min": 0,
+      "max": 100000,
+      "default": 20
+    },
+    "cost_hi": {
+      "type": "int",
+      "label": "Costo máximo de los vendedores",
+      "min": 1,
+      "max": 100000,
+      "default": 120
+    },
+    "period_seconds": {
+      "type": "int",
+      "label": "Duración de cada período de comercio (segundos)",
+      "min": 30,
+      "max": 900,
+      "default": 150
+    },
+    "redraw": {
+      "type": "bool",
+      "label": "Sortear valores y costos nuevos en cada período",
+      "default": false
+    },
+    "no_loss": {
+      "type": "bool",
+      "label": "Impedir operaciones con pérdida (comprar por encima del valor o vender por debajo del costo)",
+      "default": true
+    },
+    "bot_delay": {
+      "type": "decimal",
+      "label": "Segundos entre intervenciones de los agentes programados",
+      "min": 1,
+      "max": 60,
+      "default": 5
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "zic": {
+      "name": "Inteligencia cero con restricción",
+      "description": "Propone precios al azar sin pérdida y acepta cualquier oferta rentable (Gode y Sunder, 1993)."
+    },
+    "markup": {
+      "name": "Margen moderado",
+      "description": "Solo acepta operaciones con al menos un 10 % de margen y propone precios dentro de ese límite."
+    },
+    "tough": {
+      "name": "Negociador duro",
+      "description": "Exige un 25 % de margen antes de aceptar y propone precios exigentes."
+    }
+  },
+  "variables": [
+    {
+      "code": "units",
+      "label": "Unidades disponibles por persona",
+      "scale": "ratio"
+    },
+    {
+      "code": "unit_values",
+      "label": "Valores (comprador) o costos (vendedor) de sus unidades, separados por punto y coma",
+      "scale": "nominal"
+    },
+    {
+      "code": "units_traded",
+      "label": "Unidades que intercambió",
+      "scale": "ratio"
+    },
+    {
+      "code": "my_mean_price",
+      "label": "Precio medio de sus operaciones",
+      "scale": "ratio"
+    },
+    {
+      "code": "n_orders",
+      "label": "Ofertas y aceptaciones que realizó",
+      "scale": "ratio"
+    },
+    {
+      "code": "market_trades",
+      "label": "Operaciones en el mercado durante el período",
+      "scale": "ratio"
+    },
+    {
+      "code": "market_mean_price",
+      "label": "Precio medio del mercado",
+      "scale": "ratio"
+    },
+    {
+      "code": "market_prices",
+      "label": "Secuencia de precios del mercado, separados por punto y coma",
+      "scale": "nominal"
+    },
+    {
+      "code": "eq_price_low",
+      "label": "Límite inferior del precio de equilibrio competitivo",
+      "scale": "ratio"
+    },
+    {
+      "code": "eq_price_high",
+      "label": "Límite superior del precio de equilibrio competitivo",
+      "scale": "ratio"
+    },
+    {
+      "code": "eq_quantity",
+      "label": "Cantidad de equilibrio competitivo",
+      "scale": "ratio"
+    },
+    {
+      "code": "efficiency",
+      "label": "Eficiencia: excedente obtenido / excedente máximo (%)",
+      "scale": "ratio"
+    },
+    {
+      "code": "smith_alpha",
+      "label": "Coeficiente de convergencia α de Smith (%)",
+      "scale": "ratio"
+    }
+  ]
+}

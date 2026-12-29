@@ -1,0 +1,43 @@
+{
+  "key": "delegation",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Delegation\\DelegationGame",
+  "family": "F3",
+  "players": {"min": 1, "max": 4, "group_size": 4},
+  "roles": ["A", "B", "C1", "C2"],
+  "turn_pattern": "sequential",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "partner"],
+  "timeout_policies": ["default_action", "bot_substitute"],
+  "publishes": [
+    {
+      "key": "blame_shifting", "category": "F", "type": "classic",
+      "title": {"es": "Juego de Delegación (trasladar la culpa)", "en": "Delegation (Shifting the Blame)"},
+      "summary": {"es": "A puede elegir un reparto justo o uno injusto, o delegar la elección en B; un receptor perjudicado puede castigar. En el experimento original, al delegar, el castigo por el reparto injusto se trasladó en gran parte a quien eligió, y delegar fue mucho más frecuente cuando había castigo (Bartling y Fischbacher, 2012)."},
+      "fixed": {}, "no": 104, "also": [], "icon": "handoff"
+    }
+  ],
+  "parameters": {
+    "punishment": {"type": "bool", "label": "Los receptores pueden castigar (tratamiento con castigo)", "default": true},
+    "scale": {"type": "int", "label": "Multiplicador de los puntos (1 = valores originales)", "min": 1, "max": 100, "default": 1},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "strategic": {"name": "Estratégico", "description": "A delega; B elige el reparto injusto; C castiga con 4 puntos a quien eligió un reparto injusto."},
+    "fair": {"name": "Justo", "description": "A y B eligen el reparto justo; C castiga con 7 puntos a quien elige un reparto injusto."},
+    "selfish": {"name": "Interesado", "description": "A y B eligen el reparto injusto; C no castiga."}
+  },
+  "variables": [
+    {"code": "role", "label": "Papel", "scale": "nominal", "values": {"A": "A (decide o delega)", "B": "B (posible delegado)", "C1": "Receptor 1", "C2": "Receptor 2"}},
+    {"code": "punishment", "label": "Tratamiento", "scale": "nominal", "values": {"1": "Con castigo", "0": "Sin castigo"}},
+    {"code": "delegated", "label": "A delegó la decisión", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "allocation", "label": "Reparto resultante", "scale": "nominal", "values": {"fair": "Justo (5, 5, 5, 5)", "unfair": "Injusto (9, 9, 1, 1)"}},
+    {"code": "chooser", "label": "Quién eligió el reparto", "scale": "nominal", "values": {"A": "A", "B": "B"}},
+    {"code": "punisher", "label": "La persona fue el receptor sorteado para castigar", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "received_punishment", "label": "Puntos de castigo recibidos", "scale": "ratio"},
+    {"code": "pun_A_direct_unfair", "label": "Estrategia del receptor: castigo a A si A elige el reparto injusto", "scale": "ratio"},
+    {"code": "pun_A_delegated_unfair", "label": "Estrategia del receptor: castigo a A si A delega y B elige el injusto", "scale": "ratio"},
+    {"code": "pun_B_delegated_unfair", "label": "Estrategia del receptor: castigo a B si A delega y B elige el injusto", "scale": "ratio"},
+    {"code": "pun_A_direct_fair", "label": "Estrategia del receptor: castigo a A si A elige el reparto justo", "scale": "ratio"}
+  ]
+}

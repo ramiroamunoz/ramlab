@@ -1,0 +1,153 @@
+{
+  "key": "legislative",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Legislative\\LegislativeGame",
+  "family": "F3",
+  "players": {
+    "min": 3,
+    "max": 9,
+    "group_size": 5
+  },
+  "roles": [
+    "member"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "stranger",
+    "partner"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "multilateral_bargaining",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Negociación Multilateral (legislativa)",
+        "en": "Legislative Bargaining (Baron-Ferejohn)"
+      },
+      "summary": {
+        "es": "Un comité reparte un presupuesto por mayoría: alguien sorteado propone un reparto y todos votan. Si no se aprueba, se sortea otra persona y el presupuesto puede reducirse. Muestra coaliciones mínimas ganadoras y la ventaja de quien propone."
+      },
+      "fixed": {},
+      "no": 20,
+      "also": [
+        77,
+        110,
+        118
+      ],
+      "icon": "ballot"
+    }
+  ],
+  "parameters": {
+    "group_size": {
+      "type": "int",
+      "label": "Integrantes del comité (número impar)",
+      "min": 3,
+      "max": 9,
+      "default": 5
+    },
+    "budget": {
+      "type": "int",
+      "label": "Presupuesto a repartir",
+      "min": 3,
+      "max": 100000,
+      "default": 100
+    },
+    "delta": {
+      "type": "decimal",
+      "label": "Fracción del presupuesto que se conserva tras cada rechazo (δ)",
+      "min": 0.1,
+      "max": 1,
+      "default": 1
+    },
+    "max_stages": {
+      "type": "int",
+      "label": "Número máximo de votaciones",
+      "min": 1,
+      "max": 10,
+      "default": 5
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "equilibrium": {
+      "name": "Equilibrio estacionario",
+      "description": "Como proponente ofrece δ·P/n a la mitad de los demás (sorteada) y se queda con el resto; vota a favor si recibe al menos δ·P/n."
+    },
+    "fair": {
+      "name": "Igualitario",
+      "description": "Propone partes iguales y vota a favor si recibe al menos el 60 % de una parte igual."
+    },
+    "selfish": {
+      "name": "Coalición mínima exigente",
+      "description": "Propone 1 a la mitad de los demás y se queda con el resto; vota a favor solo si recibe al menos una parte igual."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Propone un reparto al azar y vota a favor con probabilidad 1/2."
+    }
+  },
+  "variables": [
+    {
+      "code": "passed_stage",
+      "label": "Votación en que se aprobó un reparto (vacío si ninguno)",
+      "scale": "ordinal"
+    },
+    {
+      "code": "share",
+      "label": "Parte recibida del reparto aprobado",
+      "scale": "ratio"
+    },
+    {
+      "code": "was_proposer",
+      "label": "Fue quien propuso el reparto aprobado",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "proposer_share_pct",
+      "label": "Parte de quien propuso, como proporción del presupuesto vigente (0–1)",
+      "scale": "ratio"
+    },
+    {
+      "code": "coalition",
+      "label": "Integrantes, además de quien propone, que recibieron algo en el reparto aprobado",
+      "scale": "ratio"
+    },
+    {
+      "code": "mwc",
+      "label": "El reparto aprobado fue una coalición mínima ganadora",
+      "scale": "nominal",
+      "values": {
+        "1": "Sí",
+        "0": "No"
+      }
+    },
+    {
+      "code": "yes_votes",
+      "label": "Votos a favor que dio esta persona en la ronda",
+      "scale": "ratio"
+    },
+    {
+      "code": "group_size",
+      "label": "Integrantes del comité",
+      "scale": "ratio"
+    }
+  ]
+}

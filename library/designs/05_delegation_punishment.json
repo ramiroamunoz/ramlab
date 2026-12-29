@@ -1,0 +1,40 @@
+{
+  "key": "delegation_punishment",
+  "title": "Delegación con y sin castigo",
+  "game": "blame_shifting",
+  "question": "¿Delegamos más una decisión impopular cuando los afectados pueden castigar?",
+  "summary": "El juego de delegación de Bartling y Fischbacher en sus dos tratamientos principales: con castigo de los receptores y sin él.",
+  "engine": {
+    "rounds": 1,
+    "modality": "pairs"
+  },
+  "params": {
+    "scale": 1,
+    "unit": "puntos"
+  },
+  "conditions": [
+    {
+      "code": "punishment",
+      "title": "Con castigo",
+      "params": {
+        "punishment": true
+      }
+    },
+    {
+      "code": "no_punishment",
+      "title": "Sin castigo",
+      "params": {
+        "punishment": false
+      }
+    }
+  ],
+  "expected": "Bartling y Fischbacher (2012): el 56 % de las personas A delegó cuando había castigo, frente al 17 % sin castigo.",
+  "minimum": "Grupos de 4; al menos 10 grupos por condición para comparar tasas de delegación.",
+  "notes": [
+    "La tasa de delegación por condición aparece en los indicadores del informe del juego."
+  ],
+  "references": [
+    "Bartling, B., & Fischbacher, U. (2012). Shifting the blame: On delegation and responsibility. *The Review of Economic Studies, 79*(1), 67–87. https://doi.org/10.1093/restud/rdr023"
+  ],
+  "order": 5
+}

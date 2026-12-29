@@ -1,0 +1,44 @@
+{
+  "key": "team_ultimatum",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\TeamUltimatum\\TeamUltimatumGame",
+  "family": "F3",
+  "players": {"min": 2, "max": 10, "group_size": 6},
+  "roles": ["proposer", "responder"],
+  "turn_pattern": "sequential",
+  "modalities": ["pairs", "individual"],
+  "matching": ["partner", "stranger"],
+  "timeout_policies": ["default_action", "bot_substitute"],
+  "chat": true,
+  "publishes": [
+    {
+      "key": "team_negotiation", "category": "F", "type": "classic",
+      "title": {"es": "Juego de Negociación de Equipos (ultimátum entre grupos que deliberan)", "en": "Team Negotiation (Group Ultimatum Game)"},
+      "summary": {"es": "Un equipo propone cómo repartir una suma y otro equipo acepta o rechaza; cada equipo delibera por chat antes de decidir. Puede compararse con el mismo juego entre individuos. En el experimento original, los grupos ofrecieron menos que los individuos, pero también aceptaron menos (Bornstein y Yaniv, 1998)."},
+      "fixed": {}, "no": 108, "also": [], "icon": "teams-chat"
+    }
+  ],
+  "parameters": {
+    "structure": {"type": "enum", "label": "Estructura", "values": {"teams": "Equipos que deliberan por chat", "individuals": "Individuos (control, sin chat)"}, "default": "teams"},
+    "team_size": {"type": "int", "label": "Integrantes por equipo", "min": 2, "max": 5, "default": 3, "show_if": {"structure": ["teams"]}},
+    "per_member": {"type": "int", "label": "Suma a repartir por integrante (el total crece con el tamaño del equipo)", "min": 2, "max": 10000, "default": 30},
+    "attempts": {"type": "int", "label": "Intentos para que el equipo llegue a una decisión unánime", "min": 1, "max": 5, "default": 3, "show_if": {"structure": ["teams"]}},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "fair": {"name": "Equitativo", "description": "Como proponente ofrece el 40 % del total; como respondedor acepta desde el 20 %."},
+    "selfish": {"name": "Interesado", "description": "Como proponente ofrece el 20 %; como respondedor acepta cualquier oferta positiva."},
+    "tough": {"name": "Exigente", "description": "Como proponente ofrece el 50 %; como respondedor rechaza menos del 35 %."}
+  },
+  "variables": [
+    {"code": "structure", "label": "Estructura", "scale": "nominal", "values": {"teams": "Equipos", "individuals": "Individuos"}},
+    {"code": "side", "label": "Lado", "scale": "nominal", "values": {"proposer": "Proponente", "responder": "Respondedor"}},
+    {"code": "pie", "label": "Suma total a repartir", "scale": "ratio"},
+    {"code": "offer", "label": "Oferta final al equipo respondedor", "scale": "ratio"},
+    {"code": "offer_pct", "label": "Oferta como porcentaje del total", "scale": "ratio"},
+    {"code": "accepted", "label": "La oferta fue aceptada", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "my_first", "label": "Propuesta o voto inicial de la persona (oferta en puntos; 1 = aceptar, 0 = rechazar)", "scale": "ratio"},
+    {"code": "attempts_used", "label": "Intentos que necesitó su equipo", "scale": "ratio"},
+    {"code": "unanimous", "label": "Su equipo decidió por unanimidad", "scale": "nominal", "values": {"1": "Sí", "0": "No (mediana o mayoría)"}}
+  ]
+}

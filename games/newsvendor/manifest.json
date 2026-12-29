@@ -1,0 +1,160 @@
+{
+  "key": "newsvendor",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Newsvendor\\NewsvendorGame",
+  "family": "F2",
+  "players": {
+    "min": 1,
+    "max": 1,
+    "group_size": 1
+  },
+  "roles": [
+    "manager"
+  ],
+  "turn_pattern": "individual",
+  "modalities": [
+    "individual"
+  ],
+  "matching": [
+    "partner"
+  ],
+  "timeout_policies": [
+    "default_action",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "newsvendor",
+      "category": "F",
+      "type": "classic",
+      "title": {
+        "es": "Juego de Decisiones Gerenciales (problema del canillita)",
+        "en": "Managerial Decisions (Newsvendor Problem)"
+      },
+      "summary": {
+        "es": "Antes de conocer la demanda, el gerente decide cuántas unidades pedir de un producto que no se puede guardar. Con demanda uniforme entre 1 y 300, lo óptimo es pedir 225 si el margen es alto y 75 si es bajo; en el laboratorio los pedidos se acercan al centro (Schweitzer y Cachon, 2000)."
+      },
+      "fixed": {},
+      "no": 115,
+      "also": [],
+      "icon": "newspaper",
+      "engine_defaults": {
+        "rounds": 10,
+        "decision_seconds": 90
+      }
+    }
+  ],
+  "parameters": {
+    "condition": {
+      "type": "enum",
+      "label": "Margen del producto",
+      "values": {
+        "high_first": "Margen alto en la primera mitad de las rondas y bajo en la segunda",
+        "low_first": "Margen bajo en la primera mitad y alto en la segunda",
+        "random_order": "Orden de los bloques al azar por participante",
+        "high": "Siempre margen alto",
+        "low": "Siempre margen bajo"
+      },
+      "default": "random_order"
+    },
+    "price": {
+      "type": "int",
+      "label": "Precio de venta por unidad",
+      "min": 1,
+      "max": 1000,
+      "default": 12
+    },
+    "cost_high": {
+      "type": "int",
+      "label": "Costo por unidad con margen alto",
+      "min": 0,
+      "max": 1000,
+      "default": 3
+    },
+    "cost_low": {
+      "type": "int",
+      "label": "Costo por unidad con margen bajo",
+      "min": 0,
+      "max": 1000,
+      "default": 9
+    },
+    "demand_max": {
+      "type": "int",
+      "label": "Demanda máxima (la demanda es uniforme entre 1 y este valor)",
+      "min": 10,
+      "max": 10000,
+      "default": 300
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad monetaria",
+      "default": "francos",
+      "max_length": 20
+    }
+  },
+  "bots": {
+    "optimal": {
+      "name": "Óptimo",
+      "description": "Pide la cantidad que maximiza el beneficio esperado."
+    },
+    "pull": {
+      "name": "Atraído al centro",
+      "description": "Pide a mitad de camino entre el óptimo y la demanda media."
+    },
+    "chaser": {
+      "name": "Persigue la demanda",
+      "description": "Pide la demanda de la ronda anterior (150 en la primera)."
+    }
+  },
+  "variables": [
+    {
+      "code": "margin",
+      "label": "Margen del producto en la ronda",
+      "scale": "nominal",
+      "values": {
+        "high": "Alto",
+        "low": "Bajo"
+      }
+    },
+    {
+      "code": "order",
+      "label": "Cantidad pedida",
+      "scale": "ratio"
+    },
+    {
+      "code": "demand",
+      "label": "Demanda realizada",
+      "scale": "ratio"
+    },
+    {
+      "code": "sales",
+      "label": "Unidades vendidas",
+      "scale": "ratio"
+    },
+    {
+      "code": "optimal",
+      "label": "Pedido óptimo",
+      "scale": "ratio"
+    },
+    {
+      "code": "deviation",
+      "label": "Pedido menos óptimo",
+      "scale": "interval"
+    },
+    {
+      "code": "toward_center",
+      "label": "Proporción del camino del óptimo a la demanda media (0 = óptimo, 1 = media)",
+      "scale": "ratio"
+    },
+    {
+      "code": "block_order",
+      "label": "Orden de los bloques",
+      "scale": "nominal",
+      "values": {
+        "high_first": "Alto primero",
+        "low_first": "Bajo primero",
+        "single": "Un solo margen"
+      }
+    }
+  ]
+}

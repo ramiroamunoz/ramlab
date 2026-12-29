@@ -1,0 +1,156 @@
+{
+  "key": "trust",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Trust\\TrustGame",
+  "family": "F3",
+  "players": {
+    "min": 2,
+    "max": 2,
+    "group_size": 2
+  },
+  "roles": [
+    "investor",
+    "trustee"
+  ],
+  "turn_pattern": "sequential",
+  "modalities": [
+    "pairs",
+    "individual"
+  ],
+  "matching": [
+    "stranger",
+    "partner",
+    "perfect_stranger"
+  ],
+  "timeout_policies": [
+    "bot_substitute",
+    "default_action",
+    "exclude"
+  ],
+  "publishes": [
+    {
+      "key": "trust",
+      "category": "A",
+      "type": "classic",
+      "title": {
+        "es": "Juego de la Confianza",
+        "en": "Trust Game"
+      },
+      "summary": {
+        "es": "El inversor envía parte de su dotación; el monto se multiplica y el fideicomisario decide cuánto devolver. Mide confianza y confiabilidad sin contratos que las obliguen."
+      },
+      "fixed": {},
+      "no": 3,
+      "also": [
+        68
+      ],
+      "icon": "exchange"
+    }
+  ],
+  "parameters": {
+    "endowment": {
+      "type": "int",
+      "label": "Dotación del inversor",
+      "min": 1,
+      "max": 100000,
+      "default": 100
+    },
+    "trustee_endowment": {
+      "type": "int",
+      "label": "Dotación del fideicomisario",
+      "min": 0,
+      "max": 100000,
+      "default": 0
+    },
+    "multiplier": {
+      "type": "int",
+      "label": "Multiplicador de lo enviado",
+      "min": 1,
+      "max": 10,
+      "default": 3
+    },
+    "step": {
+      "type": "int",
+      "label": "Incremento del envío",
+      "min": 1,
+      "max": 10000,
+      "default": 10
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unidad",
+      "default": "puntos",
+      "max_length": 20
+    },
+    "bot_return_pct": {
+      "type": "int",
+      "label": "Agente «recíproco»: porcentaje que devuelve de lo recibido",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "show_if": {
+        "bot_profile": "reciprocal"
+      }
+    }
+  },
+  "bots": {
+    "fair": {
+      "name": "Equitativo",
+      "description": "Como inversor envía la mitad; como fideicomisario devuelve lo necesario para que ambos terminen con lo mismo."
+    },
+    "reciprocal": {
+      "name": "Recíproco",
+      "description": "Como inversor envía la mitad; como fideicomisario devuelve el porcentaje de lo recibido que fija el docente."
+    },
+    "selfish": {
+      "name": "Egoísta",
+      "description": "No envía nada y no devuelve nada (predicción con preferencias puramente egoístas)."
+    },
+    "random": {
+      "name": "Aleatorio",
+      "description": "Envía y devuelve montos al azar dentro de lo permitido."
+    }
+  },
+  "variables": [
+    {
+      "code": "sent",
+      "label": "Monto enviado por el inversor",
+      "scale": "ratio"
+    },
+    {
+      "code": "sent_pct",
+      "label": "Envío como proporción de la dotación (0–1)",
+      "scale": "ratio"
+    },
+    {
+      "code": "received",
+      "label": "Monto recibido por el fideicomisario (enviado × multiplicador)",
+      "scale": "ratio"
+    },
+    {
+      "code": "returned",
+      "label": "Monto devuelto al inversor",
+      "scale": "ratio"
+    },
+    {
+      "code": "return_pct",
+      "label": "Devolución como proporción de lo recibido (0–1); vacío si no recibió nada",
+      "scale": "ratio"
+    },
+    {
+      "code": "multiplier",
+      "label": "Multiplicador",
+      "scale": "ratio"
+    },
+    {
+      "code": "endowment",
+      "label": "Dotación del inversor",
+      "scale": "ratio"
+    },
+    {
+      "code": "trustee_endowment",
+      "label": "Dotación del fideicomisario",
+      "scale": "ratio"
+    }
+  ]
+}

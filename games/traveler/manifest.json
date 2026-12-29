@@ -1,0 +1,39 @@
+{
+  "key": "traveler",
+  "version": "1.0.0",
+  "class": "RamLab\\Games\\Traveler\\TravelerGame",
+  "family": "F1",
+  "players": {"min": 2, "max": 2, "group_size": 2},
+  "roles": ["player"],
+  "turn_pattern": "simultaneous",
+  "modalities": ["pairs", "individual"],
+  "matching": ["stranger", "perfect_stranger", "partner"],
+  "timeout_policies": ["bot_substitute", "exclude"],
+  "publishes": [
+    {
+      "key": "travelers_dilemma", "category": "A", "type": "classic",
+      "title": {"es": "Dilema del Viajero", "en": "Traveler's Dilemma"},
+      "summary": {"es": "Dos viajeros reclaman el valor de una maleta perdida. Quien reclama menos recibe un premio y quien reclama más una multa. El razonamiento estratégico lleva al reclamo mínimo, pero con multas pequeñas las personas reclaman mucho más."},
+      "fixed": {}, "no": 11, "also": [], "icon": "suitcase"
+    }
+  ],
+  "parameters": {
+    "min_claim": {"type": "int", "label": "Reclamo mínimo", "min": 0, "max": 100000, "default": 80},
+    "max_claim": {"type": "int", "label": "Reclamo máximo", "min": 1, "max": 100000, "default": 200},
+    "reward": {"type": "int", "label": "Premio y multa (R)", "min": 1, "max": 100000, "default": 10},
+    "unit": {"type": "string", "label": "Unidad", "default": "puntos", "max_length": 20}
+  },
+  "bots": {
+    "undercut": {"name": "Rebaja al anterior", "description": "Empieza reclamando 180 (o el 83 % del rango) y luego reclama una unidad menos que lo que reclamó su pareja en la ronda anterior."},
+    "nash": {"name": "Equilibrio de Nash", "description": "Reclama siempre el mínimo."},
+    "maximum": {"name": "Reclamo máximo", "description": "Reclama siempre el máximo."},
+    "random": {"name": "Aleatorio", "description": "Reclama un valor al azar dentro del rango."}
+  },
+  "variables": [
+    {"code": "claim", "label": "Reclamo", "scale": "ratio"},
+    {"code": "other_claim", "label": "Reclamo de la pareja", "scale": "ratio"},
+    {"code": "lower", "label": "Resultado del reclamo", "scale": "nominal", "values": {"-1": "Reclamó menos (premio)", "0": "Igual", "1": "Reclamó más (multa)"}},
+    {"code": "at_min", "label": "Reclamó el mínimo (equilibrio)", "scale": "nominal", "values": {"1": "Sí", "0": "No"}},
+    {"code": "reward", "label": "Premio y multa (R)", "scale": "ratio"}
+  ]
+}
